@@ -6,6 +6,8 @@ Rules (decisions 30/11/2026, THAY_DOI_CAN_DUA_VAO_BAO_CAO.md):
   model. The effective result of a review is the one from the latest such run (or from this
   run). Statistics of every run are computed over the effective results of ALL visible reviews,
   so a scheduled run with few new reviews still publishes complete statistics.
+- IQR fences are computed per aspect AND per data_group (A, B separately): Nhóm B reviews are
+  assigned at random, so pooling would narrow the fences and flag Nhóm A (Bảng 5.48).
 - Only labels with confidence >= tau are counted (below_tau excluded); only reviews with
   moderation_status = visible are analysed and counted (held/rejected are Giai đoạn 2).
 - Inference runs in small groups in a worker thread, with a short sleep between groups to hand
@@ -251,7 +253,9 @@ class BatchRunner:
             )
         ).all()
         by_cell = {(pid, a): (pos, neg, neu) for pid, a, pos, neg, neu in counts}
-        product_ids = (await db.scalars(select(Product.id).order_by(Product.id))).all()
+        group_of = dict(
+            (await db.execute(select(Product.id, Product.data_group).order_by(Product.id))).all()
+        )
 
         rows = []
         n_flags = 0
@@ -259,13 +263,20 @@ class BatchRunner:
             neg_scores: dict[int, float] = {}
             totals: dict[int, int] = {}
             cells = {}
-            for pid in product_ids:
+            for pid in group_of:
                 pos, neg, neu = by_cell.get((pid, aspect), (0, 0, 0))
                 total = pos + neg + neu
                 cells[pid] = (pos, neg, neu, total)
                 totals[pid] = total
                 neg_scores[pid] = smoothed(neg, total, prior.p_neg, prior.c)
-            flags = iqr_flags(neg_scores, totals, prior.c)
+            # IQR per data_group (decision 30/11/2026): Nhóm B reviews are assigned at random,
+            # so their scores cluster near the mean and would narrow the fences for Nhóm A.
+            flags = {}
+            for group in sorted(set(group_of.values())):
+                members = [pid for pid, g in group_of.items() if g == group]
+                flags |= iqr_flags(
+                    {p: neg_scores[p] for p in members}, {p: totals[p] for p in members}, prior.c
+                )
             for pid, (pos, neg, neu, total) in cells.items():
                 n_flags += flags[pid].value != "none"
                 rows.append(
