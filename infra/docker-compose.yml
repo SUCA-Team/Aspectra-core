@@ -1,0 +1,64 @@
+# Aspectra — Docker Compose (NF-05: whole system starts with one command).
+# Run from repo root:  docker compose -f infra/docker-compose.yml up -d
+# Variables are read from infra/.env (copy from infra/env.example).
+# Step 1 only has the database; backend and frontend are added in later steps.
+
+name: aspectra
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-aspectra}
+      POSTGRES_USER: ${POSTGRES_USER:-aspectra}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in infra/.env}
+    ports:
+      # Bound to localhost only; 5433 avoids clashing with a PostgreSQL installed on the host.
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-aspectra}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-aspectra}
+      ACSA_PREDICTOR: ${ACSA_PREDICTOR:-stub}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in infra/.env}
+      ACCESS_TOKEN_TTL_MINUTES: ${ACCESS_TOKEN_TTL_MINUTES:-720}
+      CATALOG_DIR: /data/catalog
+      ANALYZE_RATE_LIMIT_PER_MINUTE: ${ANALYZE_RATE_LIMIT_PER_MINUTE:-10}
+      VISFD_DIR: /data/visfd
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    # Migrations run automatically on start (backend/docker-entrypoint.sh).
+    # Dev: mount source and auto-reload on change (still one serving process: the batch worker
+    # runs inside it). Remove these two keys for a production-like run.
+    volumes:
+      - ../backend/app:/app/backend/app
+      - ../backend/alembic:/app/backend/alembic
+      - ../ml/aspectra_ml:/app/ml/aspectra_ml
+      - ../backend/scripts:/app/backend/scripts
+      # Setup data for `python -m app.cli seed-reference / load-catalog` (read-only).
+      - ../docs/research/nhom_b:/data/catalog:ro
+      - ../data/raw/visfd:/data/visfd:ro
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+
+volumes:
+  db_data:

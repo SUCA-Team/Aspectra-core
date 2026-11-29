@@ -1,0 +1,738 @@
+{
+ "do_dai": {
+  "Q1": 22.0,
+  "Q3": 43.0,
+  "IQR": 21.0,
+  "rao_duoi": -9.5,
+  "rao_tren": 74.5,
+  "so_bl_vuot_rao_tren": 660,
+  "ti_le": 5.9,
+  "so_bl_duoi_rao_duoi": 0
+ },
+ "sao_mau_thuan": {
+  "nam_sao_chi_che": 138,
+  "mot_sao_chi_khen": 15
+ },
+ "ngay": {
+  "tuyet_doi": 9900,
+  "tong": 11122,
+  "ti_le": 89.0,
+  "tu": "2016-12-09",
+  "den": "2020-08-17",
+  "tuong_doi": 1222
+ },
+ "nhom_A": {
+  "GENERAL": {
+   "P_global_che": 0.195,
+   "so_dong_may_du_dk": 8,
+   "Q1": 0.2597045257341188,
+   "Q3": 0.34215663248447753,
+   "IQR": 0.08245210675035874,
+   "rao_duoi": 0.13602636560858067,
+   "rao_tren": 0.46583479261001565,
+   "co_cach_dung": {
+    "iPhone 7 Plus": "tot_bat_thuong"
+   },
+   "co_cach_sai_tho": {
+    "iPhone 7 Plus": "tot"
+   },
+   "bang": [
+    {
+     "model": "Samsung Galaxy A50",
+     "n": 8,
+     "k": 3,
+     "tho": 0.375,
+     "lam_min": 0.285
+    },
+    {
+     "model": "Samsung Galaxy A50s",
+     "n": 20,
+     "k": 8,
+     "tho": 0.4,
+     "lam_min": 0.3414
+    },
+    {
+     "model": "Samsung Galaxy A51",
+     "n": 31,
+     "k": 15,
+     "tho": 0.4839,
+     "lam_min": 0.4246
+    },
+    {
+     "model": "Samsung Galaxy A70",
+     "n": 43,
+     "k": 16,
+     "tho": 0.3721,
+     "lam_min": 0.3443
+    },
+    {
+     "model": "Samsung Galaxy A71",
+     "n": 19,
+     "k": 6,
+     "tho": 0.3158,
+     "lam_min": 0.28
+    },
+    {
+     "model": "Vsmart Joy 3",
+     "n": 25,
+     "k": 5,
+     "tho": 0.2,
+     "lam_min": 0.1988
+    },
+    {
+     "model": "Xiaomi Redmi Note 9S",
+     "n": 18,
+     "k": 7,
+     "tho": 0.3889,
+     "lam_min": 0.3292
+    },
+    {
+     "model": "iPhone 7 Plus",
+     "n": 29,
+     "k": 2,
+     "tho": 0.069,
+     "lam_min": 0.0962
+    }
+   ]
+  },
+  "PERFORMANCE": {
+   "P_global_che": 0.3614,
+   "so_dong_may_du_dk": 7,
+   "Q1": 0.3905492543583281,
+   "Q3": 0.4676489533011272,
+   "IQR": 0.07709969894279911,
+   "rao_duoi": 0.27489970594412944,
+   "rao_tren": 0.5832985017153258,
+   "co_cach_dung": {
+    "iPhone 7 Plus": "tot_bat_thuong"
+   },
+   "co_cach_sai_tho": {
+    "Samsung Galaxy A50": "che",
+    "iPhone 7 Plus": "tot"
+   },
+   "bang": [
+    {
+     "model": "Samsung Galaxy A50",
+     "n": 4,
+     "k": 3,
+     "tho": 0.75,
+     "lam_min": 0.4909
+    },
+    {
+     "model": "Samsung Galaxy A50s",
+     "n": 16,
+     "k": 7,
+     "tho": 0.4375,
+     "lam_min": 0.4121
+    },
+    {
+     "model": "Samsung Galaxy A51",
+     "n": 29,
+     "k": 15,
+     "tho": 0.5172,
+     "lam_min": 0.4835
+    },
+    {
+     "model": "Samsung Galaxy A70",
+     "n": 32,
+     "k": 16,
+     "tho": 0.5,
+     "lam_min": 0.4723
+    },
+    {
+     "model": "Samsung Galaxy A71",
+     "n": 12,
+     "k": 5,
+     "tho": 0.4167,
+     "lam_min": 0.3945
+    },
+    {
+     "model": "Vsmart Joy 3",
+     "n": 22,
+     "k": 11,
+     "tho": 0.5,
+     "lam_min": 0.463
+    },
+    {
+     "model": "Xiaomi Redmi Note 9S",
+     "n": 15,
+     "k": 6,
+     "tho": 0.4,
+     "lam_min": 0.3866
+    },
+    {
+     "model": "iPhone 7 Plus",
+     "n": 37,
+     "k": 0,
+     "tho": 0.0,
+     "lam_min": 0.0642
+    }
+   ]
+  },
+  "BATTERY": {
+   "P_global_che": 0.3407,
+   "so_dong_may_du_dk": 7,
+   "Q1": 0.31192193858675543,
+   "Q3": 0.4582361139138331,
+   "IQR": 0.1463141753270777,
+   "rao_duoi": 0.0924506755961389,
+   "rao_tren": 0.6777073769044497,
+   "co_cach_dung": {},
+   "co_cach_sai_tho": {
+    "Xiaomi Redmi Note 9S": "tot"
+   },
+   "bang": [
+    {
+     "model": "Samsung Galaxy A50",
+     "n": 6,
+     "k": 3,
+     "tho": 0.5,
+     "lam_min": 0.409
+    },
+    {
+     "model": "Samsung Galaxy A50s",
+     "n": 14,
+     "k": 3,
+     "tho": 0.2143,
+     "lam_min": 0.2603
+    },
+    {
+     "model": "Samsung Galaxy A51",
+     "n": 13,
+     "k": 9,
+     "tho": 0.6923,
+     "lam_min": 0.5584
+    },
+    {
+     "model": "Samsung Galaxy A70",
+     "n": 24,
+     "k": 11,
+     "tho": 0.4583,
+     "lam_min": 0.4289
+    },
+    {
+     "model": "Samsung Galaxy A71",
+     "n": 14,
+     "k": 8,
+     "tho": 0.5714,
+     "lam_min": 0.4875
+    },
+    {
+     "model": "Vsmart Joy 3",
+     "n": 16,
+     "k": 6,
+     "tho": 0.375,
+     "lam_min": 0.3636
+    },
+    {
+     "model": "Xiaomi Redmi Note 9S",
+     "n": 9,
+     "k": 0,
+     "tho": 0.0,
+     "lam_min": 0.1603
+    },
+    {
+     "model": "iPhone 7 Plus",
+     "n": 29,
+     "k": 12,
+     "tho": 0.4138,
+     "lam_min": 0.398
+    }
+   ]
+  },
+  "FEATURES": {
+   "P_global_che": 0.6279,
+   "so_dong_may_du_dk": 7,
+   "Q1": 0.6580418503510412,
+   "Q3": 0.7312742871561948,
+   "IQR": 0.07323243680515357,
+   "rao_duoi": 0.5481931951433109,
+   "rao_tren": 0.8411229423639252,
+   "co_cach_dung": {
+    "iPhone 7 Plus": "tot_bat_thuong"
+   },
+   "co_cach_sai_tho": {
+    "iPhone 7 Plus": "tot"
+   },
+   "bang": [
+    {
+     "model": "Samsung Galaxy A50",
+     "n": 2,
+     "k": 1,
+     "tho": 0.5,
+     "lam_min": 0.6023
+    },
+    {
+     "model": "Samsung Galaxy A50s",
+     "n": 16,
+     "k": 11,
+     "tho": 0.6875,
+     "lam_min": 0.6676
+    },
+    {
+     "model": "Samsung Galaxy A51",
+     "n": 19,
+     "k": 15,
+     "tho": 0.7895,
+     "lam_min": 0.7416
+    },
+    {
+     "model": "Samsung Galaxy A70",
+     "n": 36,
+     "k": 25,
+     "tho": 0.6944,
+     "lam_min": 0.6824
+    },
+    {
+     "model": "Samsung Galaxy A71",
+     "n": 16,
+     "k": 13,
+     "tho": 0.8125,
+     "lam_min": 0.751
+    },
+    {
+     "model": "Vsmart Joy 3",
+     "n": 17,
+     "k": 13,
+     "tho": 0.7647,
+     "lam_min": 0.7209
+    },
+    {
+     "model": "Xiaomi Redmi Note 9S",
+     "n": 9,
+     "k": 6,
+     "tho": 0.6667,
+     "lam_min": 0.6484
+    },
+    {
+     "model": "iPhone 7 Plus",
+     "n": 12,
+     "k": 3,
+     "tho": 0.25,
+     "lam_min": 0.4012
+    }
+   ]
+  },
+  "CAMERA": {
+   "P_global_che": 0.2922,
+   "so_dong_may_du_dk": 5,
+   "Q1": 0.24260781157332884,
+   "Q3": 0.2965206585896241,
+   "IQR": 0.053912847016295284,
+   "rao_duoi": 0.1617385410488859,
+   "rao_tren": 0.37738992911406705,
+   "co_cach_dung": {
+    "iPhone 7 Plus": "tot_bat_thuong"
+   },
+   "co_cach_sai_tho": {},
+   "bang": [
+    {
+     "model": "Samsung Galaxy A50",
+     "n": 7,
+     "k": 3,
+     "tho": 0.4286,
+     "lam_min": 0.3558
+    },
+    {
+     "model": "Samsung Galaxy A50s",
+     "n": 10,
+     "k": 3,
+     "tho": 0.3,
+     "lam_min": 0.2965
+    },
+    {
+     "model": "Samsung Galaxy A51",
+     "n": 14,
+     "k": 3,
+     "tho": 0.2143,
+     "lam_min": 0.2426
+    },
+    {
+     "model": "Samsung Galaxy A70",
+     "n": 11,
+     "k": 3,
+     "tho": 0.2727,
+     "lam_min": 0.2809
+    },
+    {
+     "model": "Samsung Galaxy A71",
+     "n": 9,
+     "k": 3,
+     "tho": 0.3333,
+     "lam_min": 0.314
+    },
+    {
+     "model": "Vsmart Joy 3",
+     "n": 3,
+     "k": 1,
+     "tho": 0.3333,
+     "lam_min": 0.3034
+    },
+    {
+     "model": "Xiaomi Redmi Note 9S",
+     "n": 6,
+     "k": 0,
+     "tho": 0.0,
+     "lam_min": 0.167
+    },
+    {
+     "model": "iPhone 7 Plus",
+     "n": 24,
+     "k": 0,
+     "tho": 0.0,
+     "lam_min": 0.073
+    }
+   ]
+  },
+  "PRICE": {
+   "P_global_che": 0.1533,
+   "so_dong_may_du_dk": 4,
+   "Q1": 0.1771399698889745,
+   "Q3": 0.2927405314381939,
+   "IQR": 0.11560056154921938,
+   "rao_duoi": 0.003739127565145439,
+   "rao_tren": 0.46614137376202297,
+   "co_cach_dung": {},
+   "co_cach_sai_tho": {},
+   "bang": [
+    {
+     "model": "Samsung Galaxy A50",
+     "n": 3,
+     "k": 1,
+     "tho": 0.3333,
+     "lam_min": 0.2024
+    },
+    {
+     "model": "Samsung Galaxy A50s",
+     "n": 9,
+     "k": 3,
+     "tho": 0.3333,
+     "lam_min": 0.2486
+    },
+    {
+     "model": "Samsung Galaxy A51",
+     "n": 7,
+     "k": 3,
+     "tho": 0.4286,
+     "lam_min": 0.2818
+    },
+    {
+     "model": "Samsung Galaxy A70",
+     "n": 9,
+     "k": 2,
+     "tho": 0.2222,
+     "lam_min": 0.1898
+    },
+    {
+     "model": "Samsung Galaxy A71",
+     "n": 9,
+     "k": 6,
+     "tho": 0.6667,
+     "lam_min": 0.4251
+    },
+    {
+     "model": "Vsmart Joy 3",
+     "n": 8,
+     "k": 1,
+     "tho": 0.125,
+     "lam_min": 0.1392
+    },
+    {
+     "model": "Xiaomi Redmi Note 9S",
+     "n": 2,
+     "k": 0,
+     "tho": 0.0,
+     "lam_min": 0.1227
+    },
+    {
+     "model": "iPhone 7 Plus",
+     "n": 7,
+     "k": 1,
+     "tho": 0.1429,
+     "lam_min": 0.1484
+    }
+   ]
+  },
+  "SER&ACC": {
+   "P_global_che": 0.2441,
+   "so_dong_may_du_dk": 4,
+   "Q1": 0.2779483032524102,
+   "Q3": 0.3886746942544331,
+   "IQR": 0.11072639100202286,
+   "rao_duoi": 0.11185871674937592,
+   "rao_tren": 0.5547642807574673,
+   "co_cach_dung": {},
+   "co_cach_sai_tho": {
+    "Samsung Galaxy A50": "che"
+   },
+   "bang": [
+    {
+     "model": "Samsung Galaxy A50",
+     "n": 1,
+     "k": 1,
+     "tho": 1.0,
+     "lam_min": 0.3281
+    },
+    {
+     "model": "Samsung Galaxy A50s",
+     "n": 7,
+     "k": 3,
+     "tho": 0.4286,
+     "lam_min": 0.3302
+    },
+    {
+     "model": "Samsung Galaxy A51",
+     "n": 11,
+     "k": 4,
+     "tho": 0.3636,
+     "lam_min": 0.3133
+    },
+    {
+     "model": "Samsung Galaxy A70",
+     "n": 13,
+     "k": 6,
+     "tho": 0.4615,
+     "lam_min": 0.3787
+    },
+    {
+     "model": "Samsung Galaxy A71",
+     "n": 7,
+     "k": 2,
+     "tho": 0.2857,
+     "lam_min": 0.2635
+    },
+    {
+     "model": "Vsmart Joy 3",
+     "n": 11,
+     "k": 6,
+     "tho": 0.5455,
+     "lam_min": 0.4186
+    },
+    {
+     "model": "Xiaomi Redmi Note 9S",
+     "n": 6,
+     "k": 1,
+     "tho": 0.1667,
+     "lam_min": 0.2109
+    },
+    {
+     "model": "iPhone 7 Plus",
+     "n": 15,
+     "k": 2,
+     "tho": 0.1333,
+     "lam_min": 0.1719
+    }
+   ]
+  },
+  "DESIGN": {
+   "P_global_che": 0.2192,
+   "so_dong_may_du_dk": 1,
+   "Q1": null,
+   "Q3": null,
+   "IQR": null,
+   "rao_duoi": null,
+   "rao_tren": null,
+   "co_cach_dung": {},
+   "co_cach_sai_tho": {},
+   "bang": [
+    {
+     "model": "Samsung Galaxy A50",
+     "n": 1,
+     "k": 0,
+     "tho": 0.0,
+     "lam_min": 0.1948
+    },
+    {
+     "model": "Samsung Galaxy A50s",
+     "n": 1,
+     "k": 0,
+     "tho": 0.0,
+     "lam_min": 0.1948
+    },
+    {
+     "model": "Samsung Galaxy A51",
+     "n": 4,
+     "k": 1,
+     "tho": 0.25,
+     "lam_min": 0.2294
+    },
+    {
+     "model": "Samsung Galaxy A70",
+     "n": 3,
+     "k": 1,
+     "tho": 0.3333,
+     "lam_min": 0.2503
+    },
+    {
+     "model": "Samsung Galaxy A71",
+     "n": 3,
+     "k": 1,
+     "tho": 0.3333,
+     "lam_min": 0.2503
+    },
+    {
+     "model": "Vsmart Joy 3",
+     "n": 2,
+     "k": 1,
+     "tho": 0.5,
+     "lam_min": 0.2753
+    },
+    {
+     "model": "Xiaomi Redmi Note 9S",
+     "n": 2,
+     "k": 0,
+     "tho": 0.0,
+     "lam_min": 0.1753
+    },
+    {
+     "model": "iPhone 7 Plus",
+     "n": 18,
+     "k": 0,
+     "tho": 0.0,
+     "lam_min": 0.0674
+    }
+   ]
+  },
+  "SCREEN": {
+   "P_global_che": 0.3994,
+   "so_dong_may_du_dk": 0,
+   "Q1": null,
+   "Q3": null,
+   "IQR": null,
+   "rao_duoi": null,
+   "rao_tren": null,
+   "co_cach_dung": {},
+   "co_cach_sai_tho": {
+    "Samsung Galaxy A50": "che",
+    "iPhone 7 Plus": "tot"
+   },
+   "bang": [
+    {
+     "model": "Samsung Galaxy A50",
+     "n": 2,
+     "k": 2,
+     "tho": 1.0,
+     "lam_min": 0.5195
+    },
+    {
+     "model": "Samsung Galaxy A50s",
+     "n": 3,
+     "k": 1,
+     "tho": 0.3333,
+     "lam_min": 0.3814
+    },
+    {
+     "model": "Samsung Galaxy A51",
+     "n": 6,
+     "k": 3,
+     "tho": 0.5,
+     "lam_min": 0.4425
+    },
+    {
+     "model": "Samsung Galaxy A70",
+     "n": 7,
+     "k": 1,
+     "tho": 0.1429,
+     "lam_min": 0.2797
+    },
+    {
+     "model": "Samsung Galaxy A71",
+     "n": 5,
+     "k": 2,
+     "tho": 0.4,
+     "lam_min": 0.3996
+    },
+    {
+     "model": "Vsmart Joy 3",
+     "n": 5,
+     "k": 2,
+     "tho": 0.4,
+     "lam_min": 0.3996
+    },
+    {
+     "model": "Xiaomi Redmi Note 9S",
+     "n": 3,
+     "k": 1,
+     "tho": 0.3333,
+     "lam_min": 0.3814
+    },
+    {
+     "model": "iPhone 7 Plus",
+     "n": 2,
+     "k": 0,
+     "tho": 0.0,
+     "lam_min": 0.3195
+    }
+   ]
+  },
+  "STORAGE": {
+   "P_global_che": 0.2308,
+   "so_dong_may_du_dk": 0,
+   "Q1": null,
+   "Q3": null,
+   "IQR": null,
+   "rao_duoi": null,
+   "rao_tren": null,
+   "co_cach_dung": {},
+   "co_cach_sai_tho": {},
+   "bang": [
+    {
+     "model": "Samsung Galaxy A50",
+     "n": 0,
+     "k": 0,
+     "tho": NaN,
+     "lam_min": 0.2308
+    },
+    {
+     "model": "Samsung Galaxy A50s",
+     "n": 1,
+     "k": 0,
+     "tho": 0.0,
+     "lam_min": 0.2051
+    },
+    {
+     "model": "Samsung Galaxy A51",
+     "n": 0,
+     "k": 0,
+     "tho": NaN,
+     "lam_min": 0.2308
+    },
+    {
+     "model": "Samsung Galaxy A70",
+     "n": 0,
+     "k": 0,
+     "tho": NaN,
+     "lam_min": 0.2308
+    },
+    {
+     "model": "Samsung Galaxy A71",
+     "n": 0,
+     "k": 0,
+     "tho": NaN,
+     "lam_min": 0.2308
+    },
+    {
+     "model": "Vsmart Joy 3",
+     "n": 0,
+     "k": 0,
+     "tho": NaN,
+     "lam_min": 0.2308
+    },
+    {
+     "model": "Xiaomi Redmi Note 9S",
+     "n": 0,
+     "k": 0,
+     "tho": NaN,
+     "lam_min": 0.2308
+    },
+    {
+     "model": "iPhone 7 Plus",
+     "n": 2,
+     "k": 1,
+     "tho": 0.5,
+     "lam_min": 0.2846
+    }
+   ]
+  }
+ }
+}

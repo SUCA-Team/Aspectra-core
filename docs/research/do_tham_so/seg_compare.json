@@ -1,0 +1,28 @@
+{
+ "vncore_ratio_total": 0.988,
+ "vncore_pct": [
+  29.0,
+  43.0,
+  63.9,
+  78.0,
+  107.0
+ ],
+ "coverage": {
+  "1.25@128": 98.46,
+  "1.25@160": 99.62,
+  "1.25@192": 99.87,
+  "1.25@256": 100.0,
+  "1.35@128": 97.77,
+  "1.35@160": 99.46,
+  "1.35@192": 99.81,
+  "1.35@256": 99.99
+ },
+ "pyvi_vs_vncore": {
+  "identical_pct": 42.7,
+  "vncore_compound_recall_pct": 92.4
+ },
+ "underthesea_vs_vncore": {
+  "identical_pct": 17.2,
+  "vncore_compound_recall_pct": 93.8
+ }
+}

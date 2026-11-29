@@ -1,0 +1,70 @@
+index,split,model,comment,n_star,label
+6673,Train,Samsung Galaxy A71,"ĐT A71 mới mua dc 6 ngày, chơi game nhẹ khoảng 15 đến 20p xuất hiện tình trạng màn hình chớp tẳt liên tục, những lúc ấy nút Back trở nên tê liệt ko xài dc, đành phải xài nút home rồi đóng tất cả, chán. Mà trên đây ko gởi dc đoạn video.",4,{PERFORMANCE#Negative};{OTHERS};
+2437,Train,Samsung Galaxy A51,"Quá tuyệt luôn, máy ảnh chụp đẹp, hiệu năng ổn định, ưng nhất quả màn vì chạy ứng dụng hay đi dưới trời nắng thì A51 quá đỉnh rồi về màn luôn🥰🥰",5,{SCREEN#Positive};{CAMERA#Positive};{PERFORMANCE#Positive};{GENERAL#Positive};
+6242,Train,Samsung Galaxy A71,"Tính ra thế giới di động mua sản phẩm samsung A71,nhưng lại thấy FPT SOP bán giá rẻ hơn giá có 8.490.000 đ, 2 cửa hàng ở gần nhau,cùng 1 loại hàng, mà giá sao giá lại khác nhau,xin hỏi vì sao?",5,{OTHERS};
+6951,Train,Samsung Galaxy A50s,Xài ok mà sao thấy ai cũng bình luận là tệ vậy. A50s chạy mượt chơi game tốt pin trâu chụp hình thì khỏi bàn hình đẹp giá 5.900.000 là quá ok,5,{CAMERA#Positive};{BATTERY#Positive};{PERFORMANCE#Positive};{PRICE#Positive};{GENERAL#Positive};
+1851,Test,Samsung Galaxy A50s,"Oke galaxy a50s!!! Mình mua được 10 ngày.
+Thiết kế đẹp, mặt lưng đẹp, màn hình xinh xấn, cấu hình tốt, camera tuyệt vời. Pin trâu. Một chiếc ĐT như vậy thì còn biết chê vào điểm nào nữa. Riêng mình rất ưng ý!!!",5,{SCREEN#Positive};{CAMERA#Positive};{BATTERY#Positive};{PERFORMANCE#Positive};{DESIGN#Positive};{GENERAL#Positive};
+4218,Train,Samsung Galaxy J7,"Sản phẩm rất tệ. Ban đầu đọc đánh giá của mọi người hơi hoang mang nhưng vẫn mua để trải nghiệm. Bây giờ mới thấy cực kì hối hận. Xài được 3 ngày thực sự muốn điên luôn. Pin 4000mah nhưng xài còn chẳng được nửa ngày. Vân tay được ngày đầu qua mấy ngày sau ko nhận dạng được. Phải dùng mật mã thường. Khe sim thì tự động tháo sim. Lắp sim lại 2 3 lần mới dùng được. Trong khi sim lắp qua con j7 prime vẫn xài ngon ơ. Phím cảm ứng thì không mượt, ko nhạy. Camera chống rung tệ cực kì. Không còn gì để nói nữa. Quá tệ cho 1 con đt giá gốc gần 8tr!",1,{CAMERA#Negative};{FEATURES#Negative};{BATTERY#Negative};{DESIGN#Negative};{PRICE#Neutral};{GENERAL#Negative};
+4234,Train,Samsung Galaxy A70,Mình mua được 10 ngày sài thử thấy samsung a70 ok cái gì cũng tốt đừng nghe lời mấy người kia nói là samsung a70 là đồ tàu,5,{GENERAL#Positive};{OTHERS};
+7018,Train,Samsung Galaxy A50s,"Tôi thấy a50s nên đổi thành camera sau 5 chấm, còn camera trước nên để thành 2 chấm thì hợp lý hơn. Vậy mà tố cho hun, tưởng camera rõ lắm hóa ra mua a50s phí tiền.",1,{CAMERA#Negative};{GENERAL#Negative};
+2151,Test,Samsung Galaxy J7,Xem fim hay youtube rất mờ. Cam48 nhưng chup ảnh rất xấu.  Pin 5000 nhưng sài ngang ngửa pin 3000 mua 3năm trước. Tệ hơn máy j7pro minh đang dùng rất nhìu.,1,{SCREEN#Negative};{CAMERA#Negative};{BATTERY#Negative};{SER&ACC#Negative};
+4470,Train,Samsung Galaxy A71,"Ngày xưa hâm mộ sam sung lắm, theo đuổi từ 2013 đến giờ, nhưng sau khi mua con a71 này được 1 tuần. Xin lỗi từ giờ kiếu sam sung, không dám xài nữa, gần 10 triệu không đáng, coi như vất tiền qua cửa sổ.",1,{PRICE#Negative};{SER&ACC#Negative};
+627,Train,Samsung Galaxy J7,"Cảm biến vân tay tệ lắm, ai mà khó tính cái vân tay thì k nên nha, đt 9tr mà vân tay k phải 1 chạm, lại còn sai liên tục, mình xài con j7 duo vân tay 1 chạm chưa bao h thất vọng cả :))",2,{FEATURES#Negative};{PRICE#Neutral};
+1896,Test,iPhone 7 Plus,Máy đẹp chạy mượt mà pin tốt camera chụp ảnh rất tốt xoá phông tốt nhưng sạc pin chậm sạc hơn 3h mới đầy vân tay nhạy nói chung rất thích iPhone 7 plus,5,{CAMERA#Positive};{FEATURES#Positive};{BATTERY#Neutral};{PERFORMANCE#Positive};{DESIGN#Positive};
+2759,Train,Samsung Galaxy A70,Hối hận đã mua a70 mở khóa vân tay quá tệ.pin ko đủ dùng trong ngày mặt lưng xấu tệ tgdd bán giá đắt quá nản với sản phẩm rồi,1,{FEATURES#Negative};{BATTERY#Negative};{PRICE#Negative};{GENERAL#Negative};
+1724,Test,Samsung Galaxy A50s,"T mua được 1 tháng, nói chung a50s thấy 5 triệu mua được, tất cả đều ok, nhưng cảm viến vân tay chậm( k quan tâm), máy mau nóng, pin tuột nhanh, sạc cũng nhanh thật, k phải khen chứ chơi game trên face mà còn lag đứng máy thì bó tay, mặc dù chưa chơi mấy game nặng",3,{FEATURES#Negative};{BATTERY#Neutral};{PERFORMANCE#Negative};{PRICE#Positive};{GENERAL#Positive};
+1731,Test,Samsung Galaxy A50s,"Mới mua e a50s hôm qua, về lâu thì chưa biết, nhưng trước mắt thì cảm nhận
+Vân tay tương đối nhạy, cam nét, loa nge nhạc âm thanh vừa đủ, pin mới dùng đc 2 ngày chưa test đc ở mức thế nào, thao tác những tác vụ thường ngày mượt, còn game ko chơi lên ko biết,",4,{CAMERA#Positive};{FEATURES#Positive};{BATTERY#Neutral};{PERFORMANCE#Positive};
+672,Test,Samsung Galaxy A71,Tôi không biết mấy các bạn nên nhưng của tôi thì quá ok. Vân tay nhạy. Chắc do các nha dán cường lực quá dày. Sau 3 lần sạc đủ 8 tiếng thì pin dùng cả ngày tối cần còn dư khoản 30%. Hiệu năng các thứ cũng vẫn ok. Ngoài việc nó giống a71 có thêm cái bút spen ra thì mọi thứ ok.,5,{FEATURES#Positive};{BATTERY#Positive};{PERFORMANCE#Positive};{DESIGN#Negative};{GENERAL#Positive};
+2595,Train,Xiaomi Redmi Note 9S,"Mình nhận được em 9S ngày ngày đầu ra mắt thị trường nhà. Đến hiện tại thì rất OK, mọi thứ đều ổn. Đặc biệt pin quá trâu bò, chơi game mượt mà không nóng máy nha,loa rõ, camera cũng đẹp nữa.... Rất thích em nó #XiaomiRedmiNote9S.",5,{CAMERA#Positive};{FEATURES#Positive};{BATTERY#Positive};{PERFORMANCE#Positive};{GENERAL#Positive};{OTHERS};
+1285,Train,Samsung Galaxy A50s,camera sau  chụp ảnh rất đẹp .nhưng trước mờ quá máy chơi game rất tốt  pin của a 50s thi ok,4,{CAMERA#Neutral};{BATTERY#Positive};{PERFORMANCE#Positive};
+3344,Train,Samsung Galaxy A50,"Mua con máy a50, pin lởm ra. Ko dùng gì để 1 đêm hết gần 50% pin. Hình như bọn này bán hàng trưng bay cho mình rồi. Làm ăn ko uy tín. Con nhân viên bán hàng thì ko niềm nơ tư vấn gì cả.",1,{BATTERY#Negative};{GENERAL#Negative};
+491,Test,Samsung Galaxy A70,"Hôm qua sỉn sỉn nên lỡ tay thanh toán online chiếc A70 này... 
+Qua 1 ngày trải nghiệm thấy cũng rất okey... Mỗi tội bắt sóng quá yếu 0 vạch 1 vạch.. ra ngoài nhà cao lắm 3 vạch. Thật không hiểu hãng samsung lại làm ra yếu sóng như vậy... 
+Giờ nếu trả lại hàng thì phải mất 2 triệu trắng rồi... Nếu đổi mới thì lỗi sóng yếu vẫn còn..... 
+Làm sao đây TGDD ?",2,{FEATURES#Negative};{GENERAL#Positive};{OTHERS};
+5070,Train,Samsung Galaxy J7,"Đã mua được 24h
+Pin yếu số với quảng cáo 5000Ap
+Con này pin tương đương 3000Ap
+Camera ổn , độ nhậy màn hình kén samsung J7",3,{CAMERA#Positive};{FEATURES#Negative};{BATTERY#Negative};
+5219,Train,iPhone 7 Plus,"Cho em hỏi e mới mua ip7 plus 32g do tay hơi ướt nên bấm nút home mạnh bgio bị dính
+Với cảm biết hok còn như truóc
+Cảm ứng thì lâu lâu nhãy lung tung
+Chất do nước vào
+Đt e sửa được hok và bao nhiêu tiền
+Sau đó xài ok như lúc đầu k ạ",5,{OTHERS};
+2341,Train,Samsung Galaxy J7,"Cám ứng kém thật , chơi game giât lag , ko mượt bằng j7 thế mới hài chứ . Đúng la quảng cáo",5,{FEATURES#Negative};{PERFORMANCE#Negative};{OTHERS};
+5305,Train,Samsung Galaxy A70,"Tôi mua a70 đc hơn 1 tháng thì phải đem tới trung tâm bảo hành samsung 4 lần vì máy bị lỗi cảm ứng , thsy màng hình cho tôi xoq thì về nhà tes vẫn bị lỗi ( chơi liên quân nút đánh lúc ăn lúc k bàn phím đt thì nút xóa bấm lúc ăn lúc k). Tiếp tục đem lên hãng thì ns do các ứng dụng bên phần mền thứ 3 gây ra, kêu hạng chế tải các ứng dụng bên CH PLAY về , bộ mua máy gần 10tr về để nghe và gọi à... khuyên ae chơi game k lên mua",1,{FEATURES#Negative};{PERFORMANCE#Negative};{SER&ACC#Negative};
+364,Dev,iPhone 11,"Tuyệt. Chất lượng hiển thị hơn hẳn iphone 11. Gọn nhẹ, ios thì mượt không cần phải suy nghĩ",5,{SCREEN#Positive};{PERFORMANCE#Positive};{GENERAL#Positive};
+7120,Train,Samsung Galaxy A70,Mình đang Sài GALAXY A70 khoảng mấy ngày nay A70 rất tuyệt vời đối với mình...! Còn các bạn thì sau.??? Hihi,5,{GENERAL#Positive};
+2312,Train,Samsung Galaxy A51,"A51 có chống nước không admin
+Mấy hôm trước em làm rơi xuống hồ cá cảnh. Em vớt lên vẫn sài được bình thường thường",5,{OTHERS};
+4160,Train,Samsung Galaxy A71,"Sámung A71 sài thì cũng ok,  nhưng tai nghe thì  quá tuệ , từ đó giờ mjh dùng nhiều điện thoại và tai nghe rồi, chỉ thấy con a71 này là quá dở",3,{GENERAL#Neutral};{SER&ACC#Negative};
+1227,Train,Samsung Galaxy A51,Galaxy a51 mình mới mua được 3 ngày mà sài thì pin tuột nhanh quá .pin ko cầm đươpc lâu,1,{BATTERY#Negative};
+223,Train,Samsung Galaxy A70,Không tốt chút nào mình mới mua về có bốn tháng lại hư hỏng bảo hành còn lại mất tiền các bạn nhớ cân nhắc khi mua Samsung galaxy a70 không đánh giá sao nào sạc thì cực nóng máy hỏng hóc thì lỗi thừa người dùng,5,{BATTERY#Negative};{SER&ACC#Negative};{OTHERS};
+441,Test,Samsung Galaxy A51,Ứng dụng hay out ra ngoài..camera mở lên hơn 20s là tắt..máy đơ giặt lag.màu sắc thì kém.sai lầm khi mua ss a51.máy hay bị tắt nguồn đột ngột.. Treo logo samsung.đánh giá 1* máy quá kém,1,{SCREEN#Negative};{CAMERA#Negative};{PERFORMANCE#Negative};{GENERAL#Negative};
+894,Test,Samsung Galaxy A70,A70 chơi liên quân nút di chuyển hay bị mất cảm ứg đang đi tự dưng bị đứng lại hơi buồn ở lỗi này,3,{PERFORMANCE#Negative};
+1137,Test,Samsung Galaxy A71,Mình mua a71 nay đươc hơn tháng sạt 3 lần pin mới ngon .9 phút 1 f trăm pin xem yootube.độ sáng 60%. Choi lq.8f.nói chung là ok.pin trâu màng hinh led rất oke.sat nhanh.vân tay củng đươc.nhan viên tgdđ phuc vu tốt.,5,{SCREEN#Positive};{FEATURES#Neutral};{BATTERY#Positive};{GENERAL#Positive};{SER&ACC#Positive};
+4033,Train,Samsung Galaxy A71,"Hello mọi người ! Nhật Trung TV 😘😘
+Mình mới mua máy sam sung A71 mình có test thử khi quay vlog máy chụp ảnh , quay video cũng ok nhưng không được nét , bật chống rung lên quay cũng ok .
+Pin sử dụng liên tục được tầm  6 tiếng ,  về sac thì nhanh khỏi phải bàn rồi , chơi geam máy ít nóng không như vỏ kim loại ,hiệu năng con chíp đỉnh đấy  , hệ điều hành android 10 trải nghiệm tốt.  
+            Youtuber     ( Nhật Trung TV ) nhé.",4,{CAMERA#Neutral};{BATTERY#Positive};{PERFORMANCE#Positive};{OTHERS};
+7652,Train,Xiaomi Redmi Note 9S,"Note 9s lại lỗi. 1 gyro ( phải nghiêng khoảng 15° thì ms chơi đc những tựa game cần gyro), 2 lỗi loa thoại ( nói chuyện điện thoại chả nghe đc cái j).",1,{FEATURES#Negative};{PERFORMANCE#Negative};{GENERAL#Negative};
+3666,Train,Samsung Galaxy A70,"A70 mọi thứ điều ổn định nhưng chơi game Liên Quân bị loạn cảm ứng , đi chuyển tướng nó bị đơ đơ lúc đi được lúc không",2,{PERFORMANCE#Negative};{GENERAL#Positive};
+2006,Train,iPhone 7 Plus,"minh mới mua Iphone 7plus hồi hôm qua, , máy dùng rất mượt, có phần pin nó mau tuột % quá",5,{BATTERY#Negative};{PERFORMANCE#Positive};
+876,Dev,Samsung Galaxy J7,"Dùng tạm ổn trong tầm giá mua lúc hơn 6tr. Dạng máy quốc dân kiểu như j7 prime hồi trước.
+Ưu:
+1. 128gb bộ nhớ
+2. Usb type c
+3. Loa thoại rõ ràng
+4. Pin ok
+5. Sạc tầm 1h30
+Nhược:
+1. Bự 
+2. Màn hình độ phân giải chưa cao
+3. Cụm cam sau thô
+4. Khe cắm sim và cắm sạc cảm giác không êm
+5. Khe cắm thẻ nhớ cũng không êm",3,{SCREEN#Negative};{FEATURES#Positive};{BATTERY#Positive};{STORAGE#Positive};{DESIGN#Negative};{PRICE#Neutral};{GENERAL#Positive};
+1927,Train,Samsung Galaxy A70,"Rất thất vọng mua tháng 8 2019 đến h 1 lần bảo hành đổi máy do sạc nóng lên bất thường, bây giời thì sạc không vào mua bộ cáp sạc chính hãng cũng sạc không vào chỉ có thể sữ dụng cáp sạc thường của xmobile. Lúc trước mua đt nào của samsung cũng rất vừa lòng nhưng a70 này thất vọng vô cùng",1,{BATTERY#Negative};{GENERAL#Negative};
+4926,Train,iPhone 7 Plus,"Iphone 7+ sài rất đả mượt mà, chụp ảnh xoá phông tuyệt vời, vân tay nhanh, pin ổn định!",5,{CAMERA#Positive};{FEATURES#Positive};{BATTERY#Positive};{PERFORMANCE#Positive};

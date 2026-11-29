@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Node
+node_modules/
+dist/
+
+# Dữ liệu và mô hình (không commit, tải riêng)
+data/raw/
+*.pt
+*.bin
+*.safetensors
+
+# Editor/OS
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+
+# VnCoreNLP download (python -m aspectra_ml.preprocess.fetch_vncorenlp)
+ml/vendor/
