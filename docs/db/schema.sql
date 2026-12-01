@@ -266,6 +266,19 @@ CREATE TABLE analysis_runs (
   CHECK (full_rerun OR status NOT IN ('pending_publish', 'rejected'))
 );
 CREATE UNIQUE INDEX analysis_runs_uq0 ON analysis_runs (status) WHERE status = 'published';
+CREATE TABLE batch_schedule (
+  id smallint DEFAULT 1,
+  enabled boolean DEFAULT false NOT NULL,
+  interval_days smallint DEFAULT 1 NOT NULL,
+  run_time time DEFAULT '02:00' NOT NULL,
+  next_run_at timestamptz,
+  set_by bigint REFERENCES users (id),
+  updated_at timestamptz DEFAULT now() NOT NULL,
+  PRIMARY KEY (id),
+  CHECK (id = 1),
+  CHECK (interval_days > 0),
+  CHECK (NOT enabled OR next_run_at IS NOT NULL)
+);
 CREATE TABLE aspect_priors (
   aspect_code varchar(12) REFERENCES aspects (code),
   p_global real NOT NULL,
@@ -352,18 +365,5 @@ CREATE TABLE run_metrics (
   CHECK (value >= 0),
   CHECK (metric_code NOT IN ('author_correction_rate', 'label_review_correction_rate', 'below_tau_rate', 'oov_rate') OR value BETWEEN 0 AND 1),
   CHECK (NOT flagged OR threshold IS NOT NULL)
-);
-CREATE TABLE batch_schedule (
-  id smallint DEFAULT 1,
-  enabled boolean DEFAULT false NOT NULL,
-  interval_days smallint DEFAULT 1 NOT NULL,
-  run_time time DEFAULT '02:00' NOT NULL,
-  next_run_at timestamptz,
-  set_by bigint REFERENCES users (id),
-  updated_at timestamptz DEFAULT now() NOT NULL,
-  PRIMARY KEY (id),
-  CHECK (id = 1),
-  CHECK (interval_days > 0),
-  CHECK (NOT enabled OR next_run_at IS NOT NULL)
 );
 COMMIT;

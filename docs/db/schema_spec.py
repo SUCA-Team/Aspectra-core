@@ -250,16 +250,24 @@ table("analysis_runs", "analysis", [
             "full_rerun OR status NOT IN ('pending_publish', 'rejected')"],
     indexes=["UNIQUE (status) WHERE status = 'published'"],
     note="Tại mỗi thời điểm có đúng một lượt chạy được công bố; lượt cũ chuyển sang superseded. Lượt theo lịch (full_rerun = false) công bố ngay, không qua chờ duyệt.")
+table("batch_schedule", "analysis", [
+    ("id", "smallint DEFAULT 1", "PN", None),
+    ("enabled", "boolean DEFAULT false", "N", None),
+    ("interval_days", "smallint DEFAULT 1", "N", None),
+    ("run_time", "time DEFAULT '02:00'", "N", None),
+    ("next_run_at", "timestamptz", "", None),
+    ("set_by", "bigint", "", "users.id"),
+    ("updated_at", "timestamptz DEFAULT now()", "N", None)],
+    checks=["id = 1", "interval_days > 0", "NOT enabled OR next_run_at IS NOT NULL"],
+    note="Lịch chạy batch do quản trị viên đặt (UC21); bảng chỉ có một dòng. Lượt theo lịch ghi triggered_by = set_by.")
 table("aspect_priors", "analysis", [
     ("aspect_code", "varchar(12)", "PN", "aspects.code"),
     ("p_global", "real", "N", None),
     ("c_value", "real", "N", None),
     ("updated_at", "timestamptz DEFAULT now()", "N", None),
-    # Thêm 30/11/2026 (đặt cuối vì ADD COLUMN luôn thêm vào cuối bảng): tỉ lệ chê toàn cục,
-    # dùng cho điểm chê đã làm mịn (IQR, mục 5.3.6, Bảng 5.48).
     ("p_global_neg", "real", "N", None)],
-    checks=["p_global BETWEEN 0 AND 1", "c_value > 0",
-            "p_global_neg BETWEEN 0 AND 1", "p_global + p_global_neg <= 1"])
+    checks=["p_global BETWEEN 0 AND 1", "c_value > 0", "p_global_neg BETWEEN 0 AND 1", "p_global + p_global_neg <= 1"],
+    note="P_global (tỉ lệ khen) và P_global_neg (tỉ lệ chê) đo trên tập huấn luyện; C là tham số làm mịn. Điểm chê đã làm mịn dùng P_global_neg.")
 table("analysis_results", "analysis", [
     ID,
     ("run_id", "bigint", "N", "analysis_runs.id"),
@@ -328,17 +336,6 @@ table("run_metrics", "analysis", [
             "metric_code NOT IN ('author_correction_rate', 'label_review_correction_rate', 'below_tau_rate', 'oov_rate') OR value BETWEEN 0 AND 1",
             "NOT flagged OR threshold IS NOT NULL"],
     note="Chỉ số theo dõi mô hình, tính ở cuối mỗi lượt batch. Cờ flagged bật khi chỉ số vượt ngưỡng; ngưỡng lưu cùng dòng để biết dòng được đánh giá theo ngưỡng nào.")
-
-table("batch_schedule", "analysis", [
-    ("id", "smallint DEFAULT 1", "PN", None),
-    ("enabled", "boolean DEFAULT false", "N", None),
-    ("interval_days", "smallint DEFAULT 1", "N", None),
-    ("run_time", "time DEFAULT '02:00'", "N", None),
-    ("next_run_at", "timestamptz", "", None),
-    ("set_by", "bigint", "", "users.id"),
-    ("updated_at", "timestamptz DEFAULT now()", "N", None)],
-    checks=["id = 1", "interval_days > 0", "NOT enabled OR next_run_at IS NOT NULL"],
-    note="Lịch chạy batch do quản trị viên đặt (UC21), một dòng duy nhất. run_time theo giờ Việt Nam; lượt theo lịch ghi triggered_by = set_by.")
 
 BY = {t["name"]: t for t in T}
 AREAS = {"account": "Tài khoản", "catalog": "Danh mục và đánh giá", "sales": "Mua bán", "analysis": "Phân tích"}

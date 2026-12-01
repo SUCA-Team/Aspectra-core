@@ -58,11 +58,11 @@ SELECT expect_fail('đóng yêu cầu khi chưa phản hồi', $q$INSERT INTO su
 SELECT expect_fail('lượt chạy theo lịch đi qua bước chờ duyệt', $q$INSERT INTO analysis_runs (model_version_id,status,finished_at) VALUES (1,'pending_publish',now())$q$);
 SELECT expect_fail('tỉ lệ theo dõi vượt 1', $q$INSERT INTO run_metrics (run_id,metric_code,value,sample_size) VALUES (1,'below_tau_rate',1.4,500)$q$);
 SELECT expect_fail('bật cờ vượt ngưỡng mà không lưu ngưỡng', $q$INSERT INTO run_metrics (run_id,metric_code,value,baseline,sample_size,flagged) VALUES (1,'prediction_psi',0.31,0,500,true)$q$);
--- Lịch chạy batch (UC21) và tỉ lệ chê toàn cục (30/11/2026)
-INSERT INTO batch_schedule (id) VALUES (1);
-SELECT expect_fail('lịch batch thứ hai', $q$INSERT INTO batch_schedule (id) VALUES (2)$q$);
-SELECT expect_fail('lịch batch chu kỳ 0 ngày', $q$UPDATE batch_schedule SET interval_days = 0 WHERE id = 1$q$);
-SELECT expect_fail('bật lịch batch mà chưa có lần chạy kế tiếp', $q$UPDATE batch_schedule SET enabled = true WHERE id = 1$q$);
+-- Lịch chạy batch và tham số làm mịn (bổ sung)
+INSERT INTO batch_schedule (id, enabled, interval_days, run_time, next_run_at, set_by) VALUES (1, true, 1, '02:00', now() + interval '1 day', 3);
+SELECT expect_fail('thêm dòng lịch thứ hai', $q$INSERT INTO batch_schedule (id) VALUES (2)$q$);
+SELECT expect_fail('chu kỳ lịch bằng 0 ngày', $q$UPDATE batch_schedule SET interval_days = 0$q$);
+SELECT expect_fail('bật lịch khi chưa có lần chạy kế tiếp', $q$UPDATE batch_schedule SET next_run_at = NULL$q$);
 SELECT expect_fail('tỉ lệ khen cộng tỉ lệ chê vượt 1', $q$INSERT INTO aspect_priors (aspect_code,p_global,c_value,p_global_neg) VALUES ('BATTERY',0.7,8,0.4)$q$);
 -- Truy vấn thống kê theo khía cạnh bằng mệnh đề FILTER (mục 5.2.3)
 INSERT INTO analysis_results (run_id,review_id,is_others,truncated) VALUES (1,1,false,false),(1,2,false,false);

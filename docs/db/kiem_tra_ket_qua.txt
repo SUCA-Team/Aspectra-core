@@ -11,110 +11,110 @@ INSERT 0 1
 INSERT 0 1
 INSERT 0 1
 CREATE FUNCTION
-NOTICE:  OK  bị từ chối: tồn kho âm (new row for relation "products" violates check constraint "products_stock_check")
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:27: NOTICE:  OK  bị từ chối: tồn kho âm (new row for relation "products" violates check constraint "products_stock_check")
  
 
-NOTICE:  OK  bị từ chối: giỏ hàng số lượng 0 (new row for relation "cart_items" violates check constraint "cart_items_quantity_check")
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:28: NOTICE:  OK  bị từ chối: giỏ hàng số lượng 0 (new row for relation "cart_items" violates check constraint "cart_items_quantity_check")
  
 
-NOTICE:  OK  bị từ chối: tổng tiền sai (new row for relation "orders" violates check constraint "orders_check1")
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:29: NOTICE:  OK  bị từ chối: tổng tiền sai (new row for relation "orders" violates check constraint "orders_check1")
  
 
-NOTICE:  OK  bị từ chối: gửi lặp cùng khóa chống trùng (duplicate key value violates unique constraint "orders_user_id_idempotency_key_key")
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:30: NOTICE:  OK  bị từ chối: gửi lặp cùng khóa chống trùng (duplicate key value violates unique constraint "orders_user_id_idempotency_key_key")
  
 
-NOTICE:  OK  bị từ chối: COD ở trạng thái chờ thanh toán (new row for relation "orders" violates check constraint "orders_check3")
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:31: NOTICE:  OK  bị từ chối: COD ở trạng thái chờ thanh toán (new row for relation "orders" violates check constraint "orders_check3")
  
 
-NOTICE:  OK  bị từ chối: hủy đơn không có lý do (new row for relation "orders" violates check constraint "orders_check2")
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:32: NOTICE:  OK  bị từ chối: hủy đơn không có lý do (new row for relation "orders" violates check constraint "orders_check2")
  
 
-NOTICE:  OK  bị từ chối: thanh toán thành công lần hai (duplicate key value violates unique constraint "payments_uq0")
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:33: NOTICE:  OK  bị từ chối: thanh toán thành công lần hai (duplicate key value violates unique constraint "payments_uq0")
  
 
-NOTICE:  OK  bị từ chối: đánh giá lần hai cho cùng dòng đơn (duplicate key value violates unique constraint "reviews_order_item_id_key")
- 
-
-INSERT 0 1
-INSERT 0 1
-NOTICE:  OK  bị từ chối: đánh giá gắn sai sản phẩm của dòng đơn (insert or update on table "reviews" violates foreign key constraint "reviews_order_item_id_product_id_fkey")
- 
-
-NOTICE:  OK  bị từ chối: đánh giá của người dùng không gắn đơn (new row for relation "reviews" violates check constraint "reviews_check")
- 
-
-NOTICE:  OK  bị từ chối: số sao 6 (new row for relation "reviews" violates check constraint "reviews_star_check")
- 
-
-NOTICE:  OK  bị từ chối: hai mô hình cùng hoạt động (duplicate key value violates unique constraint "model_versions_uq0")
- 
-
-NOTICE:  OK  bị từ chối: hai lượt chạy cùng được công bố (duplicate key value violates unique constraint "analysis_runs_uq0")
- 
-
- 
-
-NOTICE:  OK  bị từ chối: n_total không khớp (new row for relation "product_aspect_summary" violates check constraint "product_aspect_summary_check1")
-NOTICE:  OK  bị từ chối: độ tin cậy ngoài [0, 1] (new row for relation "aspect_sentiments" violates check constraint "aspect_sentiments_confidence_check")
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:34: NOTICE:  OK  bị từ chối: đánh giá lần hai cho cùng dòng đơn (duplicate key value violates unique constraint "reviews_order_item_id_key")
  
 
 INSERT 0 1
-NOTICE:  OK  bị từ chối: sửa nhật ký thao tác (audit_logs chỉ cho phép thêm dòng (UPDATE))
+INSERT 0 1
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:38: NOTICE:  OK  bị từ chối: đánh giá gắn sai sản phẩm của dòng đơn (insert or update on table "reviews" violates foreign key constraint "reviews_order_item_id_product_id_fkey")
  
 
-NOTICE:  OK  bị từ chối: xóa nhật ký thao tác (audit_logs chỉ cho phép thêm dòng (DELETE))
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:39: NOTICE:  OK  bị từ chối: đánh giá của người dùng không gắn đơn (new row for relation "reviews" violates check constraint "reviews_check")
  
 
-NOTICE:  OK  bị từ chối: xóa sạch nhật ký thao tác (audit_logs chỉ cho phép thêm dòng (TRUNCATE))
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:40: NOTICE:  OK  bị từ chối: số sao 6 (new row for relation "reviews" violates check constraint "reviews_star_check")
  
 
-NOTICE:  OK  bị từ chối: biến động tồn kho bằng 0 (new row for relation "inventory_movements" violates check constraint "inventory_movements_quantity_check")
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:41: NOTICE:  OK  bị từ chối: hai mô hình cùng hoạt động (duplicate key value violates unique constraint "model_versions_uq0")
  
 
-NOTICE:  OK  bị từ chối: điều chỉnh tồn kho tay không có người thực hiện (new row for relation "inventory_movements" violates check constraint "inventory_movements_check3")
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:42: NOTICE:  OK  bị từ chối: hai lượt chạy cùng được công bố (duplicate key value violates unique constraint "analysis_runs_uq0")
  
 
-NOTICE:  OK  bị từ chối: trừ tồn do đặt hàng mà không gắn đơn (new row for relation "inventory_movements" violates check constraint "inventory_movements_check")
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:43: NOTICE:  OK  bị từ chối: n_total không khớp (new row for relation "product_aspect_summary" violates check constraint "product_aspect_summary_check1")
+ 
+
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:44: NOTICE:  OK  bị từ chối: độ tin cậy ngoài [0, 1] (new row for relation "aspect_sentiments" violates check constraint "aspect_sentiments_confidence_check")
  
 
 INSERT 0 1
-NOTICE:  OK  bị từ chối: người viết sửa cùng khía cạnh lần hai (duplicate key value violates unique constraint "review_aspect_feedback_pkey")
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:47: NOTICE:  OK  bị từ chối: sửa nhật ký thao tác (audit_logs chỉ cho phép thêm dòng (UPDATE))
  
 
-NOTICE:  OK  bị từ chối: bỏ khía cạnh mà mô hình không nhận ra (new row for relation "review_aspect_feedback" violates check constraint "review_aspect_feedback_check")
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:48: NOTICE:  OK  bị từ chối: xóa nhật ký thao tác (audit_logs chỉ cho phép thêm dòng (DELETE))
  
 
-NOTICE:  OK  bị từ chối: yêu cầu hỗ trợ nêu đơn của người khác (insert or update on table "support_tickets" violates foreign key constraint "support_tickets_order_id_user_id_fkey")
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:49: NOTICE:  OK  bị từ chối: xóa sạch nhật ký thao tác (audit_logs chỉ cho phép thêm dòng (TRUNCATE))
  
 
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:50: NOTICE:  OK  bị từ chối: biến động tồn kho bằng 0 (new row for relation "inventory_movements" violates check constraint "inventory_movements_quantity_check")
  
 
-NOTICE:  OK  bị từ chối: đóng yêu cầu khi chưa phản hồi (new row for relation "support_tickets" violates check constraint "support_tickets_check3")
-NOTICE:  OK  bị từ chối: lượt chạy theo lịch đi qua bước chờ duyệt (new row for relation "analysis_runs" violates check constraint "analysis_runs_check2")
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:51: NOTICE:  OK  bị từ chối: điều chỉnh tồn kho tay không có người thực hiện (new row for relation "inventory_movements" violates check constraint "inventory_movements_check3")
  
 
- 
-
-NOTICE:  OK  bị từ chối: tỉ lệ theo dõi vượt 1 (new row for relation "run_metrics" violates check constraint "run_metrics_check")
-NOTICE:  OK  bị từ chối: bật cờ vượt ngưỡng mà không lưu ngưỡng (new row for relation "run_metrics" violates check constraint "run_metrics_check1")
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:52: NOTICE:  OK  bị từ chối: trừ tồn do đặt hàng mà không gắn đơn (new row for relation "inventory_movements" violates check constraint "inventory_movements_check")
  
 
 INSERT 0 1
-NOTICE:  OK  bị từ chối: lịch batch thứ hai (new row for relation "batch_schedule" violates check constraint "batch_schedule_id_check")
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:54: NOTICE:  OK  bị từ chối: người viết sửa cùng khía cạnh lần hai (duplicate key value violates unique constraint "review_aspect_feedback_pkey")
  
 
-NOTICE:  OK  bị từ chối: lịch batch chu kỳ 0 ngày (new row for relation "batch_schedule" violates check constraint "batch_schedule_interval_days_check")
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:55: NOTICE:  OK  bị từ chối: bỏ khía cạnh mà mô hình không nhận ra (new row for relation "review_aspect_feedback" violates check constraint "review_aspect_feedback_check")
  
 
-NOTICE:  OK  bị từ chối: bật lịch batch mà chưa có lần chạy kế tiếp (new row for relation "batch_schedule" violates check constraint "batch_schedule_check")
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:56: NOTICE:  OK  bị từ chối: yêu cầu hỗ trợ nêu đơn của người khác (insert or update on table "support_tickets" violates foreign key constraint "support_tickets_order_id_user_id_fkey")
  
 
-NOTICE:  OK  bị từ chối: tỉ lệ khen cộng tỉ lệ chê vượt 1 (new row for relation "aspect_priors" violates check constraint "aspect_priors_check")
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:57: NOTICE:  OK  bị từ chối: đóng yêu cầu khi chưa phản hồi (new row for relation "support_tickets" violates check constraint "support_tickets_check3")
+ 
+
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:58: NOTICE:  OK  bị từ chối: lượt chạy theo lịch đi qua bước chờ duyệt (new row for relation "analysis_runs" violates check constraint "analysis_runs_check2")
+ 
+
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:59: NOTICE:  OK  bị từ chối: tỉ lệ theo dõi vượt 1 (new row for relation "run_metrics" violates check constraint "run_metrics_check")
+ 
+
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:60: NOTICE:  OK  bị từ chối: bật cờ vượt ngưỡng mà không lưu ngưỡng (new row for relation "run_metrics" violates check constraint "run_metrics_check1")
+ 
+
+INSERT 0 1
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:63: NOTICE:  OK  bị từ chối: thêm dòng lịch thứ hai (new row for relation "batch_schedule" violates check constraint "batch_schedule_id_check")
+ 
+
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:64: NOTICE:  OK  bị từ chối: chu kỳ lịch bằng 0 ngày (new row for relation "batch_schedule" violates check constraint "batch_schedule_interval_days_check")
+ 
+
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:65: NOTICE:  OK  bị từ chối: bật lịch khi chưa có lần chạy kế tiếp (new row for relation "batch_schedule" violates check constraint "batch_schedule_check")
+ 
+
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:66: NOTICE:  OK  bị từ chối: tỉ lệ khen cộng tỉ lệ chê vượt 1 (new row for relation "aspect_priors" violates check constraint "aspect_priors_check")
  
 
 INSERT 0 2
 INSERT 0 2
-NOTICE:  OK  bị từ chối: rà soát nhãn đã xác nhận mà không ghi thời điểm (new row for relation "label_reviews" violates check constraint "label_reviews_check1")
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:70: NOTICE:  OK  bị từ chối: rà soát nhãn đã xác nhận mà không ghi thời điểm (new row for relation "label_reviews" violates check constraint "label_reviews_check1")
  
 
           1 | BATTERY     |     1 |     0 |       1
