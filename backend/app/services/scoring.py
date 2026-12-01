@@ -33,6 +33,11 @@ def enough_data(n_total: int, c: float) -> bool:
     return n_total >= c
 
 
+def composite(scores: list[float]) -> float:
+    """UC04 step 4: mean of the smoothed scores of the chosen aspects (TC-13)."""
+    return sum(scores) / len(scores)
+
+
 @dataclass(frozen=True)
 class Fences:
     q1: float

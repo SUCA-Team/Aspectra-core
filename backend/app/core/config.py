@@ -26,6 +26,13 @@ class Settings(BaseSettings):
     # VnCoreNLP jar + models; default: ml/vendor/vncorenlp on the host, /opt/vncorenlp in Docker.
     vncorenlp_dir: Path | None = None
 
+    # UC04 step 5: every Nth recommendation slot goes to a product without enough data
+    # (exploration; the report gives no ratio -> 5 = 20 %, THAY_DOI_CAN_DUA_VAO_BAO_CAO.md).
+    recommend_explore_every: int = 5
+
+    # Frontend route of the online payment page; POST /orders returns <prefix>/<payment_id>.
+    mock_pay_page_prefix: str = "/thanh-toan"
+
     # Fixed shipping fee in VND ("phí giao hàng cố định theo cấu hình", report 5.1.3).
     shipping_fee: int = 30_000
 

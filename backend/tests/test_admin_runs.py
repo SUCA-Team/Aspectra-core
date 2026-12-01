@@ -1,10 +1,14 @@
 """Phụ lục C /admin/runs (UC21, UC23). Acceptance: TC-58, TC-59."""
 
-import pytest
-from sqlalchemy import select
+from datetime import UTC, datetime, timedelta
 
-from app.models import AnalysisRun, AuditLog
+import pytest
+from sqlalchemy import func, select
+
+from app.core.config import get_settings
+from app.models import AnalysisRun, AuditLog, BatchSchedule
 from app.models.enums import RunStatus, UserRole
+from app.services.runs import RunService
 from tests.batch_data import add_reviews, seed_catalog
 from tests.conftest import ScriptedPredictor, bearer, login
 
@@ -106,3 +110,52 @@ async def test_reject_keeps_published_and_blocks_publish(api, db, admin, make_ru
     again = await api.post(f"/admin/runs/{full}/publish", json={}, headers=admin)
     assert again.status_code == 409 and again.json()["error"]["code"] == "INVALID_TRANSITION"
     assert (await db.get(AnalysisRun, first, populate_existing=True)).status is RunStatus.PUBLISHED
+
+
+async def test_tc62_scheduled_run_skipped_while_pending_publish(api, db, admin, make_runner):
+    """TC-62: full rerun pending; schedule due -> no run, one batch.schedule_skipped row,
+    next run moved one interval later; POST /admin/runs scope=new -> 409 PUBLISH_PENDING."""
+    _, full = await _published_then_full_rerun(api, db, admin, make_runner, flipped=0)
+    r = await api.put(
+        "/admin/runs/schedule",
+        json={"enabled": True, "interval_days": 1, "run_time": "02:00"},
+        headers=admin,
+    )
+    assert r.status_code == 200
+    schedule = await db.get(BatchSchedule, 1, populate_existing=True)
+    due = datetime.now(UTC) - timedelta(minutes=5)
+    schedule.next_run_at = due
+    await db.commit()
+    runs_before = await db.scalar(select(func.count()).select_from(AnalysisRun))
+
+    assert await RunService(db, get_settings()).run_due_schedule() is None  # worker tick
+
+    assert await db.scalar(select(func.count()).select_from(AnalysisRun)) == runs_before
+    skipped = (
+        await db.scalars(select(AuditLog).where(AuditLog.action == "batch.schedule_skipped"))
+    ).all()
+    assert len(skipped) == 1
+    schedule = await db.get(BatchSchedule, 1, populate_existing=True)
+    assert schedule.next_run_at == due + timedelta(days=1)
+
+    r = await api.post("/admin/runs", json={"scope": "new"}, headers=admin)
+    assert r.status_code == 409 and r.json()["error"]["code"] == "PUBLISH_PENDING"
+    assert (await db.get(AnalysisRun, full, populate_existing=True)).status is (
+        RunStatus.PENDING_PUBLISH
+    )
+
+
+async def test_tc63_invalid_interval_keeps_schedule_and_writes_no_audit(api, db, admin):
+    """TC-63: schedule off; PUT interval_days = 0 -> 422; schedule unchanged; no audit row."""
+    before = (await api.get("/admin/runs/schedule", headers=admin)).json()
+    assert before["enabled"] is False
+    audits_before = await db.scalar(select(func.count()).select_from(AuditLog))
+
+    r = await api.put(
+        "/admin/runs/schedule",
+        json={"enabled": True, "interval_days": 0, "run_time": "03:00"},
+        headers=admin,
+    )
+    assert r.status_code == 422 and "interval_days" in r.json()["error"]["fields"]
+    assert (await api.get("/admin/runs/schedule", headers=admin)).json() == before
+    assert await db.scalar(select(func.count()).select_from(AuditLog)) == audits_before
