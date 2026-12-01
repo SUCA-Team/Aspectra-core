@@ -5,8 +5,8 @@ for n, v in ENUMS.items():
     out.append(f"CREATE TYPE {n} AS ENUM ({', '.join(repr(x) for x in v)});")
 order = ["users", "brands", "aspects", "products", "auth_sessions", "user_preference_aspects", "audit_logs",
          "cart_items", "orders", "inventory_movements", "order_items", "reviews", "support_tickets", "payments", "order_status_history",
-         "model_versions", "analysis_runs", "aspect_priors", "analysis_results", "aspect_sentiments",
-         "product_aspect_summary", "label_reviews", "review_aspect_feedback", "run_metrics", "batch_schedule"]
+         "model_versions", "analysis_runs", "batch_schedule", "aspect_priors", "analysis_results", "aspect_sentiments",
+         "product_aspect_summary", "label_reviews", "review_aspect_feedback", "run_metrics"]
 assert sorted(order) == sorted(BY)
 for n in order:
     t = BY[n]; lines = []
