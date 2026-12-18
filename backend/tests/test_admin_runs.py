@@ -6,7 +6,7 @@ import pytest
 from sqlalchemy import func, select
 
 from app.core.config import get_settings
-from app.models import AnalysisRun, AuditLog, BatchSchedule
+from app.models import AnalysisRun, AuditLog, BatchSchedule, Review
 from app.models.enums import RunStatus, UserRole
 from app.services.runs import RunService
 from tests.batch_data import add_reviews, seed_catalog
@@ -84,10 +84,20 @@ async def test_tc58_tc59_sample_check_required_then_publish(api, db, admin, make
         {"aspect_code": "BATTERY", "old": "positive", "new": "negative"}
     ]
 
+    product = await db.scalar(select(Review.product_id).limit(1))
+
+    async def battery() -> tuple[int, int, int]:
+        body = (await api.get(f"/products/{product}/aspects")).json()
+        cell = next(a for a in body["aspects"] if a["code"] == "BATTERY")
+        return body["run_id"], cell["n_pos"], cell["n_neg"]
+
+    assert await battery() == (first, 100, 0)
+
     r = await api.post(f"/admin/runs/{full}/publish", json={}, headers=admin)  # TC-58
     assert r.status_code == 409 and r.json()["error"]["code"] == "SAMPLE_CHECK_REQUIRED"
     run = await db.get(AnalysisRun, full, populate_existing=True)
     assert run.status is RunStatus.PENDING_PUBLISH
+    assert await battery() == (first, 100, 0)  # public figures unchanged
 
     r = await api.post(  # TC-59
         f"/admin/runs/{full}/publish", json={"sample_checked": True}, headers=admin
@@ -95,6 +105,7 @@ async def test_tc58_tc59_sample_check_required_then_publish(api, db, admin, make
     assert r.status_code == 200 and r.json()["status"] == "published"
     old = await db.get(AnalysisRun, first, populate_existing=True)
     assert old.status is RunStatus.SUPERSEDED
+    assert await battery() == (full, 90, 10)  # the store now reads the new run
 
 
 async def test_low_flip_rate_publishes_without_sample_check(api, db, admin, make_runner):
