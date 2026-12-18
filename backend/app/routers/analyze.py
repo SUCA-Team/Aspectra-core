@@ -6,19 +6,17 @@ from functools import lru_cache
 
 from fastapi import APIRouter, Request, Response
 
-from app.batch.reference_data import ASPECTS
 from app.core.config import get_settings
 from app.core.errors import AppError, ErrorResponse
 from app.core.latency import latency_recorder
 from app.core.predictor import get_predictor
 from app.core.rate_limit import RateLimiter
 from app.core.security import decode_access_token
-from app.schemas.analyze import AnalyzedAspect, AnalyzeRequest, AnalyzeResponse
+from app.schemas.analyze import AnalyzeRequest, AnalyzeResponse
+from app.services.analysis import to_response
 
 router = APIRouter(tags=["analyze"])
 MAX_CHARS = 1000
-_NAMES = dict(ASPECTS)
-_ORDER = {code: i for i, (code, _) in enumerate(ASPECTS)}
 
 
 @lru_cache
@@ -59,18 +57,4 @@ def analyze(data: AnalyzeRequest, request: Request, response: Response) -> Analy
     elapsed_ms = (time.perf_counter() - start) * 1000
     latency_recorder.record(elapsed_ms)  # latency_p95_ms (Bảng 5.55)
     response.headers["Server-Timing"] = f"inference;dur={elapsed_ms:.1f}"
-    aspects = sorted(p.aspects.items(), key=lambda kv: _ORDER.get(kv[0], 99))
-    return AnalyzeResponse(
-        aspects=[
-            AnalyzedAspect(
-                aspect_code=code,
-                name_vi=_NAMES.get(code, code),
-                polarity=a.polarity,
-                confidence=a.confidence,
-                below_tau=a.below_tau,
-            )
-            for code, a in aspects
-        ],
-        is_others=p.is_others,
-        truncated=p.truncated,
-    )
+    return to_response(p)

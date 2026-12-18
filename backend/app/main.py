@@ -20,6 +20,7 @@ from app.routers import (
     auth,
     catalog,
     health,
+    reviews,
     shopping,
 )
 
@@ -64,6 +65,7 @@ def create_app() -> FastAPI:
     app.include_router(catalog.router, prefix=prefix)
     app.include_router(shopping.router, prefix=prefix)
     app.include_router(admin_orders.router, prefix=prefix)
+    app.include_router(reviews.router, prefix=prefix)
     app.include_router(analyze.router, prefix=prefix)
     app.include_router(admin_runs.router, prefix=prefix)
     use_error_schema_in_openapi(app)
