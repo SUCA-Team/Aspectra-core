@@ -19,6 +19,8 @@ from app.models import (
 )
 from app.models.enums import ModerationStatus, Polarity, ProductStatus, RunStatus
 
+LOW_STOCK_MAX = 5  # "sắp hết": 1..5 units (UC15, MH-16)
+
 
 @dataclass(frozen=True)
 class ProductRow:
@@ -110,6 +112,47 @@ class CatalogRepository:
             "newest": [Product.created_at.desc(), Product.id.desc()],
         }[sort]
         rows = (await self.db.execute(query.order_by(*order).offset(offset).limit(limit))).all()
+        return [self._row(r) for r in rows], total or 0
+
+    async def admin_search(
+        self,
+        *,
+        q: str | None,
+        brand_id: int | None,
+        stock_state: str | None,
+        status: ProductStatus | None,
+        sort_by: str | None,
+        descending: bool,
+        offset: int,
+        limit: int,
+    ) -> tuple[list[ProductRow], int]:
+        """UC15 list: discontinued products included; `q` matches name or SKU."""
+        query, stats = self._product_query()
+        if q:
+            query = query.where(
+                Product.name.icontains(q, autoescape=True)
+                | Product.sku.icontains(q, autoescape=True)
+            )
+        if brand_id is not None:
+            query = query.where(Product.brand_id == brand_id)
+        if stock_state == "low":
+            query = query.where(Product.stock.between(1, LOW_STOCK_MAX))
+        elif stock_state == "out":
+            query = query.where(Product.stock == 0)
+        if status is not None:
+            query = query.where(Product.status == status)
+        total = await self.db.scalar(select(func.count()).select_from(query.subquery()))
+        column = {
+            None: Product.id,
+            "name": Product.name,
+            "price": Product.price,
+            "stock": Product.stock,
+            "avg_star": stats.c.avg_star,
+            "status": Product.status,
+        }[sort_by]
+        first = column.desc() if descending else column.asc()
+        query = query.order_by(first.nulls_last(), Product.id.desc() if descending else Product.id)
+        rows = (await self.db.execute(query.offset(offset).limit(limit))).all()
         return [self._row(r) for r in rows], total or 0
 
     async def get(self, product_id: int) -> ProductRow | None:
