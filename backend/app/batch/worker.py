@@ -21,6 +21,7 @@ from app.core.config import Settings
 from app.core.errors import AppError
 from app.models import AnalysisRun
 from app.models.enums import RunStatus
+from app.services.model_rollback import roll_back_model
 from app.services.runs import RunService
 
 log = logging.getLogger(__name__)
@@ -73,15 +74,20 @@ class BatchWorker:
 
     async def recover(self) -> int:
         async with self.sessionmaker() as db:
-            result = await db.execute(
-                update(AnalysisRun)
-                .where(AnalysisRun.status == RunStatus.RUNNING)
-                .values(status=RunStatus.FAILED, finished_at=datetime.now(UTC))
+            failed = list(
+                await db.scalars(
+                    update(AnalysisRun)
+                    .where(AnalysisRun.status == RunStatus.RUNNING)
+                    .values(status=RunStatus.FAILED, finished_at=datetime.now(UTC))
+                    .returning(AnalysisRun)
+                )
             )
+            for run in failed:  # a new model's full rerun: the previous model comes back
+                await roll_back_model(db, run, None, "run_failed")
             await db.commit()
-        if result.rowcount:
-            log.warning("batch worker: marked %s interrupted run(s) failed", result.rowcount)
-        return result.rowcount or 0
+        if failed:
+            log.warning("batch worker: marked %s interrupted run(s) failed", len(failed))
+        return len(failed)
 
     def submit(self, run_id: int) -> None:
         if run_id in self._tasks and not self._tasks[run_id].done():

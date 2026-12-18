@@ -41,6 +41,7 @@ from app.models import (
     Review,
 )
 from app.models.enums import ModerationStatus, Polarity, RunStatus
+from app.services.model_rollback import roll_back_model
 from app.services.scoring import Prior, iqr_flags, smoothed
 
 log = logging.getLogger(__name__)
@@ -133,11 +134,14 @@ class BatchRunner:
 
     async def _mark_failed(self, run_id: int) -> None:
         async with self.sessionmaker() as db:
-            await db.execute(
+            failed = await db.scalar(
                 update(AnalysisRun)
                 .where(AnalysisRun.id == run_id, AnalysisRun.status == RunStatus.RUNNING)
                 .values(status=RunStatus.FAILED, finished_at=datetime.now(UTC))
+                .returning(AnalysisRun)
             )
+            if failed is not None:  # a new model's full rerun: the previous model comes back
+                await roll_back_model(db, failed, None, "run_failed")
             await db.commit()
 
     async def _run(self, run_id: int) -> RunOutcome:

@@ -13,6 +13,7 @@ from app.core.errors import ErrorResponse
 from app.models import AnalysisRun, BatchSchedule
 from app.models.enums import MonitorMetric
 from app.schemas.common import Page, PageParams
+from app.schemas.models import DecisionIn, ModelApproved, ModelOut, ModelsChanged, ModelsOverview
 from app.schemas.runs import (
     DiffOut,
     MonitoringPoint,
@@ -23,6 +24,7 @@ from app.schemas.runs import (
     ScheduleIn,
     ScheduleOut,
 )
+from app.services.models import ModelAdminService
 from app.services.runs import RunService
 
 router = APIRouter(prefix="/admin", tags=["admin: batch"])
@@ -152,3 +154,54 @@ async def monitoring(
         model_id, metric_code, date_from, date_to
     )
     return [MonitoringPoint(**r) for r in rows]
+
+
+# ---- UC20, UC22: model versions ----------------------------------------------------------------
+
+
+@router.get("/models", responses=_e)
+async def list_models(_: AdminPrincipal, db: DbSession) -> ModelsOverview:
+    """Versions (active, candidate, then retired newest first), current smoothing constants and
+    the QT-04 counters: author-corrected reviews against ~780, days since training."""
+    return await ModelAdminService(db, get_settings()).overview()
+
+
+@router.get("/models/{model_id}", responses=_e404)
+async def get_model(model_id: int, _: AdminPrincipal, db: DbSession) -> ModelOut:
+    return await ModelAdminService(db, get_settings()).get(model_id)
+
+
+@router.post("/models/{model_id}/approve", responses=_e409)
+async def approve_model(
+    model_id: int, data: DecisionIn, principal: AdminPrincipal, db: DbSession, request: Request
+) -> ModelApproved:
+    """UC22: the candidate becomes active for new analyses, the old model is retired and a full
+    rerun starts. Public figures keep reading the published run until UC23."""
+    models, run = await ModelAdminService(db, get_settings()).approve(
+        principal.user, model_id, data.note
+    )
+    worker = _worker(request)
+    if worker is not None and worker.active:
+        worker.submit(run.id)
+    return ModelApproved(models=models, run=await _one(run, db, request))
+
+
+@router.post("/models/{model_id}/reject", responses=_e409)
+async def reject_model(
+    model_id: int, data: DecisionIn, principal: AdminPrincipal, db: DbSession
+) -> ModelsChanged:
+    """UC22 3a: the current model stays; the candidate is retired."""
+    models = await ModelAdminService(db, get_settings()).reject(principal.user, model_id, data.note)
+    return ModelsChanged(models=models)
+
+
+@router.post("/models/{model_id}/restore", responses=_e409)
+async def restore_model(
+    model_id: int, data: DecisionIn, principal: AdminPrincipal, db: DbSession
+) -> ModelsChanged:
+    """UC20 step 3: a retired version becomes the candidate again (409 INVALID_TRANSITION when
+    it is not retired or a candidate exists)."""
+    models = await ModelAdminService(db, get_settings()).restore(
+        principal.user, model_id, data.note
+    )
+    return ModelsChanged(models=models)

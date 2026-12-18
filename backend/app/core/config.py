@@ -48,6 +48,10 @@ class Settings(BaseSettings):
     batch_timezone: str = "Asia/Ho_Chi_Minh"
     # UC23: polarity-flip rate above which a manual sample check is required (illustrative 3%).
     diff_flip_threshold: float = 0.03
+    # QT-04 triggers shown on the model page (UC20, report 5.3.6): ~10% of the 7,786 training
+    # reviews corrected by their authors, or this many days since the last training.
+    retrain_review_target: int = 780
+    retrain_after_days: int = 90
 
     # ModelMonitor (Bảng 5.55): starting thresholds; stored with every run_metrics row.
     monitor_min_sample_rate: int = 200  # aspects, for rates
