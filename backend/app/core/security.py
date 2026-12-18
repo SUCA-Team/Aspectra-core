@@ -4,6 +4,7 @@ import uuid
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
+import anyio
 import jwt
 from pwdlib import PasswordHash
 
@@ -24,6 +25,20 @@ def verify_password(password: str, password_hash: str | None) -> bool:
         _hasher.verify(password, _DUMMY_HASH)
         return False
     return _hasher.verify(password, password_hash)
+
+
+# argon2id is deliberately slow (~50-100 ms of CPU). Called directly inside a request handler it
+# stops the event loop, so every other request waits (found by the NF-02 load test at 200
+# users: logins up to 9 s, P99 of other endpoints 1.2-2 s). The argon2 library releases the GIL
+# while hashing, so worker threads really run in parallel.
+
+
+async def hash_password_async(password: str) -> str:
+    return await anyio.to_thread.run_sync(hash_password, password)
+
+
+async def verify_password_async(password: str, password_hash: str | None) -> bool:
+    return await anyio.to_thread.run_sync(verify_password, password, password_hash)
 
 
 @dataclass(frozen=True)
