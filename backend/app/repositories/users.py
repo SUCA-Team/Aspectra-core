@@ -23,13 +23,49 @@ class UserRepository:
         await self.db.flush()
         return user
 
-    async def list(self, role: UserRole | None, offset: int, limit: int) -> tuple[list[User], int]:
-        query = select(User)
+    async def list(
+        self,
+        role: UserRole | None,
+        sort_by: str | None,
+        descending: bool,
+        offset: int,
+        limit: int,
+    ) -> tuple[list[tuple[User, datetime | None]], int]:
+        """Rows: (user, last login). Default order: creation order. Empty values last (BE-12)."""
+        last_login = _last_login()
+        query = select(User, last_login.c.at).outerjoin(last_login, last_login.c.user_id == User.id)
         if role is not None:
             query = query.where(User.role == role)
         total = await self.db.scalar(select(func.count()).select_from(query.subquery()))
-        rows = await self.db.scalars(query.order_by(User.id).offset(offset).limit(limit))
-        return list(rows), total or 0
+        if sort_by is None:
+            order_by = [User.id]
+        else:
+            key = {
+                "full_name": User.full_name,
+                "role": User.role,  # declaration order of user_role
+                "is_locked": ~User.is_active,
+                "last_login_at": last_login.c.at,
+            }[sort_by]
+            order_by = [
+                (key.desc() if descending else key.asc()).nulls_last(),
+                User.id.desc() if descending else User.id,
+            ]
+        rows = await self.db.execute(query.order_by(*order_by).offset(offset).limit(limit))
+        return [(u, at) for u, at in rows], total or 0
+
+    async def last_login(self, user_id: int) -> datetime | None:
+        return await self.db.scalar(
+            select(func.max(AuthSession.created_at)).where(AuthSession.user_id == user_id)
+        )
+
+
+def _last_login():
+    """A session is created at each login, so the newest session is the last login."""
+    return (
+        select(AuthSession.user_id, func.max(AuthSession.created_at).label("at"))
+        .group_by(AuthSession.user_id)
+        .subquery()
+    )
 
 
 class SessionRepository:

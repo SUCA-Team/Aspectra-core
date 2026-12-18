@@ -1,5 +1,6 @@
 """Phụ lục C: /admin/users (UC19)."""
 
+from datetime import datetime
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, status
@@ -9,15 +10,15 @@ from app.core.deps import AdminPrincipal
 from app.core.errors import ErrorResponse
 from app.models import User
 from app.models.enums import UserRole
-from app.schemas.common import Page, PageParams
-from app.schemas.users import UserCreate, UserOut, UserUpdate
+from app.schemas.common import Page, PageParams, SortOrder
+from app.schemas.users import UserColumn, UserCreate, UserOut, UserUpdate
 from app.services.users import UserAdminService
 
 router = APIRouter(prefix="/admin/users", tags=["admin: users"])
 _errors = {r: {"model": ErrorResponse} for r in (401, 403)}
 
 
-def _out(u: User) -> UserOut:
+def _out(u: User, last_login_at: datetime | None = None) -> UserOut:
     return UserOut(
         id=u.id,
         email=u.email,
@@ -25,6 +26,7 @@ def _out(u: User) -> UserOut:
         role=u.role,
         is_locked=not u.is_active,
         created_at=u.created_at,
+        last_login_at=last_login_at,
     )
 
 
@@ -34,9 +36,15 @@ async def list_users(
     db: DbSession,
     paging: Annotated[PageParams, Depends()],
     role: UserRole | None = None,
+    sort_by: UserColumn | None = None,
+    order: SortOrder = "asc",
 ) -> Page[UserOut]:
-    users, total = await UserAdminService(db).list(role, paging.offset, paging.size)
-    return Page(items=[_out(u) for u in users], page=paging.page, size=paging.size, total=total)
+    """Creation order without sort_by. Accounts that never logged in come last by last_login_at."""
+    users, total = await UserAdminService(db).list(
+        role, sort_by, order == "desc", paging.offset, paging.size
+    )
+    items = [_out(u, at) for u, at in users]
+    return Page(items=items, page=paging.page, size=paging.size, total=total)
 
 
 @router.post(
@@ -55,5 +63,6 @@ async def create_user(data: UserCreate, principal: AdminPrincipal, db: DbSession
 async def update_user(
     user_id: int, data: UserUpdate, principal: AdminPrincipal, db: DbSession
 ) -> UserOut:
-    user = await UserAdminService(db).update(principal.user, user_id, data)
-    return _out(user)
+    service = UserAdminService(db)
+    user = await service.update(principal.user, user_id, data)
+    return _out(user, await service.last_login(user.id))

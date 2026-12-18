@@ -14,6 +14,10 @@ class UserOut(BaseModel):
     role: UserRole
     is_locked: bool
     created_at: datetime
+    last_login_at: datetime | None  # newest login session; None: never logged in
+
+
+UserColumn = Literal["full_name", "role", "is_locked", "last_login_at"]
 
 
 class UserUpdate(BaseModel):
