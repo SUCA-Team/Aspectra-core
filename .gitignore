@@ -21,3 +21,6 @@ data/raw/
 
 # VnCoreNLP download (python -m aspectra_ml.preprocess.fetch_vncorenlp)
 ml/vendor/
+
+# Load-test output (backend/loadtest/README.md)
+loadtest-out/

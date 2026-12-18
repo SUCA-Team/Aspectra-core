@@ -1,0 +1,11 @@
+# Load-test override (NF-02, NF-07; report 7.2). Use together with docker-compose.yml:
+#   docker compose -f infra/docker-compose.yml -f infra/docker-compose.loadtest.yml up -d backend
+# The backend then serves the copy "<POSTGRES_DB>_loadtest" (created by backend/loadtest/README.md
+# step 1), without --reload, so the dev data is untouched and the process is production-like.
+# Back to dev:  docker compose -f infra/docker-compose.yml up -d backend
+
+services:
+  backend:
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-aspectra}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-aspectra}_loadtest
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
