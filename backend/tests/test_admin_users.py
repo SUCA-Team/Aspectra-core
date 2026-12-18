@@ -154,3 +154,49 @@ async def test_non_admin_cannot_create(api, make_user):
     await make_user(UserRole.CATEGORY_MANAGER, "qlnh@aspectra.vn")
     token = await login(api, "qlnh@aspectra.vn")
     assert (await api.post("/admin/users", json=STAFF, headers=bearer(token))).status_code == 403
+
+
+async def test_be12_sorting_and_last_login(api, db, make_user, admin_token):
+    from sqlalchemy import update
+
+    from app.models import AuthSession, User
+
+    admin = bearer(admin_token)
+    await make_user(UserRole.SALES_STAFF, "an@aspectra.vn", name="An")
+    await make_user(UserRole.CS_AGENT, "chi@aspectra.vn", name="Chi")
+    locked = await make_user(UserRole.CATEGORY_MANAGER, "binh@aspectra.vn", name="Bình")
+    await db.execute(update(User).where(User.id == locked.id).values(is_active=False))
+    await db.commit()
+    await login(api, "an@aspectra.vn")  # Chi and Bình never log in
+
+    async def listed(**params) -> list[dict]:
+        r = await api.get("/admin/users", params=params, headers=admin)
+        assert r.status_code == 200, r.text
+        return r.json()["items"]
+
+    users = {u["email"]: u for u in await listed()}
+    assert users["an@aspectra.vn"]["last_login_at"] is not None
+    assert users["chi@aspectra.vn"]["last_login_at"] is None
+    an = await db.scalar(
+        select(AuthSession.created_at).join(User).where(User.email == "an@aspectra.vn")
+    )
+    assert users["an@aspectra.vn"]["last_login_at"].startswith(an.isoformat()[:19])
+
+    names = [u["full_name"] for u in await listed(sort_by="full_name", order="desc")]
+    assert names[:3] == ["Test", "Chi", "Bình"] and names[-1] == "An"
+    # Never logged in: last, in both directions.
+    for order in ("asc", "desc"):
+        emails = [u["email"] for u in await listed(sort_by="last_login_at", order=order)]
+        assert set(emails[-2:]) == {"chi@aspectra.vn", "binh@aspectra.vn"}
+    assert (await listed(sort_by="is_locked", order="desc"))[0]["email"] == "binh@aspectra.vn"
+    roles = [u["role"] for u in await listed(sort_by="role")]
+    assert roles == ["sales_staff", "category_manager", "cs_agent", "admin"]
+    # Sorting happens before paging.
+    page = await listed(sort_by="full_name", size=1, page=2)
+    assert [u["full_name"] for u in page] == ["Bình"]
+    for bad in ({"sort_by": "email"}, {"sort_by": "role", "order": "up"}):
+        r = await api.get("/admin/users", params=bad, headers=admin)
+        assert r.status_code == 422 and r.json()["error"]["code"] == "VALIDATION_ERROR"
+
+    r = await api.patch(f"/admin/users/{locked.id}", json={"is_locked": False}, headers=admin)
+    assert r.status_code == 200 and r.json()["last_login_at"] is None

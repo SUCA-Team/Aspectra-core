@@ -3,6 +3,8 @@
 Every change is written to audit_logs.
 """
 
+from datetime import datetime
+
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -23,8 +25,18 @@ class UserAdminService:
         self.sessions = SessionRepository(db)
         self.audit = AuditLogRepository(db)
 
-    async def list(self, role: UserRole | None, offset: int, limit: int) -> tuple[list[User], int]:
-        return await self.users.list(role, offset, limit)
+    async def list(
+        self,
+        role: UserRole | None,
+        sort_by: str | None,
+        descending: bool,
+        offset: int,
+        limit: int,
+    ) -> tuple[list[tuple[User, datetime | None]], int]:
+        return await self.users.list(role, sort_by, descending, offset, limit)
+
+    async def last_login(self, user_id: int) -> datetime | None:
+        return await self.users.last_login(user_id)
 
     async def create(self, actor: User, data: UserCreate) -> User:
         if data.role == UserRole.BUYER:
