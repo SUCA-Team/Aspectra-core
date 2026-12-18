@@ -1,0 +1,2311 @@
+source_ref,matched
+train:9,brand:oppo|samsung;model:a9
+train:10,brand:xiaomi
+train:17,model:j6+
+train:30,brand:samsung;model:a20s
+train:32,brand:iphone
+train:34,brand:xiaomi
+train:41,brand:oppo;model:s20|x2
+train:43,brand:vsmart
+train:48,model:note10
+train:54,brand:xiaomi
+train:62,brand:samsung
+train:71,short:ss
+train:74,short:ip
+train:80,brand:huawei
+train:82,brand:oppo
+train:85,model:a70
+train:92,brand:oppo;model:f7
+train:94,brand:samsung
+train:98,model:a5s
+train:110,brand:galaxy
+train:111,short:ss
+train:112,model:note 8
+train:113,brand:samsung
+train:117,brand:realme
+train:119,model:a9
+train:120,brand:samsung
+train:121,brand:apple|iphone
+train:124,brand:samsung
+train:135,brand:oppo|realme|vivo
+train:139,model:s20
+train:142,brand:oppo;model:f11
+train:143,model:m7
+train:144,brand:xiaomi
+train:148,brand:vsmart;model:active 3
+train:155,brand:redmi
+train:161,brand:samsung
+train:168,brand:iphone
+train:172,brand:realme
+train:173,brand:itel
+train:177,model:7 plus
+train:180,brand:oppo|realme;model:a3|c2
+train:183,short:ss;model:a50
+train:186,brand:vivo
+train:188,brand:redmi
+train:191,brand:samsung;model:a50|a50s
+train:194,brand:xiaomi
+train:196,brand:vivo;model:y19
+train:201,brand:realme
+train:202,brand:vsmart
+train:204,brand:samsung
+train:207,short:sam
+train:213,model:note 10
+train:222,brand:oppo
+train:224,short:ios
+train:231,brand:oppo;model:a92
+train:232,brand:oppo;model:a12|a5
+train:237,brand:oppo
+train:246,brand:huawei|samsung;model:a50|a70
+train:259,brand:oppo
+train:263,brand:redmi|xiaomi;model:note 7
+train:265,brand:redmi|xiaomi;model:note 8|note 9s
+train:270,brand:vivo
+train:275,brand:realme|redmi;model:c3
+train:282,model:a70
+train:287,brand:redmi|xiaomi;model:note 7
+train:288,model:note 8
+train:294,short:xs
+train:301,brand:oppo
+train:302,brand:iphone
+train:307,brand:oppo;model:a9
+train:308,short:xs
+train:309,brand:samsung
+train:313,brand:realme
+train:314,brand:iphone
+train:317,brand:realme
+train:318,brand:xiaomi
+train:320,brand:samsung;model:j8
+train:322,brand:oppo;model:reno 4
+train:323,short:ss
+train:326,brand:vivo;model:y11
+train:327,model:s20
+train:337,brand:apple
+train:342,short:ios
+train:346,model:note 10
+train:349,brand:nokia
+train:350,model:note 9s
+train:357,brand:samsung;model:active 3|m20
+train:359,brand:oppo;model:reno
+train:363,short:ss;model:a5
+train:364,model:7 plus
+train:371,model:active 3
+train:372,model:a50|a50s
+train:376,model:a5s
+train:383,brand:oppo;model:f1s
+train:388,brand:xiaomi
+train:435,brand:asus
+train:438,brand:samsung;model:a30|a50
+train:439,brand:oppo;model:x2
+train:443,brand:lenovo
+train:445,brand:vsmart;model:joy3
+train:453,brand:iphone|vsmart
+train:460,brand:oppo;model:reno2
+train:469,brand:nokia|realme;model:s60
+train:472,model:k2
+train:474,model:a70
+train:477,brand:nokia
+train:478,brand:redmi;model:note 8
+train:485,brand:realme|redmi;model:c1
+train:486,brand:oppo;model:a50s|a9
+train:490,short:ss
+train:491,brand:oppo
+train:503,brand:realme
+train:506,brand:iphone;model:7 plus
+train:510,brand:iphone;model:s20
+train:517,brand:huawei
+train:520,model:k20
+train:522,model:j7
+train:524,brand:iphone
+train:527,model:reno|reno 4
+train:530,brand:xiaomi;model:note 7
+train:532,brand:huawei|xiaomi
+train:541,model:a50
+train:544,brand:vivo
+train:549,brand:oppo
+train:564,model:note 10
+train:565,brand:realme|xiaomi
+train:577,model:j2
+train:582,model:7plus
+train:584,brand:oppo
+train:585,brand:nokia
+train:586,model:reno3
+train:596,brand:iphone|samsung
+train:598,brand:iphone
+train:599,brand:iphone
+train:600,model:joy 3
+train:606,brand:oppo;model:a9
+train:608,model:a50
+train:616,model:j4
+train:617,brand:iphone
+train:621,brand:xiaomi;model:note 9
+train:627,model:j7
+train:629,brand:samsung
+train:630,brand:iphone
+train:635,brand:samsung;short:ss;model:m31
+train:636,brand:oppo
+train:637,model:note 10|note 9
+train:639,brand:vivo
+train:643,short:ip;model:7 plus
+train:644,brand:huawei
+train:645,brand:iphone
+train:649,brand:oppo
+train:650,brand:oppo;model:a91
+train:658,brand:vsmart;model:joy 3
+train:671,brand:redmi;model:note 4
+train:672,short:sam;model:a51
+train:674,model:live 4
+train:676,brand:vivo
+train:678,brand:samsung;short:ss;model:a10s
+train:679,brand:nokia|sony
+train:682,brand:realme;model:c2
+train:689,brand:nokia;model:x5
+train:700,model:a71
+train:702,brand:nokia;model:a20s
+train:709,brand:redmi|xiaomi;short:mi4;model:5 plus|note 7
+train:711,brand:oppo
+train:713,model:a92
+train:717,model:a6
+train:718,brand:oppo;short:ss
+train:720,brand:iphone
+train:737,short:ss
+train:754,brand:samsung
+train:756,brand:vivo
+train:758,brand:oppo;model:f9
+train:762,brand:iphone|samsung;model:a70
+train:769,brand:vivo|xiaomi;model:9pro
+train:774,model:a5s
+train:787,short:ss
+train:790,brand:vsmart
+train:792,brand:iphone
+train:794,brand:realme
+train:802,brand:galaxy;model:a31
+train:806,model:f11
+train:809,model:v19
+train:810,brand:samsung
+train:817,short:xr
+train:827,brand:xiaomi
+train:829,brand:oppo;model:f11
+train:832,brand:iphone;model:11 pro max
+train:833,brand:iphone|oppo|redmi|samsung;model:note 7
+train:836,short:ios;model:s7
+train:840,model:a10
+train:844,brand:oppo;model:a31
+train:846,brand:nokia
+train:852,model:a6|a70
+train:858,brand:oppo|samsung;model:a21s|a52
+train:863,short:ip
+train:873,brand:itel
+train:879,brand:vsmart
+train:881,brand:samsung
+train:898,short:sam
+train:900,brand:oppo;model:a91
+train:901,brand:vivo;model:v5
+train:914,brand:oppo
+train:915,brand:huawei
+train:918,brand:oppo
+train:922,brand:xiaomi
+train:925,model:a9
+train:929,brand:apple|iphone
+train:932,brand:oppo
+train:938,brand:iphone|oppo|samsung
+train:939,brand:redmi|xiaomi;model:note 8
+train:942,brand:oppo;model:reno
+train:948,model:joy2
+train:954,brand:oppo;model:f1|f9
+train:959,brand:vivo
+train:960,model:note 9s
+train:974,model:note10
+train:975,brand:samsung
+train:977,brand:realme
+train:978,brand:honor
+train:981,short:xs
+train:984,brand:realme
+train:995,model:c1
+train:1001,brand:xiaomi
+train:1002,brand:xiaomi
+train:1006,brand:redmi;model:note 8
+train:1023,model:a50|a70
+train:1028,brand:vivo
+train:1032,brand:xiaomi
+train:1046,brand:realme
+train:1052,brand:samsung
+train:1053,model:y20
+train:1056,short:ip;model:11promax
+train:1058,brand:xiaomi
+train:1061,brand:samsung
+train:1063,model:s20
+train:1071,short:ss
+train:1075,model:a50
+train:1077,short:ios
+train:1088,brand:oppo
+train:1090,brand:samsung
+train:1093,brand:oppo
+train:1095,short:sam
+train:1098,model:note 8|note8
+train:1107,short:sam
+train:1113,brand:redmi
+train:1114,brand:samsung;model:s20|s8
+train:1116,brand:redmi|xiaomi
+train:1118,brand:apple
+train:1123,brand:huawei;model:y9
+train:1132,brand:redmi
+train:1134,brand:vsmart
+train:1135,brand:samsung
+train:1138,model:a91
+train:1141,brand:oppo|samsung;model:reno|x2
+train:1143,brand:vivo
+train:1146,brand:iphone
+train:1150,short:ss;model:a11
+train:1151,brand:samsung;model:a11
+train:1155,model:note 9s
+train:1156,brand:vsmart;model:live 4
+train:1157,brand:redmi|xiaomi
+train:1159,brand:realme
+train:1165,model:a21s
+train:1174,model:m10
+train:1177,brand:oppo;model:reno
+train:1179,model:a12
+train:1180,short:sam
+train:1192,brand:oppo;model:f11|reno
+train:1193,brand:redmi;model:note 4
+train:1202,brand:realme
+train:1203,model:note 10
+train:1204,model:joy1
+train:1205,brand:samsung
+train:1210,brand:samsung
+train:1212,brand:samsung
+train:1235,model:a91
+train:1240,brand:oppo;model:reno 4
+train:1243,short:ip
+train:1246,brand:samsung
+train:1247,brand:vsmart;model:joy3
+train:1256,brand:galaxy;model:s8|s8+
+train:1260,brand:galaxy|samsung
+train:1262,brand:huawei|oppo;model:reno3
+train:1264,short:ss|ssm20;model:m20|reno4
+train:1280,brand:vsmart
+train:1286,brand:apple
+train:1289,brand:vivo;model:v5s
+train:1294,brand:xiaomi;short:ss;model:a9|j7
+train:1296,brand:sony
+train:1313,brand:vsmart
+train:1318,short:ip
+train:1319,brand:samsung
+train:1321,brand:xiaomi;short:ip7 plus
+train:1322,brand:oppo;model:f11
+train:1324,brand:samsung
+train:1325,brand:apple
+train:1330,short:ss
+train:1331,model:a50|a50s|note 10
+train:1340,short:ios
+train:1341,model:s20
+train:1344,brand:vivo;model:y17
+train:1364,brand:galaxy;model:a51
+train:1366,brand:oppo
+train:1375,brand:vivo;model:y11
+train:1377,brand:realme
+train:1381,short:sam
+train:1382,brand:realme;model:6pro
+train:1383,model:y19|y50
+train:1387,model:a21s
+train:1390,model:a51|note 10
+train:1391,brand:nokia|oppo|samsung|sony;model:a70|f11
+train:1392,brand:samsung
+train:1393,brand:nokia
+train:1400,model:note 10
+train:1405,short:sam;model:a8|s7
+train:1408,brand:samsung|vsmart|xiaomi
+train:1416,brand:vivo;model:y19
+train:1419,brand:realme;model:5pro
+train:1420,brand:oppo;model:f11
+train:1421,model:a20
+train:1424,brand:oppo;model:a9
+train:1430,brand:iphone;short:xs
+train:1437,brand:vivo;model:y91
+train:1441,brand:oppo;model:f11
+train:1443,brand:oppo;model:a9
+train:1444,brand:iphone;model:7 plus
+train:1451,brand:samsung
+train:1452,brand:huawei
+train:1459,brand:apple
+train:1461,brand:iphone
+train:1463,model:j7
+train:1464,brand:oppo;model:f11
+train:1466,brand:oppo;model:f11
+train:1475,brand:samsung|vsmart
+train:1484,brand:oppo;model:a9
+train:1490,brand:samsung
+train:1491,brand:samsung
+train:1494,model:j7
+train:1495,model:a7|j7
+train:1514,model:j6
+train:1516,brand:xiaomi;model:note 9s
+train:1524,brand:vivo;model:y11
+train:1525,short:xs
+train:1526,brand:xiaomi
+train:1530,brand:oppo;model:a3s
+train:1531,brand:redmi|xiaomi;model:8pro|note 9s
+train:1535,brand:samsung;short:ss
+train:1540,model:7plus
+train:1542,brand:samsung
+train:1545,model:note 8s
+train:1566,model:note 10
+train:1568,brand:vivo
+train:1569,brand:realme
+train:1574,brand:redmi;model:note 10
+train:1580,brand:redmi;short:sam
+train:1585,short:ip
+train:1588,brand:galaxy|samsung;model:note 10|s10
+train:1601,brand:galaxy|samsung|vivo;model:j7|y11
+train:1604,brand:galaxy|samsung;model:s3
+train:1611,short:xr|xs
+train:1612,brand:xiaomi
+train:1617,brand:huawei
+train:1619,brand:htc
+train:1623,brand:xiaomi
+train:1630,brand:iphone
+train:1635,brand:samsung
+train:1637,brand:samsung
+train:1638,model:c3
+train:1646,brand:apple|samsung;model:a12
+train:1647,brand:realme;model:c3
+train:1649,brand:huawei
+train:1650,brand:oppo|vivo;short:sam
+train:1651,model:a10s|a30s
+train:1657,brand:huawei|iphone|oppo;model:k3
+train:1667,brand:iphone|samsung
+train:1669,brand:vsmart
+train:1672,brand:oppo;model:reno4
+train:1674,brand:samsung;model:a5|a50s
+train:1675,brand:nokia
+train:1681,brand:nokia
+train:1682,model:joy3
+train:1687,brand:iphone;model:x4
+train:1691,brand:xiaomi;model:note9s
+train:1692,brand:oppo;model:f1s
+train:1694,brand:vsmart
+train:1704,short:ip;model:11 pro
+train:1710,brand:vsmart
+train:1711,brand:oppo|redmi
+train:1717,short:ios
+train:1723,short:ip
+train:1724,brand:itel
+train:1726,brand:galaxy|samsung;model:a10s
+train:1729,model:5 pro
+train:1732,model:note 7|note 8
+train:1738,brand:samsung
+train:1751,brand:vsmart;model:active 3
+train:1758,brand:oppo|vivo
+train:1762,brand:realme
+train:1766,brand:oppo;model:f9
+train:1769,brand:samsung
+train:1770,brand:samsung
+train:1771,brand:vivo;model:s1
+train:1777,brand:samsung;model:a5|a51
+train:1781,brand:iphone
+train:1782,brand:vivo
+train:1785,brand:samsung
+train:1803,brand:redmi
+train:1806,brand:samsung;model:a50s|a8+
+train:1807,brand:samsung;short:ip
+train:1810,brand:iphone
+train:1817,brand:realme;model:5pro
+train:1821,short:ip
+train:1825,brand:oppo|realme;model:f7
+train:1836,brand:iphone
+train:1851,brand:nokia
+train:1855,brand:vivo
+train:1858,brand:oppo;short:sam
+train:1859,model:y19
+train:1866,brand:vivo
+train:1869,brand:oppo|sony;short:ss;model:a6|j1
+train:1870,model:f11
+train:1881,brand:vsmart
+train:1886,brand:iphone;model:7 plus
+train:1891,brand:oppo|vivo
+train:1892,brand:galaxy|samsung;model:a10
+train:1897,brand:iphone;model:8 plus
+train:1907,brand:oppo
+train:1914,brand:iphone;short:xs;model:a5
+train:1916,brand:xiaomi
+train:1922,brand:redmi|xiaomi;model:note 4|note 7
+train:1923,brand:xiaomi
+train:1935,model:s675
+train:1948,short:ip
+train:1953,model:a10s
+train:1960,model:9 pro
+train:1966,short:ip6
+train:1974,brand:xiaomi
+train:1982,brand:vsmart
+train:1987,short:sam;model:a11
+train:1992,brand:huawei|xiaomi
+train:1995,short:ios
+train:2000,brand:vivo
+train:2004,model:a50
+train:2008,brand:samsung
+train:2010,model:active 3
+train:2013,brand:oppo;model:a91
+train:2018,brand:oppo
+train:2019,brand:iphone;model:a50s
+train:2020,brand:oppo;model:a91
+train:2022,brand:huawei
+train:2028,model:m5
+train:2045,brand:samsung|xiaomi;model:a51|note 8
+train:2054,brand:samsung
+train:2055,model:j4
+train:2057,brand:asus
+train:2062,brand:oppo;model:reno 4
+train:2064,model:note 8
+train:2068,short:ip|ip11
+train:2075,brand:samsung
+train:2076,brand:samsung
+train:2085,brand:samsung
+train:2091,brand:samsung
+train:2095,short:sam
+train:2097,brand:oppo
+train:2107,brand:vsmart;model:live4
+train:2112,model:note 10
+train:2126,model:x2
+train:2129,brand:vsmart
+train:2131,model:a21s
+train:2133,brand:iphone
+train:2137,brand:iphone;model:note 8
+train:2146,short:xr
+train:2151,model:a11
+train:2152,short:ip
+train:2153,brand:apple
+train:2161,brand:samsung
+train:2163,brand:galaxy|samsung
+train:2167,brand:xiaomi
+train:2169,short:ss
+train:2170,brand:realme
+train:2172,brand:lg|sony|xiaomi
+train:2178,brand:oppo
+train:2180,model:a50s
+train:2187,brand:oppo
+train:2189,brand:samsung;model:a11
+train:2192,brand:iphone|oppo|samsung|vivo;model:a39
+train:2196,brand:apple|iphone
+train:2201,model:f1s
+train:2205,brand:iphone|samsung;model:note 10
+train:2209,brand:apple|oppo;short:ip
+train:2210,short:sam
+train:2217,brand:samsung;model:a6+
+train:2225,brand:vsmart
+train:2229,brand:samsung;model:a5
+train:2231,brand:oppo;model:a50|k3
+train:2233,brand:oppo|realme|samsung|vivo;model:c2
+train:2240,brand:galaxy;short:sam;model:a10s
+train:2248,model:v17
+train:2250,model:a51
+train:2257,brand:vivo
+train:2259,brand:samsung
+train:2260,brand:samsung
+train:2265,short:ip7|ssa70
+train:2267,brand:samsung
+train:2279,brand:nokia
+train:2288,short:ios
+train:2291,brand:xiaomi
+train:2299,brand:realme;model:c2
+train:2300,brand:iphone
+train:2302,model:a76
+train:2306,brand:xiaomi
+train:2318,brand:redmi;model:note 8
+train:2328,brand:samsung
+train:2329,brand:iphone
+train:2330,brand:oppo|samsung
+train:2336,brand:samsung
+train:2338,model:a12
+train:2341,model:j7
+train:2342,brand:xiaomi
+train:2343,model:reno
+train:2344,model:j7
+train:2347,brand:iphone
+train:2348,brand:oppo
+train:2351,brand:oppo
+train:2352,short:ss
+train:2354,brand:xiaomi;short:sam
+train:2371,short:ss
+train:2379,brand:samsung
+train:2383,brand:huawei|samsung
+train:2389,model:joy 2
+train:2390,brand:samsung
+train:2391,short:ip5s
+train:2405,model:j7
+train:2408,model:a50
+train:2409,model:note 10
+train:2415,brand:redmi
+train:2421,brand:iphone
+train:2424,brand:samsung
+train:2426,brand:iphone;model:7plus
+train:2432,brand:samsung
+train:2434,brand:iphone;model:11 pro
+train:2435,brand:oppo;model:reno|reno 4
+train:2438,brand:samsung
+train:2444,model:a10s
+train:2461,brand:vivo;model:y19
+train:2462,short:ss
+train:2468,brand:oppo;model:a91
+train:2471,short:ss
+train:2474,brand:oppo;model:f11
+train:2477,brand:vivo;model:joy 3
+train:2480,model:j7
+train:2486,brand:iphone
+train:2487,brand:iphone
+train:2489,brand:oppo;model:a5s
+train:2495,short:ip6
+train:2514,brand:vsmart
+train:2522,model:a70
+train:2527,brand:samsung|vsmart
+train:2535,brand:vsmart
+train:2541,model:a10
+train:2553,short:ip
+train:2561,brand:samsung
+train:2566,brand:huawei|oppo|vivo|xiaomi
+train:2567,short:sam
+train:2582,brand:xiaomi
+train:2594,model:a92
+train:2599,brand:redmi;model:note 7
+train:2610,brand:redmi
+train:2616,short:ss
+train:2618,brand:samsung
+train:2621,short:ss;model:a20s
+train:2623,brand:oppo
+train:2625,brand:galaxy
+train:2637,brand:nokia|redmi;model:c2
+train:2638,model:a50|a51
+train:2640,brand:vsmart
+train:2649,brand:oppo;model:a7
+train:2656,short:ip11
+train:2668,brand:itel
+train:2670,model:7plus
+train:2675,brand:iphone
+train:2678,model:c3
+train:2683,brand:xiaomi
+train:2700,model:note 9s
+train:2703,brand:redmi|vsmart;model:active 3
+train:2724,brand:vsmart
+train:2725,short:ip6
+train:2732,short:sam|ss
+train:2735,brand:huawei
+train:2736,brand:apple
+train:2746,short:sam
+train:2755,brand:itel
+train:2756,brand:iphone;model:7plus
+train:2758,brand:samsung
+train:2766,brand:samsung;short:ss;model:a51|j7
+train:2767,brand:oppo
+train:2774,brand:samsung;model:a70
+train:2775,brand:realme
+train:2779,brand:xiaomi
+train:2780,brand:redmi
+train:2789,brand:redmi
+train:2792,brand:samsung
+train:2798,brand:samsung
+train:2809,brand:oppo
+train:2820,brand:oppo
+train:2829,brand:samsung;model:a71
+train:2831,model:reno 4
+train:2832,brand:samsung
+train:2833,brand:samsung
+train:2834,brand:samsung
+train:2838,brand:oppo|realme|xiaomi
+train:2842,brand:samsung
+train:2843,model:note 10
+train:2849,short:ios
+train:2850,brand:samsung
+train:2855,short:ss
+train:2862,brand:vivo;model:y19
+train:2863,brand:redmi
+train:2866,model:y9
+train:2868,brand:samsung
+train:2874,brand:oppo;model:a91
+train:2876,brand:huawei|redmi|xiaomi;model:joy3|note 7
+train:2877,brand:samsung
+train:2884,model:note8|note9s
+train:2891,short:ip|sam
+train:2892,brand:iphone
+train:2894,brand:nokia;model:7 plus
+train:2897,model:note 10
+train:2898,short:ss
+train:2901,model:j7
+train:2908,brand:lg
+train:2924,brand:redmi|xiaomi
+train:2927,brand:iphone;short:ios
+train:2949,brand:oppo;short:ip;model:a92
+train:2951,model:a51|j7
+train:2958,model:a10
+train:2961,brand:vsmart;model:live 4
+train:2970,model:a31
+train:2980,brand:nokia
+train:2986,model:11 pro max
+train:2997,brand:vivo
+train:3001,brand:vivo
+train:3003,brand:samsung
+train:3004,brand:redmi;model:note 7
+train:3011,brand:oppo;model:f7|reno 3
+train:3015,brand:samsung
+train:3017,model:a70
+train:3022,short:ss
+train:3026,model:note 10|note 9|note10
+train:3028,brand:redmi|vsmart
+train:3032,model:a92
+train:3033,brand:oppo;model:11pro
+train:3035,brand:iphone|samsung;model:11 pro max|s20
+train:3046,brand:galaxy|samsung;model:j7
+train:3054,brand:oppo;model:reno 1
+train:3062,brand:vivo;model:y85
+train:3064,short:ip;model:a30s
+train:3071,brand:nokia
+train:3074,brand:vsmart
+train:3082,brand:samsung
+train:3083,brand:galaxy|samsung;model:note 3|note 7
+train:3085,brand:samsung
+train:3089,brand:iphone
+train:3093,brand:redmi|xiaomi;model:a1
+train:3098,brand:apple|iphone
+train:3099,brand:vivo
+train:3100,brand:mobell;model:s60
+train:3101,short:ss
+train:3104,brand:oppo;model:a53
+train:3106,model:a51
+train:3112,short:sam
+train:3116,brand:samsung;model:a20s
+train:3120,brand:samsung;model:note 10|s8
+train:3122,brand:huawei
+train:3124,brand:samsung;model:a20s
+train:3127,brand:realme
+train:3128,brand:oppo
+train:3129,brand:iphone
+train:3131,brand:vsmart
+train:3133,model:note 10|s10
+train:3137,brand:galaxy|oppo;model:s20|x2
+train:3144,brand:iphone
+train:3147,brand:nokia
+train:3148,brand:vivo;model:y19
+train:3157,brand:nokia
+train:3158,brand:samsung
+train:3159,brand:nokia
+train:3166,model:y9
+train:3168,brand:xiaomi;model:a50
+train:3171,brand:realme
+train:3172,model:a10s
+train:3174,brand:realme
+train:3175,model:7plus
+train:3182,short:ios
+train:3186,brand:vsmart
+train:3198,brand:iphone
+train:3200,brand:oppo;model:a80|f11
+train:3201,brand:oppo
+train:3203,brand:vsmart
+train:3206,brand:oppo;model:a52
+train:3207,brand:samsung;model:a20s
+train:3208,model:a31
+train:3215,brand:vivo|xiaomi;model:a70
+train:3220,brand:oppo|vivo|xiaomi
+train:3222,brand:vsmart
+train:3225,brand:iphone
+train:3226,brand:iphone
+train:3231,brand:vivo;model:v5
+train:3239,model:a51|j5|s10+
+train:3242,brand:xiaomi;short:sam
+train:3245,brand:oppo;short:ip
+train:3247,brand:iphone|vivo
+train:3249,brand:redmi|xiaomi
+train:3258,brand:samsung
+train:3276,brand:vivo
+train:3283,model:s10
+train:3285,brand:vivo;model:y11
+train:3299,brand:samsung
+train:3320,model:a8+
+train:3325,brand:samsung;model:a6
+train:3333,brand:iphone
+train:3345,brand:oppo|samsung;model:reno 3|reno 4
+train:3347,brand:oppo;model:5 pro
+train:3349,brand:redmi|xiaomi;model:note 7|note 8
+train:3353,brand:oppo
+train:3356,brand:vsmart
+train:3363,brand:vsmart
+train:3368,brand:realme
+train:3370,brand:redmi;model:note 8
+train:3371,model:f99
+train:3377,brand:vsmart;model:active 3
+train:3378,brand:vivo
+train:3384,brand:huawei
+train:3386,model:note 8
+train:3387,short:ip11
+train:3392,brand:huawei
+train:3396,model:a10s
+train:3397,brand:oppo;model:f7
+train:3398,brand:samsung
+train:3404,brand:redmi;model:note 8
+train:3410,brand:iphone
+train:3411,brand:apple
+train:3420,brand:realme|xiaomi
+train:3425,short:ss
+train:3427,model:a51
+train:3431,model:v19
+train:3456,brand:samsung
+train:3457,short:sam;model:note10
+train:3462,model:a10|a30|a50
+train:3464,brand:vsmart
+train:3470,brand:oppo;model:a91
+train:3472,model:a51|j5
+train:3478,brand:vsmart
+train:3488,brand:samsung;model:7plus
+train:3494,model:a12|a5s
+train:3499,brand:samsung
+train:3503,brand:xiaomi
+train:3516,brand:oppo;model:reno3
+train:3526,brand:nokia
+train:3527,brand:iphone|sony
+train:3532,brand:xiaomi
+train:3535,brand:xiaomi;short:ip11;model:y19
+train:3538,brand:iphone
+train:3539,short:ss
+train:3544,brand:ipad
+train:3550,short:ios
+train:3559,brand:oppo;model:a7|a71
+train:3561,brand:realme|redmi|samsung
+train:3562,short:ss
+train:3563,brand:oppo
+train:3565,brand:realme
+train:3566,model:f9
+train:3567,brand:iphone
+train:3570,brand:xiaomi;model:note 8
+train:3574,brand:vivo;model:v15|v19|v5
+train:3577,model:7 plus|8 plus
+train:3583,brand:galaxy|samsung
+train:3588,brand:oppo;model:f11
+train:3590,model:j7
+train:3596,brand:vsmart;model:joy 3
+train:3602,brand:vsmart
+train:3603,brand:oppo
+train:3604,brand:nokia
+train:3607,short:ip
+train:3610,brand:vivo;model:y19
+train:3615,brand:huawei
+train:3618,brand:oppo
+train:3629,brand:xiaomi
+train:3633,model:note 7|note 9
+train:3643,short:ss
+train:3648,brand:vsmart
+train:3649,brand:vsmart
+train:3651,brand:huawei
+train:3657,brand:redmi|samsung|xiaomi;model:a31|note 9s
+train:3669,brand:galaxy;model:a30s
+train:3670,brand:xiaomi;model:8 pro
+train:3675,model:a70
+train:3676,model:note 8
+train:3679,brand:iphone|oppo|samsung|vivo
+train:3680,model:c3
+train:3685,brand:redmi|xiaomi;model:8pro
+train:3689,brand:galaxy
+train:3690,brand:iphone;short:xs;model:note 10|s10+
+train:3691,brand:iphone
+train:3696,model:note 10|note 20
+train:3702,brand:oppo
+train:3714,brand:vsmart
+train:3715,model:a8
+train:3716,brand:itel
+train:3720,brand:oppo
+train:3725,brand:redmi|xiaomi
+train:3730,brand:realme|redmi;short:mi 9;model:5 pro|note 8
+train:3737,brand:xiaomi
+train:3738,model:c3
+train:3745,brand:nokia;short:ip5s
+train:3749,brand:oppo;short:sam
+train:3757,brand:galaxy;short:sam;model:a30s
+train:3766,brand:iphone
+train:3770,model:s20
+train:3773,brand:oppo;model:reno 4
+train:3786,brand:samsung
+train:3787,model:joy 3|star 3
+train:3789,model:j7
+train:3791,brand:samsung;model:a51|a71
+train:3802,brand:vivo
+train:3806,brand:xiaomi
+train:3824,brand:itel
+train:3828,model:8pro|note 8
+train:3832,brand:galaxy|samsung|vsmart;model:active 3|s9+
+train:3834,brand:oppo
+train:3843,brand:vsmart
+train:3846,brand:vivo
+train:3865,brand:blackberry
+train:3866,model:9 pro|note 8|note 9
+train:3876,brand:redmi|xiaomi;model:note 8
+train:3877,brand:iphone
+train:3884,brand:oppo
+train:3893,model:note20
+train:3896,model:a50
+train:3897,model:a8
+train:3899,brand:redmi;model:note 9
+train:3913,brand:samsung;model:a70
+train:3921,short:ip
+train:3930,model:a50
+train:3932,brand:samsung
+train:3939,brand:samsung;short:ios
+train:3944,short:sam;model:y19
+train:3952,model:11pro
+train:3953,brand:vsmart
+train:3954,brand:samsung
+train:3958,brand:itel
+train:3964,short:ss;model:j5
+train:3970,model:a71
+train:3971,brand:samsung
+train:3982,brand:iphone;model:7plus
+train:3986,short:ssa50
+train:3998,model:s20+
+train:4000,brand:realme;model:5 pro
+train:4001,brand:samsung;model:s10
+train:4012,brand:redmi|xiaomi;model:5 plus
+train:4013,brand:vivo
+train:4015,brand:vsmart
+train:4016,brand:realme
+train:4021,brand:realme
+train:4026,brand:vivo
+train:4030,brand:vsmart;model:live 4
+train:4035,brand:vsmart
+train:4038,model:a50
+train:4050,model:joy 3
+train:4051,brand:vivo;short:ip11
+train:4055,model:a92
+train:4058,short:ip7
+train:4059,brand:realme;model:6 pro
+train:4062,brand:redmi;model:note 4
+train:4066,brand:samsung
+train:4067,model:s9+
+train:4074,brand:samsung
+train:4077,brand:oppo|samsung|xiaomi
+train:4082,brand:samsung
+train:4084,brand:oppo|xiaomi
+train:4086,brand:oppo;model:a9|f9
+train:4089,brand:oppo
+train:4091,brand:xiaomi
+train:4104,model:a31
+train:4109,brand:realme
+train:4112,brand:samsung;model:a10s
+train:4119,short:ss
+train:4125,brand:iphone
+train:4126,model:a7
+train:4134,brand:samsung
+train:4147,model:note 20
+train:4150,short:ios
+train:4162,brand:realme|vivo|xiaomi;model:note 8|s1|y19
+train:4180,brand:samsung;short:sam;model:s20
+train:4186,model:reno
+train:4189,brand:redmi;model:note 8
+train:4193,brand:vivo;model:v19
+train:4203,model:note 8
+train:4204,model:a51
+train:4205,brand:nokia
+train:4218,model:j7
+train:4223,brand:vivo
+train:4226,model:j7
+train:4241,brand:nokia
+train:4252,brand:redmi;model:note 9s
+train:4253,short:sam
+train:4257,brand:oppo
+train:4263,brand:samsung
+train:4265,brand:iphone|mobell;model:s61
+train:4270,brand:redmi;model:8pro
+train:4271,brand:nokia;model:c2
+train:4282,brand:samsung
+train:4290,model:y9
+train:4294,model:a91|f7
+train:4298,model:note7
+train:4301,model:a20
+train:4303,short:ip
+train:4307,brand:samsung
+train:4310,model:reno2
+train:4315,model:a10
+train:4316,brand:lenovo;model:k6
+train:4319,brand:itel
+train:4320,brand:realme;model:5 pro
+train:4324,short:ss
+train:4325,brand:xiaomi
+train:4329,brand:iphone
+train:4330,brand:samsung
+train:4336,brand:xiaomi
+train:4339,short:sam;model:note10
+train:4342,model:a51|reno
+train:4352,model:s1
+train:4361,model:a21s
+train:4364,short:ip;model:11 pro max
+train:4374,model:a31
+train:4377,brand:xiaomi;short:ip6
+train:4384,brand:vivo
+train:4396,model:note 10
+train:4400,brand:huawei
+train:4402,brand:asus|xiaomi
+train:4403,short:xs
+train:4410,brand:redmi;short:mi4
+train:4417,brand:huawei
+train:4422,model:a12
+train:4423,brand:iphone
+train:4426,model:j7
+train:4430,short:ss;model:a41|a42|m51
+train:4434,brand:oppo;model:reno4
+train:4455,brand:nokia
+train:4468,brand:iphone
+train:4469,brand:samsung
+train:4473,model:a50|a7
+train:4478,brand:oppo
+train:4479,brand:galaxy;model:note 10
+train:4482,model:f11
+train:4496,short:ip7
+train:4497,brand:xiaomi
+train:4501,brand:blackberry
+train:4502,brand:nokia
+train:4507,brand:apple
+train:4512,brand:xiaomi;model:note 9s
+train:4514,brand:samsung
+train:4516,brand:xiaomi;model:k30
+train:4525,brand:iphone
+train:4526,brand:xiaomi
+train:4529,brand:vsmart
+train:4531,short:ss;model:a31
+train:4534,brand:galaxy|samsung;model:a50s|a51
+train:4535,brand:huawei
+train:4536,brand:huawei
+train:4540,brand:iphone
+train:4546,model:a51
+train:4548,brand:oppo
+train:4550,brand:xiaomi
+train:4551,brand:vsmart;model:active 3
+train:4552,model:a30s
+train:4555,short:sam
+train:4557,short:ip
+train:4572,brand:oppo;model:f11
+train:4578,brand:vivo
+train:4585,brand:oppo;model:a91
+train:4587,model:note 10
+train:4588,model:f9
+train:4591,brand:samsung
+train:4596,brand:redmi
+train:4599,brand:vivo;model:y11
+train:4600,brand:samsung;model:note 10
+train:4609,brand:iphone|oppo|samsung
+train:4626,brand:vsmart
+train:4630,brand:samsung;short:ios
+train:4639,brand:iphone|samsung
+train:4645,brand:iphone
+train:4646,brand:xiaomi
+train:4655,brand:vivo;model:s1
+train:4657,brand:redmi;model:note 7
+train:4661,brand:realme;model:c1
+train:4664,brand:iphone
+train:4665,brand:huawei|lenovo
+train:4666,brand:oppo;model:a50
+train:4675,short:ios
+train:4681,brand:oppo;model:a53
+train:4683,brand:xiaomi
+train:4686,brand:huawei
+train:4692,brand:oppo;model:f11
+train:4693,short:mi 11
+train:4696,model:j7
+train:4703,brand:oppo|samsung
+train:4707,brand:samsung;model:a10
+train:4708,brand:samsung;model:note10
+train:4712,brand:xiaomi
+train:4725,brand:iphone
+train:4733,short:sam
+train:4737,model:7plus
+train:4742,brand:oppo;short:ss;model:a70
+train:4745,brand:realme
+train:4749,brand:iphone
+train:4758,model:joy2
+train:4760,brand:oppo
+train:4762,brand:iphone
+train:4764,brand:iphone
+train:4770,brand:realme;model:c3
+train:4775,short:ss
+train:4780,brand:oppo|samsung;model:s20
+train:4788,model:a51|a71
+train:4795,brand:vivo;model:s1
+train:4805,model:j7
+train:4819,brand:samsung
+train:4827,brand:vivo
+train:4828,brand:vivo
+train:4837,brand:oppo
+train:4839,model:8 plus
+train:4840,brand:vivo;short:ssa51;model:y19
+train:4845,brand:huawei
+train:4861,brand:vsmart
+train:4863,brand:ipad|iphone;model:7 plus
+train:4867,model:a3|a5|a50s
+train:4881,brand:apple|xiaomi;short:ip4
+train:4882,brand:honor|huawei;short:ss
+train:4891,short:ip
+train:4894,model:reno4
+train:4895,brand:iphone|samsung;model:note20
+train:4897,brand:huawei
+train:4904,brand:vsmart
+train:4917,brand:huawei
+train:4923,brand:samsung
+train:4933,short:ip;model:joy 3
+train:4949,brand:vivo
+train:4954,brand:samsung
+train:4955,brand:samsung
+train:4972,brand:samsung
+train:4975,brand:samsung
+train:4981,brand:apple
+train:4988,brand:samsung
+train:4989,brand:iphone
+train:4993,model:reno 3
+train:4997,brand:huawei
+train:5007,brand:vivo;model:c91
+train:5008,brand:samsung;short:ss;model:a10s
+train:5021,brand:vsmart
+train:5030,brand:apple;short:ios
+train:5047,model:a51|a71
+train:5049,brand:vivo
+train:5050,short:sam
+train:5051,brand:redmi|xiaomi;model:note 8
+train:5057,model:s8|s9
+train:5058,brand:oppo;model:a12
+train:5065,brand:oppo|samsung
+train:5067,brand:samsung
+train:5068,brand:oppo;model:a9
+train:5069,brand:iphone
+train:5070,brand:samsung;model:j7
+train:5074,brand:samsung
+train:5077,short:sam
+train:5081,brand:iphone|samsung
+train:5082,brand:nokia;model:1 plus
+train:5088,brand:vsmart
+train:5090,brand:vivo
+train:5091,short:sam;model:a10
+train:5093,short:ip11
+train:5099,brand:vsmart
+train:5102,model:active3
+train:5103,brand:iphone
+train:5106,model:7 plus
+train:5109,brand:samsung
+train:5110,model:j2
+train:5121,brand:iphone
+train:5136,brand:xiaomi
+train:5138,brand:huawei
+train:5141,short:sam;model:note 10
+train:5157,brand:vsmart
+train:5160,brand:vivo
+train:5162,brand:samsung
+train:5165,brand:redmi;model:8pro
+train:5177,brand:xiaomi
+train:5178,brand:itel;model:s30
+train:5180,model:a30s
+train:5187,brand:vivo
+train:5196,short:sam;model:k3
+train:5198,short:sam
+train:5204,brand:nokia
+train:5207,brand:apple
+train:5208,brand:oppo
+train:5221,brand:redmi
+train:5222,brand:oppo
+train:5227,brand:vivo
+train:5232,brand:xiaomi
+train:5234,model:note 10
+train:5237,brand:samsung
+train:5240,short:ip
+train:5241,brand:apple|iphone;model:11 pro
+train:5242,short:ss
+train:5249,model:v120
+train:5250,brand:xiaomi;model:note9s
+train:5252,brand:xiaomi
+train:5255,brand:iphone
+train:5259,short:ss
+train:5264,brand:redmi;model:note7
+train:5271,brand:iphone
+train:5275,model:note10|s9
+train:5276,model:a31
+train:5283,model:a7
+train:5294,short:ss
+train:5312,brand:nokia
+train:5314,brand:vsmart;model:live 8
+train:5316,brand:realme
+train:5322,brand:vsmart
+train:5328,brand:samsung
+train:5330,model:j7
+train:5333,brand:samsung;short:ip7
+train:5335,brand:iphone
+train:5343,brand:redmi|xiaomi
+train:5345,model:a51|a71
+train:5346,brand:iphone
+train:5349,model:a51
+train:5350,brand:iphone
+train:5355,brand:galaxy|nokia|samsung;model:a51
+train:5358,model:k0
+train:5367,brand:vivo
+train:5370,brand:iphone
+train:5373,brand:samsung;model:m20
+train:5379,brand:iphone|samsung
+train:5381,brand:huawei;model:y7
+train:5393,model:s8
+train:5408,brand:asus|vsmart;model:active 3
+train:5411,brand:oppo;model:reno
+train:5413,short:ios|ip
+train:5416,model:a50
+train:5441,model:note 7
+train:5445,short:ss
+train:5451,short:ios
+train:5453,brand:vsmart
+train:5458,brand:samsung;model:note 10
+train:5460,brand:oppo|samsung
+train:5463,brand:vivo;model:y19
+train:5466,brand:oppo|samsung;short:ss;model:a50|a9
+train:5473,brand:samsung
+train:5475,model:j7
+train:5478,short:ss
+train:5490,short:sam
+train:5494,brand:iphone
+train:5495,brand:oppo;short:ss
+train:5501,brand:sony|xiaomi
+train:5504,brand:apple
+train:5507,brand:redmi
+train:5516,brand:redmi
+train:5518,brand:vsmart
+train:5520,brand:redmi;model:a71|note 9s
+train:5521,model:f6
+train:5522,brand:samsung|vsmart
+train:5530,short:ip|ss
+train:5536,brand:oppo|samsung
+train:5548,brand:redmi|xiaomi;model:note 8|note 9s
+train:5550,brand:redmi|xiaomi
+train:5553,brand:nokia
+train:5565,brand:iphone;model:11pro max
+train:5566,brand:samsung
+train:5576,brand:samsung
+train:5587,brand:oppo;model:a5|y11
+train:5590,brand:iphone|nokia
+train:5594,brand:samsung;model:s20+
+train:5599,brand:apple
+train:5606,brand:iphone;short:xs;model:8 plus|a11|a12
+train:5611,short:sam;model:j5
+train:5618,short:sam
+train:5628,brand:iphone;model:s660
+train:5630,brand:oppo;model:a52
+train:5633,short:sam;model:j3
+train:5646,brand:oppo;model:f9
+train:5650,model:reno 3
+train:5653,brand:oppo
+train:5656,model:a30s|a50s
+train:5659,brand:samsung
+train:5660,brand:samsung
+train:5664,brand:samsung;model:a11
+train:5670,brand:huawei
+train:5671,brand:oppo;model:f3|reno2
+train:5673,model:j7
+train:5682,brand:vsmart
+train:5695,brand:oppo;model:a92
+train:5698,short:ip11
+train:5708,short:ip
+train:5713,brand:oppo|samsung;short:ss;model:a50s
+train:5725,brand:nokia
+train:5727,model:a51
+train:5735,brand:vivo
+train:5744,model:reno
+train:5745,brand:oppo;model:reno3
+train:5746,model:a50s
+train:5753,brand:oppo;model:f9
+train:5759,brand:iphone
+train:5760,short:ip6
+train:5763,model:a11
+train:5780,brand:samsung
+train:5804,short:ip|ss
+train:5816,brand:iphone
+train:5817,brand:lenovo
+train:5820,model:f11
+train:5822,short:ss
+train:5826,brand:samsung
+train:5827,brand:vivo
+train:5828,brand:vivo
+train:5831,brand:samsung;model:a10s
+train:5836,short:ip|ss
+train:5846,model:7plus
+train:5847,brand:galaxy;model:a70
+train:5848,brand:samsung;model:a20s
+train:5852,brand:vivo
+train:5853,short:sam
+train:5861,short:ios
+train:5862,brand:xiaomi
+train:5867,brand:vsmart
+train:5875,brand:huawei
+train:5878,brand:huawei
+train:5884,brand:iphone
+train:5885,short:ss
+train:5889,brand:asus
+train:5898,brand:samsung|vsmart;model:a51|active 3
+train:5901,model:a10s|a8
+train:5904,brand:nokia
+train:5910,model:s1
+train:5915,brand:xiaomi
+train:5918,brand:iphone
+train:5921,brand:samsung;model:a10s
+train:5937,short:sam
+train:5943,model:a70
+train:5945,short:sam
+train:5970,brand:huawei
+train:5976,brand:samsung
+train:5978,brand:vivo;model:y11
+train:5983,brand:galaxy|nokia;model:note 7
+train:5987,brand:oppo
+train:5995,brand:xiaomi
+train:5997,brand:huawei
+train:5999,brand:huawei
+train:6002,short:sam;model:a10s
+train:6003,model:a91
+train:6005,short:sam
+train:6013,brand:oppo;model:f11|reno
+train:6014,brand:oppo
+train:6019,brand:samsung
+train:6020,brand:redmi
+train:6022,brand:oppo;short:sam;model:a70
+train:6024,brand:samsung
+train:6025,brand:iphone;model:11 pro
+train:6028,brand:samsung
+train:6030,model:j7
+train:6035,brand:samsung;short:ss;model:note 10|note 20
+train:6041,brand:samsung|xiaomi;model:5plus|a50
+train:6043,model:y11
+train:6050,brand:xiaomi;model:8pro
+train:6053,model:a7
+train:6054,brand:samsung
+train:6058,brand:oppo
+train:6059,brand:iphone
+train:6063,brand:xiaomi;short:ss;model:note 9
+train:6068,brand:samsung;model:j7
+train:6076,brand:redmi|xiaomi;model:8pro
+train:6083,model:note20
+train:6085,model:reno 4
+train:6101,brand:xiaomi
+train:6105,short:ip
+train:6107,model:a50
+train:6112,brand:samsung
+train:6116,brand:xiaomi
+train:6130,brand:apple
+train:6133,brand:vivo
+train:6140,brand:oppo;model:s20+
+train:6144,brand:galaxy|samsung
+train:6154,model:a10s
+train:6155,brand:iphone
+train:6157,brand:oppo;model:f9
+train:6158,brand:samsung
+train:6161,brand:samsung;model:a50
+train:6164,brand:samsung
+train:6168,model:a12
+train:6172,brand:samsung
+train:6177,brand:vsmart
+train:6179,brand:samsung
+train:6180,brand:xiaomi
+train:6188,brand:vivo
+train:6192,brand:lenovo
+train:6193,model:s20+
+train:6194,brand:samsung
+train:6197,brand:vsmart
+train:6199,brand:nokia
+train:6204,short:ip
+train:6206,brand:vsmart;model:active 3
+train:6210,brand:redmi;model:note 7
+train:6220,brand:vivo
+train:6222,model:7plus
+train:6223,brand:oppo;model:f11
+train:6224,brand:iphone
+train:6245,brand:oppo;model:a31
+train:6246,brand:redmi
+train:6249,brand:realme;model:5pro
+train:6252,brand:oppo
+train:6262,brand:oppo|realme|samsung|vivo|xiaomi
+train:6273,short:ss
+train:6275,brand:vsmart;model:a50|j7
+train:6279,short:ip7
+train:6286,brand:oppo;model:a9
+train:6290,model:note 5
+train:6294,brand:xiaomi
+train:6297,brand:galaxy;model:a51
+train:6310,brand:redmi;model:s2
+train:6318,short:ip
+train:6323,short:ip11
+train:6333,brand:vsmart
+train:6342,brand:iphone;model:11 pro max
+train:6345,short:ios
+train:6346,brand:vsmart
+train:6352,brand:vivo;model:y19
+train:6354,model:active 3
+train:6364,brand:vivo;model:y11
+train:6374,brand:samsung;model:a31
+train:6377,short:ss|ssa50;model:a50
+train:6389,model:a51|j7
+train:6391,brand:vsmart
+train:6395,brand:oppo|vivo
+train:6401,brand:iphone;model:7plus
+train:6402,short:ios
+train:6407,brand:vsmart
+train:6408,brand:galaxy|samsung;model:note10
+train:6409,brand:realme
+train:6414,brand:samsung;model:a50
+train:6416,brand:oppo
+train:6428,brand:iphone
+train:6433,brand:oppo;short:sam;model:a9
+train:6434,brand:nokia
+train:6438,brand:samsung;model:a10s
+train:6444,brand:huawei|iphone;short:sam|ss
+train:6445,brand:oppo
+train:6451,brand:galaxy;short:ss;model:s20+
+train:6456,brand:oppo;model:a31
+train:6458,brand:nokia|vsmart
+train:6461,brand:samsung
+train:6462,brand:realme
+train:6481,brand:vsmart
+train:6493,model:7plus|8plus
+train:6495,brand:vsmart
+train:6497,brand:iphone|xiaomi
+train:6508,brand:samsung
+train:6509,model:v19
+train:6514,brand:iphone;model:7plus
+train:6516,brand:samsung;model:j5|reno4
+train:6520,brand:iphone;short:xs
+train:6521,brand:samsung
+train:6523,brand:samsung
+train:6528,brand:huawei
+train:6531,short:ip6s
+train:6539,short:ios
+train:6542,brand:huawei;model:y7
+train:6546,short:ip
+train:6550,brand:xiaomi;model:note7
+train:6552,short:ios|ip|ip6
+train:6559,short:ss;model:s20|s8+
+train:6560,brand:xiaomi
+train:6561,short:ss
+train:6566,brand:asus
+train:6570,brand:samsung
+train:6587,brand:iphone;short:ip
+train:6588,model:note 10
+train:6592,brand:vsmart
+train:6593,brand:samsung
+train:6598,model:note 9
+train:6600,brand:vivo
+train:6607,brand:samsung
+train:6609,brand:iphone;short:ios
+train:6613,brand:oppo;model:reno
+train:6616,brand:samsung
+train:6621,brand:realme
+train:6626,brand:xiaomi
+train:6627,short:ios
+train:6628,model:a50
+train:6631,brand:samsung
+train:6638,brand:vivo
+train:6639,brand:vsmart
+train:6647,model:note 10
+train:6655,brand:realme|xiaomi;model:note 9s
+train:6660,brand:sony;model:c4
+train:6662,model:a10
+train:6668,model:s20
+train:6674,model:a51
+train:6675,brand:oppo;model:f5
+train:6677,model:y19
+train:6678,brand:redmi;model:note 7
+train:6679,model:a12s|a5s
+train:6685,brand:iphone
+train:6690,short:ss
+train:6694,model:s10
+train:6698,brand:iphone;short:ios;model:7 plus
+train:6699,short:sam
+train:6712,brand:xiaomi;model:note 5
+train:6715,brand:nokia
+train:6716,brand:xiaomi
+train:6718,brand:iphone|samsung
+train:6719,brand:oppo
+train:6723,brand:vsmart;model:active 1
+train:6724,brand:iphone;model:12 pro max
+train:6730,brand:vsmart
+train:6731,model:f7
+train:6733,brand:xiaomi;model:note 5
+train:6735,brand:nokia
+train:6751,brand:samsung
+train:6754,short:ip
+train:6764,brand:samsung;model:note 10
+train:6765,brand:oppo|samsung
+train:6767,brand:iphone
+train:6770,brand:xiaomi
+train:6775,model:k1
+train:6791,model:v950
+train:6800,brand:samsung
+train:6809,model:note 9
+train:6813,brand:oppo;model:reno
+train:6814,brand:vsmart
+train:6817,model:a10
+train:6819,brand:oppo|samsung;model:a71|k5
+train:6820,brand:xiaomi
+train:6828,brand:oppo
+train:6829,short:ip7 plus
+train:6832,short:ip7 plus;model:a51
+train:6836,brand:oppo
+train:6840,brand:samsung;model:a21s
+train:6841,short:ip6
+train:6843,model:f9|reno2
+train:6845,brand:samsung
+train:6846,brand:realme|vivo
+train:6848,brand:oppo
+train:6851,brand:xiaomi;model:note 8
+train:6852,brand:samsung
+train:6853,model:a71
+train:6860,brand:vsmart|xiaomi;model:j3
+train:6866,brand:oppo;model:reno 5|x2
+train:6871,brand:iphone;short:ios
+train:6876,model:a11|j5
+train:6877,short:ip;model:7 plus
+train:6885,short:ip6
+train:6887,brand:vivo;model:y19
+train:6909,brand:redmi;model:note 7
+train:6914,brand:iphone;model:a51
+train:6917,short:ss;model:a100
+train:6918,model:j7
+train:6939,brand:samsung
+train:6941,brand:mobell;model:s61
+train:6942,brand:samsung
+train:6948,brand:vsmart
+train:6952,short:ios
+train:6955,short:ss
+train:6957,brand:oppo;model:f11
+train:6962,brand:huawei|redmi;model:note 8
+train:6973,brand:realme|vivo|xiaomi
+train:6975,brand:iphone
+train:6980,brand:samsung;short:sam
+train:6983,brand:mobell
+train:6985,brand:iphone
+train:6997,brand:vivo
+train:7003,short:ss
+train:7004,model:c3
+train:7005,brand:redmi;model:k20
+train:7008,brand:galaxy;model:s8
+train:7015,brand:oppo;model:x2
+train:7016,model:j7
+train:7025,brand:oppo;model:reno
+train:7047,brand:realme
+train:7057,brand:apple|huawei|samsung
+train:7058,brand:iphone
+train:7063,brand:xiaomi
+train:7064,short:ss
+train:7071,model:f11
+train:7076,brand:iphone
+train:7078,short:ss;model:a20s
+train:7081,brand:oppo
+train:7082,short:sam
+train:7101,brand:samsung
+train:7105,brand:samsung
+train:7111,brand:vsmart;model:active 3
+train:7113,model:note 10
+train:7114,brand:iphone
+train:7115,brand:samsung
+train:7118,short:ss
+train:7124,brand:iphone
+train:7125,brand:galaxy
+train:7129,short:ip|ss
+train:7146,short:sam
+train:7149,brand:oppo|realme|samsung;model:a21s
+train:7161,brand:oppo
+train:7162,model:note 10
+train:7164,brand:nokia
+train:7169,brand:xiaomi
+train:7172,brand:vsmart
+train:7173,brand:realme;model:5 pro
+train:7180,short:ss;model:a51
+train:7187,brand:vsmart
+train:7188,model:a12
+train:7190,model:k20
+train:7191,brand:vivo
+train:7192,model:y19
+train:7195,brand:samsung
+train:7200,brand:iphone
+train:7203,brand:galaxy;model:a70
+train:7205,model:live 4
+train:7206,brand:oppo;model:a9
+train:7211,brand:vsmart;model:live 4
+train:7213,brand:vivo;model:y11
+train:7217,short:sam
+train:7220,model:note 8
+train:7225,short:mi 10;model:10 pro
+train:7229,brand:oppo;model:note 8|reno2
+train:7239,brand:vivo
+train:7243,short:ip
+train:7248,brand:xiaomi;model:7plus
+train:7261,brand:galaxy;model:a50
+train:7265,short:ios
+train:7270,model:a12
+train:7273,brand:iphone
+train:7274,brand:oppo
+train:7277,brand:oppo;model:a9
+train:7278,model:note 10|note9
+train:7284,model:a30s
+train:7292,brand:vsmart
+train:7297,short:ss;model:a51
+train:7298,brand:vsmart
+train:7307,brand:oppo
+train:7342,brand:itel|vsmart
+train:7354,brand:samsung;model:s10
+train:7355,brand:xiaomi;model:5plus|8 pro
+train:7356,brand:oppo;model:reno 3
+train:7363,brand:samsung|xiaomi
+train:7364,brand:vsmart;model:live 4
+train:7366,short:sam;model:a51|j7+
+train:7369,brand:vivo;short:ss;model:10pro
+train:7371,brand:nokia
+train:7373,brand:vsmart;model:active3
+train:7376,model:a7
+train:7383,brand:oppo;model:reno 3
+train:7385,model:y11
+train:7390,brand:samsung
+train:7393,short:sam
+train:7406,brand:nokia;model:a31
+train:7409,brand:realme;model:c3
+train:7412,model:a70
+train:7418,brand:samsung
+train:7422,model:s10+|s20+
+train:7425,short:ip11
+train:7429,brand:lg|oppo|samsung;model:a21s
+train:7435,brand:galaxy|samsung;model:j6
+train:7438,brand:galaxy
+train:7444,brand:oppo|xiaomi;model:k30
+train:7450,brand:samsung;model:a10|a20|a20s
+train:7458,model:note8
+train:7470,brand:itel;model:s15
+train:7489,short:ss;model:a71
+train:7494,model:note10|s10
+train:7497,brand:vivo;model:y11
+train:7504,brand:xiaomi
+train:7505,brand:samsung
+train:7506,brand:vsmart
+train:7507,brand:oppo|realme;model:5 pro|a9
+train:7509,brand:iphone;short:ip
+train:7517,brand:oppo;short:ip;model:reno4
+train:7527,brand:nokia
+train:7530,model:7plus|8plus
+train:7533,brand:realme;model:5 pro
+train:7534,brand:samsung;short:sam;model:a51|note 4
+train:7535,brand:oppo;model:y9
+train:7537,brand:vsmart
+train:7543,brand:iphone
+train:7551,brand:oppo;model:reno
+train:7566,short:ios
+train:7568,brand:oppo;model:a3s
+train:7570,model:a50s
+train:7583,model:note 3
+train:7593,short:ios
+train:7596,brand:sony
+train:7597,short:sam
+train:7598,brand:oppo
+train:7602,model:a9
+train:7605,brand:oppo;model:a70
+train:7607,brand:iphone;short:ip11
+train:7609,brand:iphone;model:11 pro max
+train:7610,brand:apple;short:ios
+train:7630,brand:vsmart;model:joy 3
+train:7634,short:ip6|ip7plus
+train:7636,model:star 4
+train:7647,brand:nokia;short:ip|ip11
+train:7651,brand:blackberry
+train:7660,model:v19
+train:7669,brand:oppo;model:a92
+train:7686,short:ios|ip
+train:7692,short:ios
+train:7693,brand:oppo
+train:7694,brand:iphone;model:7plus
+train:7696,brand:samsung
+train:7700,brand:samsung
+train:7702,brand:vsmart;model:a30s
+train:7708,brand:oppo;model:a9
+train:7711,model:note 10|note 5|note 8
+train:7713,model:a50
+train:7717,model:note 4
+train:7718,brand:oppo|vivo
+train:7721,brand:samsung;model:a51
+train:7726,brand:redmi;model:note 5
+train:7728,model:s20
+train:7730,brand:huawei
+train:7731,model:5plus
+train:7733,brand:oneplus
+train:7741,brand:oppo;short:ss
+train:7750,short:mi10
+train:7754,short:ip11
+train:7766,brand:samsung
+train:7772,model:f1s
+train:7773,model:y11
+train:7776,brand:iphone
+train:7777,short:ss
+train:7781,model:f11
+train:7784,brand:realme
+train:7785,brand:samsung
+dev:0,brand:vivo
+dev:3,short:ip;model:7 plus
+dev:6,brand:samsung;short:sam;model:s20|s7
+dev:8,model:a51
+dev:12,model:s10
+dev:20,brand:iphone
+dev:29,model:a51
+dev:38,brand:vsmart
+dev:42,brand:realme;model:5 pro
+dev:52,brand:galaxy|samsung;model:a10s
+dev:60,model:f11
+dev:61,brand:redmi;model:note 4
+dev:62,brand:huawei
+dev:66,model:x4
+dev:75,short:sam;model:a31
+dev:85,model:a9|f11
+dev:92,brand:oppo;model:f7
+dev:100,brand:redmi|samsung|xiaomi;model:5 plus|note 7|note7
+dev:107,brand:vivo;model:y11
+dev:112,brand:oppo;model:reno 4
+dev:121,brand:nokia|oppo;model:reno 2
+dev:133,short:sam;model:a10s
+dev:135,brand:huawei
+dev:137,short:sam
+dev:139,brand:apple
+dev:140,brand:iphone
+dev:145,model:j7
+dev:150,model:note 10
+dev:151,brand:redmi
+dev:157,model:8 pro
+dev:158,brand:motorola
+dev:163,brand:xiaomi
+dev:164,brand:iphone
+dev:173,model:joy 3
+dev:176,brand:oppo
+dev:186,brand:nokia
+dev:191,short:ss
+dev:198,brand:samsung
+dev:199,brand:samsung
+dev:204,brand:oppo;model:f9
+dev:205,model:live 1
+dev:221,short:ip
+dev:223,brand:iphone
+dev:227,brand:ipad|oppo|xiaomi;model:f11
+dev:229,brand:vivo
+dev:231,model:note 9
+dev:236,short:sam;model:a30|s20+
+dev:239,brand:iphone|samsung;model:j7
+dev:250,model:a10|a10s
+dev:251,model:a31
+dev:256,brand:oppo
+dev:257,brand:samsung|vivo
+dev:258,short:ios
+dev:266,brand:realme
+dev:268,model:note10|note8
+dev:271,brand:vsmart;short:sam
+dev:272,model:note 10|s20+
+dev:273,brand:galaxy;short:ss;model:a70
+dev:278,short:xs
+dev:282,brand:lg
+dev:288,model:a10
+dev:296,brand:vivo;model:s1
+dev:303,brand:huawei
+dev:310,brand:vivo
+dev:324,model:s10+|s20
+dev:326,brand:huawei
+dev:328,brand:sony
+dev:330,brand:xiaomi;model:note 8
+dev:333,brand:iphone;short:xs;model:7plus
+dev:344,model:note7
+dev:346,brand:samsung;model:a71
+dev:353,short:ip11
+dev:355,model:f7
+dev:358,brand:redmi|xiaomi;model:note 8
+dev:363,brand:iphone;model:7plus
+dev:364,brand:iphone;short:ios
+dev:367,brand:oppo|redmi;short:ss;model:a7|a70|note 7
+dev:368,model:j5
+dev:376,brand:samsung
+dev:385,model:note 8
+dev:386,model:j5
+dev:389,brand:samsung
+dev:391,short:ip
+dev:392,brand:samsung;model:a11
+dev:397,short:ss
+dev:399,brand:samsung|vsmart;model:a70
+dev:409,brand:iphone;short:ios
+dev:412,brand:realme
+dev:415,brand:iphone|nokia
+dev:422,brand:xiaomi
+dev:434,brand:vsmart;model:active3
+dev:440,brand:oppo;model:reno 4
+dev:441,brand:itel
+dev:453,brand:iphone
+dev:463,brand:redmi;model:note 7
+dev:465,model:7 plus
+dev:468,short:ip|xr;model:8plus
+dev:469,short:ip|sam
+dev:480,brand:redmi|xiaomi
+dev:484,model:note 8
+dev:489,model:a50s
+dev:492,brand:iphone
+dev:493,brand:vivo
+dev:494,brand:oppo;short:sam
+dev:499,brand:oppo;model:a50s
+dev:500,brand:samsung;model:a50s|j5
+dev:503,brand:iphone|mobell|samsung;model:s41
+dev:504,model:note 8
+dev:511,short:ip5s|ip7
+dev:516,short:ip6
+dev:520,brand:samsung
+dev:524,model:note10
+dev:525,brand:realme
+dev:537,brand:vsmart
+dev:538,brand:oppo;model:reno
+dev:540,brand:blackberry
+dev:542,model:f11
+dev:555,model:c3
+dev:557,brand:oppo;model:a9
+dev:561,brand:iphone
+dev:570,brand:samsung;model:a10s
+dev:573,model:k0
+dev:574,brand:iphone
+dev:579,model:s20+
+dev:581,brand:apple
+dev:587,brand:nokia
+dev:588,brand:iphone
+dev:592,brand:nokia|xiaomi;model:note 8
+dev:593,model:note 10
+dev:595,model:a50
+dev:600,brand:vivo;model:y11
+dev:607,brand:blackberry
+dev:618,brand:oppo
+dev:635,short:ss|ssa70;model:j7
+dev:642,brand:nokia
+dev:643,brand:itel
+dev:645,model:a70
+dev:652,brand:xiaomi;model:8 pro|8pro
+dev:657,brand:realme
+dev:663,brand:nokia
+dev:665,short:ip
+dev:666,brand:xiaomi
+dev:672,brand:oppo;model:reno
+dev:676,short:ip
+dev:682,brand:samsung
+dev:683,brand:vivo;model:y30
+dev:685,brand:vsmart
+dev:688,brand:samsung
+dev:692,brand:huawei
+dev:693,brand:samsung
+dev:694,brand:samsung;model:note8|note9|s7e|s8
+dev:695,model:a9
+dev:711,brand:samsung;model:note 10|s20
+dev:715,model:note 4
+dev:726,brand:redmi;model:note 8
+dev:729,brand:oppo;model:a5s
+dev:732,brand:samsung
+dev:737,brand:oppo
+dev:738,brand:iphone
+dev:740,short:ip;model:v12
+dev:742,short:ip
+dev:743,model:a5|a51
+dev:774,brand:iphone;model:11 pro max
+dev:780,brand:samsung
+dev:790,brand:samsung;model:a11
+dev:797,model:f11
+dev:799,brand:iphone|oppo;model:a31
+dev:805,brand:redmi|xiaomi;model:note 4|note 7|note4|note7
+dev:819,short:ss
+dev:830,brand:oppo|samsung;model:a5
+dev:833,brand:xiaomi
+dev:839,brand:vsmart
+dev:841,model:joy3
+dev:853,short:ip|ss
+dev:854,brand:nokia|redmi|xiaomi;model:y11
+dev:855,brand:vivo
+dev:859,model:a20
+dev:861,brand:samsung;model:j6
+dev:862,brand:oppo
+dev:876,model:j7
+dev:877,brand:vivo
+dev:880,brand:realme
+dev:891,brand:xiaomi
+dev:899,short:ip7 plus
+dev:903,model:note 7
+dev:914,brand:samsung
+dev:915,brand:oppo|samsung;model:a51
+dev:935,short:sam
+dev:940,brand:samsung
+dev:955,brand:iphone;model:11 pro max
+dev:963,brand:vsmart
+dev:965,brand:samsung
+dev:973,brand:huawei
+dev:974,brand:iphone;short:ip
+dev:987,short:mi9;model:note 9s
+dev:989,brand:xiaomi
+dev:990,brand:huawei
+dev:991,brand:samsung
+dev:996,brand:iphone
+dev:998,short:ip7
+dev:1003,brand:redmi|xiaomi;short:ss
+dev:1008,brand:oppo;model:reno2
+dev:1010,model:y11
+dev:1024,brand:samsung
+dev:1028,short:ss;model:a50
+dev:1031,model:note 10
+dev:1036,brand:xiaomi;model:a51
+dev:1042,model:7plus
+dev:1043,brand:samsung
+dev:1048,short:ss
+dev:1061,short:ss
+dev:1062,brand:samsung;short:ip
+dev:1072,brand:iphone
+dev:1074,brand:vsmart;model:active 3
+dev:1081,model:f11
+dev:1085,brand:samsung
+dev:1090,short:xs
+dev:1092,short:ios
+dev:1098,model:a71|j7
+dev:1099,model:note 8
+dev:1108,brand:samsung;model:a10s
+test:14,brand:vivo;model:s1
+test:25,brand:oppo|samsung
+test:35,model:note8
+test:43,model:note 6
+test:46,short:ss
+test:57,brand:samsung
+test:61,short:sam
+test:73,brand:oppo
+test:74,brand:vivo;model:y19
+test:85,brand:redmi
+test:91,brand:oppo
+test:93,brand:xiaomi
+test:97,model:reno 4
+test:100,brand:xiaomi
+test:101,brand:samsung;short:ss
+test:102,brand:vsmart
+test:110,model:a70|k20
+test:117,brand:samsung
+test:123,brand:xiaomi
+test:126,brand:samsung
+test:128,brand:oppo|realme|vivo
+test:129,brand:redmi;model:note 7
+test:136,brand:huawei|vsmart
+test:140,model:m20
+test:141,brand:oppo|samsung;model:a50s
+test:153,brand:iphone|vivo;short:sam
+test:162,short:ss;model:a51
+test:164,brand:oppo;model:a92
+test:170,brand:samsung;model:a10
+test:174,brand:oppo|samsung
+test:175,brand:samsung
+test:177,brand:samsung
+test:195,model:8pro
+test:205,brand:redmi;model:note 8
+test:211,brand:oppo
+test:221,model:note10
+test:222,brand:samsung
+test:228,brand:oppo;model:reno3
+test:233,brand:iphone
+test:236,brand:realme;model:5 pro
+test:237,model:f9
+test:239,model:7plus|a50s
+test:249,brand:nokia
+test:255,model:s20+
+test:256,brand:vivo;model:v15
+test:259,model:reno 4
+test:265,model:a11
+test:274,brand:iphone|samsung;short:xs;model:s20
+test:275,brand:vivo;model:y20
+test:283,model:v5|v7
+test:285,brand:xiaomi
+test:286,short:ip
+test:293,model:a3|a5|a50s
+test:294,model:note 10
+test:296,model:note 10
+test:306,brand:samsung
+test:309,model:note 8
+test:313,brand:samsung
+test:322,brand:vsmart
+test:328,brand:samsung
+test:330,brand:samsung;model:s10|s20
+test:333,short:ss
+test:337,brand:samsung
+test:338,brand:samsung;model:a31
+test:344,brand:vivo
+test:346,brand:vsmart
+test:353,brand:samsung
+test:359,brand:oppo;model:reno 4
+test:368,model:note 10
+test:372,brand:vsmart
+test:374,brand:iphone
+test:375,brand:oppo
+test:381,short:sam
+test:382,brand:oppo;short:ss
+test:383,brand:realme;model:5 pro
+test:390,model:y11
+test:400,brand:oppo;model:f9
+test:403,brand:vsmart
+test:404,brand:vivo
+test:407,short:ios
+test:409,brand:iphone|samsung
+test:423,brand:samsung
+test:425,brand:samsung;model:j7+
+test:448,brand:iphone|redmi|xiaomi
+test:454,model:note7|note8
+test:455,brand:galaxy;model:m31
+test:457,brand:nokia
+test:458,brand:vsmart|xiaomi
+test:464,short:ss
+test:465,short:ip
+test:473,brand:xiaomi
+test:484,short:sam|ss
+test:494,brand:vsmart
+test:501,brand:vsmart
+test:507,brand:oppo;model:x2
+test:510,model:y11
+test:516,short:ip;model:note8
+test:525,brand:samsung
+test:527,brand:vivo
+test:535,model:a51
+test:537,short:sam;model:a21s
+test:543,brand:vivo
+test:547,brand:vivo
+test:551,brand:galaxy
+test:561,brand:galaxy|samsung;model:s9
+test:577,brand:vsmart;model:joy 3
+test:581,brand:iphone|samsung
+test:584,model:c2
+test:589,brand:oppo;model:a9
+test:592,brand:oppo
+test:599,brand:iphone
+test:603,model:a21s|a51
+test:611,brand:vsmart
+test:619,brand:samsung;model:a50
+test:622,model:a51|s7
+test:626,brand:redmi|vivo;model:y11
+test:631,brand:samsung|vsmart;model:joy 3
+test:633,short:ss;model:note 10
+test:640,brand:realme
+test:641,brand:vsmart
+test:644,model:a10s
+test:645,model:reno
+test:648,brand:redmi;model:a71|note 9
+test:651,brand:xiaomi
+test:653,short:sam
+test:661,brand:vivo
+test:664,short:sam
+test:671,brand:iphone
+test:672,model:a71
+test:674,brand:oppo|samsung;model:a51|j7
+test:677,short:sam
+test:678,model:a70
+test:682,model:y9
+test:684,brand:nokia
+test:686,brand:oppo
+test:687,brand:oppo|redmi;model:a11|s450
+test:696,brand:iphone;short:ios|sam
+test:698,brand:samsung
+test:724,brand:iphone|xiaomi;model:8 pro
+test:725,brand:oppo;model:f7
+test:726,brand:vsmart|xiaomi
+test:733,brand:samsung
+test:735,brand:redmi;model:note7
+test:738,short:ios
+test:739,brand:huawei
+test:741,brand:huawei;model:a9
+test:742,brand:oppo|samsung;model:a3s
+test:745,brand:samsung
+test:748,brand:oppo|samsung|vivo
+test:749,model:j7
+test:753,brand:realme
+test:764,model:s11
+test:766,short:ios
+test:774,brand:iphone
+test:777,model:j7
+test:779,model:a5
+test:783,brand:samsung|vivo;model:a10s|y11
+test:789,model:note 8
+test:791,short:sam|ss
+test:792,model:11pro max|7plus
+test:800,brand:iphone
+test:808,brand:samsung;model:a50s|j7
+test:812,model:a70
+test:813,brand:sony
+test:817,brand:vsmart
+test:825,brand:vsmart
+test:830,model:a9
+test:833,brand:vivo;model:y19
+test:834,brand:realme
+test:841,brand:redmi|xiaomi;model:note 7|note7
+test:850,brand:vivo
+test:854,brand:iphone;model:a51
+test:857,brand:oppo|samsung;model:a70
+test:869,brand:realme;model:c3
+test:877,short:ss
+test:881,brand:redmi;model:note 7
+test:885,brand:oppo
+test:888,brand:samsung;model:a20s
+test:891,brand:oppo
+test:898,brand:samsung;model:s5e
+test:905,short:sam
+test:906,brand:iphone
+test:907,model:j7
+test:909,model:a20s
+test:912,model:a22
+test:914,model:c3
+test:923,model:a30s
+test:933,brand:huawei;model:y9s
+test:935,model:a9
+test:937,brand:xiaomi
+test:943,brand:iphone|samsung
+test:944,short:sam
+test:962,short:sam|ss
+test:964,brand:nokia
+test:968,short:ss
+test:970,brand:vsmart
+test:972,brand:iphone
+test:973,brand:realme
+test:983,model:joy 3
+test:986,brand:iphone;model:note20
+test:989,short:sam
+test:991,model:star3
+test:995,brand:redmi;model:note 4
+test:998,model:f11|reno
+test:1000,brand:nokia
+test:1004,brand:oppo
+test:1006,brand:xiaomi
+test:1008,model:a8+
+test:1012,brand:vsmart;model:joy1
+test:1014,brand:huawei
+test:1017,brand:oppo|samsung;model:f11
+test:1019,brand:nokia
+test:1024,brand:samsung;model:a71
+test:1026,brand:galaxy|samsung;model:a01
+test:1030,brand:samsung;model:a10s
+test:1043,brand:iphone
+test:1053,model:a30s
+test:1057,brand:redmi|xiaomi;model:5 plus|note 7|note5|s2
+test:1058,short:sam
+test:1066,brand:lg;short:xs;model:v40
+test:1084,short:ss;model:a10|a10s
+test:1088,brand:vsmart
+test:1091,model:a11
+test:1123,brand:xiaomi;model:note 9
+test:1129,brand:iphone
+test:1142,model:8pro
+test:1144,brand:oppo
+test:1145,brand:vsmart
+test:1146,brand:oppo|samsung
+test:1148,short:ss;model:a10s
+test:1157,model:f1s
+test:1167,brand:iphone
+test:1170,model:note 8
+test:1175,brand:xiaomi
+test:1186,short:ios
+test:1188,brand:nokia
+test:1191,model:j5|note10
+test:1193,brand:vivo;model:v15|y19
+test:1196,brand:vivo
+test:1197,model:live3
+test:1210,short:ip
+test:1217,model:a5
+test:1220,short:sam
+test:1221,model:live4
+test:1223,brand:realme;model:c3
+test:1226,brand:samsung;short:ip;model:a51
+test:1228,brand:iphone|oppo
+test:1242,brand:vsmart
+test:1247,model:note 10
+test:1249,brand:oppo
+test:1259,model:note 9|note 9s
+test:1263,brand:redmi;model:note 8
+test:1265,brand:oppo
+test:1272,short:ss
+test:1276,brand:iphone;model:11 pro max
+test:1278,brand:samsung
+test:1283,brand:oppo
+test:1293,brand:samsung
+test:1295,brand:redmi
+test:1297,short:ss;model:j7|j8
+test:1302,brand:vivo
+test:1304,short:mi 4
+test:1312,brand:apple;short:sam;model:a70|m20
+test:1315,model:a3s
+test:1317,brand:oppo|samsung;model:reno 4
+test:1327,brand:galaxy|samsung;model:j2
+test:1335,brand:oppo;model:f9
+test:1340,brand:vivo
+test:1343,model:note 10
+test:1344,brand:blackberry|iphone
+test:1349,model:note 4|note 8
+test:1355,short:ios
+test:1356,brand:samsung;model:s20
+test:1360,short:ip;model:note10
+test:1366,model:live 4|live4
+test:1393,short:ip
+test:1396,model:note 9|note 9s
+test:1398,brand:samsung
+test:1404,brand:oppo|samsung;model:a11
+test:1408,brand:samsung
+test:1413,model:y19
+test:1414,brand:itel
+test:1417,brand:iphone;model:11 pro max|note 10
+test:1422,short:ss;model:s8
+test:1427,model:s10+
+test:1432,brand:xiaomi
+test:1434,short:ios
+test:1437,brand:vsmart;model:active 3
+test:1445,model:a50|a51
+test:1446,brand:oppo|samsung;model:a10|a31
+test:1447,brand:samsung
+test:1449,brand:samsung
+test:1456,brand:samsung|vsmart
+test:1464,brand:xiaomi;model:note 9
+test:1466,brand:oppo|vivo
+test:1472,brand:galaxy|iphone;model:s20
+test:1478,brand:samsung
+test:1486,short:ss;model:j7
+test:1489,short:sam
+test:1491,brand:oppo|samsung
+test:1492,brand:huawei|oppo
+test:1498,brand:apple|iphone;model:11 pro max|a13|note10
+test:1504,brand:samsung;model:a11
+test:1506,brand:xiaomi
+test:1514,model:y7
+test:1516,brand:iphone
+test:1540,model:joy 3|live 4
+test:1543,brand:samsung
+test:1544,brand:iphone;short:ip
+test:1545,model:a70
+test:1553,brand:samsung
+test:1555,short:ss;model:a30s
+test:1558,brand:samsung;model:s7
+test:1566,model:7 plus
+test:1570,brand:vsmart;model:joy2
+test:1574,model:s60|s61
+test:1575,brand:samsung
+test:1577,model:y9
+test:1579,brand:oppo;model:f9
+test:1580,short:sam
+test:1585,brand:vsmart
+test:1587,model:star 3
+test:1597,brand:redmi|xiaomi;model:note 9
+test:1600,brand:vivo
+test:1606,short:ip6
+test:1616,model:a71
+test:1618,brand:oppo
+test:1622,model:c3
+test:1626,brand:iphone
+test:1628,model:note 10
+test:1632,brand:samsung;model:a11
+test:1634,brand:iphone
+test:1640,model:a71|s10+
+test:1642,short:sam
+test:1643,brand:samsung
+test:1665,short:ss;model:a51|j7
+test:1670,brand:oppo;model:reno3
+test:1681,brand:samsung
+test:1682,brand:iphone
+test:1693,model:a13
+test:1694,brand:iphone|samsung
+test:1697,brand:redmi;model:note 8
+test:1699,brand:oppo;model:a9
+test:1701,brand:oppo
+test:1703,model:j5
+test:1704,brand:huawei
+test:1705,brand:vsmart;model:active 3
+test:1720,short:ios
+test:1739,model:7plus
+test:1740,brand:oppo;model:reno
+test:1748,brand:vsmart
+test:1752,short:ip
+test:1756,short:ios
+test:1760,model:a70
+test:1763,brand:vsmart
+test:1770,brand:oppo;model:f3
+test:1774,brand:vsmart;model:joy 3
+test:1775,model:note 8
+test:1780,model:s10+
+test:1782,short:ip
+test:1783,brand:nokia
+test:1789,model:j7
+test:1791,model:a70
+test:1799,model:a91
+test:1800,brand:samsung
+test:1802,short:ios
+test:1811,model:a10|a10s
+test:1817,model:j2
+test:1819,short:ss
+test:1821,model:note 8
+test:1832,brand:samsung
+test:1836,brand:vsmart
+test:1837,brand:huawei|samsung|xiaomi
+test:1839,brand:vivo
+test:1841,brand:iphone;model:11 pro max
+test:1842,model:live4
+test:1847,model:7 plus
+test:1849,brand:samsung
+test:1852,brand:vsmart;model:active 3
+test:1860,brand:samsung
+test:1863,brand:samsung;model:a21s
+test:1869,brand:nokia
+test:1876,brand:samsung
+test:1880,brand:vivo
+test:1893,brand:iphone;model:11 pro
+test:1897,brand:oppo
+test:1898,brand:xiaomi
+test:1900,brand:oppo
+test:1909,brand:iphone
+test:1919,short:ss
+test:1929,brand:samsung
+test:1935,short:sam
+test:1938,brand:redmi;model:note 7|note 8
+test:1939,brand:samsung
+test:1948,short:ip
+test:1949,short:ip8;model:j7
+test:1951,brand:samsung;model:a10s
+test:1952,model:j2
+test:1953,model:11 pro max
+test:1957,model:11 pro max
+test:1989,brand:oppo;model:f5
+test:2003,model:a9
+test:2006,brand:iphone|samsung
+test:2013,brand:oppo;short:ip11;model:f1s
+test:2017,brand:xiaomi
+test:2019,brand:galaxy;short:sam;model:j2
+test:2025,brand:samsung
+test:2026,brand:vivo
+test:2033,model:star 4
+test:2034,brand:samsung
+test:2039,model:5 pro
+test:2046,brand:apple;short:ss
+test:2047,brand:samsung
+test:2053,brand:galaxy;model:a10
+test:2056,short:ios
+test:2062,brand:samsung;model:a71
+test:2071,model:y11
+test:2073,brand:samsung;model:reno 4
+test:2079,brand:vsmart
+test:2086,brand:vivo
+test:2088,model:k20
+test:2090,brand:iphone;short:xr
+test:2092,brand:samsung;model:note 10|note 9
+test:2096,model:note 8|note 9s
+test:2097,brand:iphone
+test:2098,brand:redmi;model:note8
+test:2100,model:a10|a31
+test:2107,model:note 9
+test:2113,brand:oppo
+test:2115,brand:iphone;model:7 plus
+test:2119,brand:samsung
+test:2120,brand:vsmart;model:live 4
+test:2124,brand:vivo;model:y11
+test:2132,brand:vsmart
+test:2135,short:ss
+test:2146,short:sam
+test:2147,brand:nokia;short:ss;model:a10
+test:2152,brand:iphone;model:7 plus
+test:2156,brand:iphone
+test:2159,brand:samsung;model:a10s
+test:2162,brand:oppo
+test:2169,brand:samsung
+test:2171,brand:oppo
+test:2173,brand:oppo|vivo;model:y19
+test:2176,brand:oppo;model:a3s
+test:2177,brand:xiaomi
+test:2190,brand:samsung
+test:2207,short:ss
+test:2211,brand:oppo;model:reno2
+test:2213,brand:oppo|samsung
+test:2216,brand:oppo
+test:2219,brand:iphone

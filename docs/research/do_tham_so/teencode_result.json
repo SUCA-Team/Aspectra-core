@@ -1,0 +1,27 @@
+{
+ "entries": 43,
+ "Train": {
+  "n": 7786,
+  "comments_with_teencode": 3931,
+  "pct": 50.5,
+  "replacements": 8257,
+  "glued_punct": 1367,
+  "glued_pct": 17.6
+ },
+ "Dev": {
+  "n": 1112,
+  "comments_with_teencode": 567,
+  "pct": 51.0,
+  "replacements": 1125,
+  "glued_punct": 188,
+  "glued_pct": 16.9
+ },
+ "Test": {
+  "n": 2224,
+  "comments_with_teencode": 1156,
+  "pct": 52.0,
+  "replacements": 2493,
+  "glued_punct": 365,
+  "glued_pct": 16.4
+ }
+}
