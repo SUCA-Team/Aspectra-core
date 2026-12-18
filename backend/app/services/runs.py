@@ -29,6 +29,7 @@ from app.models import (
 )
 from app.models.enums import ModelStatus, MonitorMetric, RunStatus
 from app.repositories.audit import AuditLogRepository
+from app.services.model_rollback import roll_back_model
 
 # Advisory lock key serialising run creation (pg_advisory_xact_lock), "ASPRUN".
 RUN_CREATE_LOCK = 0x415350_52554E
@@ -80,9 +81,9 @@ class RunService:
         """One run at a time. Returns None only for a scheduled run skipped because a full rerun
         is waiting for UC23 (rule 3b); every other conflict raises 409."""
         await self.db.execute(text("SELECT pg_advisory_xact_lock(:k)"), {"k": RUN_CREATE_LOCK})
-        if await self._exists(RunStatus.RUNNING):
+        if await self.exists(RunStatus.RUNNING):
             raise run_in_progress()
-        if scope == "new" and await self._exists(RunStatus.PENDING_PUBLISH):
+        if scope == "new" and await self.exists(RunStatus.PENDING_PUBLISH):
             if scheduled:
                 await self.audit.add(
                     None,
@@ -124,7 +125,7 @@ class RunService:
         await self.db.commit()
         return run
 
-    async def _exists(self, status: RunStatus) -> bool:
+    async def exists(self, status: RunStatus) -> bool:
         return bool(
             await self.db.scalar(
                 select(AnalysisRun.id).where(AnalysisRun.status == status).limit(1)
@@ -220,7 +221,7 @@ class RunService:
             return None
         if schedule.next_run_at > now:
             return None
-        if await self._exists(RunStatus.RUNNING):
+        if await self.exists(RunStatus.RUNNING):
             return None
         set_by, interval, due = schedule.set_by, schedule.interval_days, schedule.next_run_at
         run = await self.create_run("new", set_by, scheduled=True)
@@ -416,6 +417,7 @@ class RunService:
         run = await self._pending(run_id)
         run.status = RunStatus.REJECTED
         await self.audit.add(actor.id, "run.reject", "analysis_run", run.id, {"note": note})
+        await roll_back_model(self.db, run, actor.id, "run_rejected")  # UC23 4a
         await self.db.commit()
         return run
 
