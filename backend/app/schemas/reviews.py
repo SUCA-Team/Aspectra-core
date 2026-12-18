@@ -1,8 +1,15 @@
-from typing import Annotated
+from datetime import date, datetime
+from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, Field, StringConstraints
 
-from app.models.enums import Polarity
+from app.models.enums import (
+    OrderStatus,
+    PaymentMethod,
+    PaymentStatus,
+    Polarity,
+    ReviewSource,
+)
 from app.schemas.analyze import AnalyzeResponse
 from app.schemas.catalog import ReviewOut
 
@@ -49,3 +56,51 @@ class FeedbackItemOut(BaseModel):
 class AspectFeedbackOut(BaseModel):
     review_id: int
     items: list[FeedbackItemOut]
+
+
+# ---- UC16: review search for customer service and category managers -------------------------
+
+ReviewColumn = Literal["created_at", "star", "product", "confidence", "source"]
+
+
+class SearchLabel(BaseModel):
+    aspect_code: str
+    polarity: Polarity
+    confidence: float
+    below_tau: bool  # "chờ xác nhận": not counted in the statistics (UC16 step 3)
+
+
+class ProductRef(BaseModel):
+    id: int
+    name: str
+
+
+class ReviewSearchItem(BaseModel):
+    """No author identity (UC16 rule)."""
+
+    id: int
+    content: str
+    star: int
+    posted_at: date | None
+    source: ReviewSource
+    product: ProductRef
+    has_order: bool  # UIT-ViSFD reviews have no order
+    labels: list[SearchLabel]  # every label of the published run, below tau included
+
+
+class OrderLineRef(BaseModel):
+    id: int  # product id
+    name: str  # name and price at the time of the order
+    unit_price: int
+    quantity: int
+
+
+class ReviewOrderSummary(BaseModel):
+    """Read-only; never the recipient's name, phone or address (UC16 rule)."""
+
+    order_code: str
+    order_status: OrderStatus
+    delivered_at: datetime | None
+    payment_method: PaymentMethod
+    payment_status: PaymentStatus | None
+    product: OrderLineRef
