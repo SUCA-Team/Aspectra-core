@@ -48,3 +48,7 @@ AdminPrincipal = Annotated[Principal, Depends(require_roles(UserRole.ADMIN))]
 BuyerPrincipal = Annotated[Principal, Depends(require_roles(UserRole.BUYER))]
 SalesPrincipal = Annotated[Principal, Depends(require_roles(UserRole.SALES_STAFF))]
 CategoryPrincipal = Annotated[Principal, Depends(require_roles(UserRole.CATEGORY_MANAGER))]
+# UC16: review search and the read-only order summary.
+ReviewDeskPrincipal = Annotated[
+    Principal, Depends(require_roles(UserRole.CS_AGENT, UserRole.CATEGORY_MANAGER))
+]
