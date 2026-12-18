@@ -22,7 +22,8 @@ from app.schemas.auth import LoginResponse, RegisterRequest
 
 
 def email_exists() -> AppError:
-    return AppError(409, "EMAIL_EXISTS", "Email này đã được dùng cho một tài khoản khác.")
+    message = "Email này đã được dùng cho một tài khoản khác."
+    return AppError(409, "EMAIL_EXISTS", message, fields={"email": message})
 
 
 def _invalid_credentials() -> AppError:

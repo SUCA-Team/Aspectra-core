@@ -5,7 +5,7 @@ CREATE TYPE product_status AS ENUM ('active', 'discontinued');
 CREATE TYPE review_source AS ENUM ('visfd', 'user');
 CREATE TYPE order_status AS ENUM ('pending_payment', 'pending_confirmation', 'confirmed', 'shipping', 'delivered', 'cancelled');
 CREATE TYPE payment_method AS ENUM ('cod', 'mock_online');
-CREATE TYPE payment_status AS ENUM ('pending', 'succeeded', 'failed', 'refund_pending');
+CREATE TYPE payment_status AS ENUM ('pending', 'succeeded', 'failed', 'refund_pending', 'refunded');
 CREATE TYPE polarity AS ENUM ('positive', 'negative', 'neutral');
 CREATE TYPE model_status AS ENUM ('candidate', 'active', 'retired');
 CREATE TYPE run_status AS ENUM ('running', 'pending_publish', 'published', 'superseded', 'rejected', 'failed');
@@ -43,9 +43,12 @@ CREATE TABLE aspects (
 CREATE TABLE products (
   id bigint GENERATED ALWAYS AS IDENTITY,
   brand_id int NOT NULL REFERENCES brands (id),
+  sku varchar(40) NOT NULL UNIQUE,
   name varchar(160) NOT NULL,
   price numeric(12,0) NOT NULL,
+  description text,
   image_url text,
+  images jsonb DEFAULT '[]' NOT NULL,
   specs jsonb DEFAULT '{}' NOT NULL,
   data_group char(1) NOT NULL,
   stock int DEFAULT 0 NOT NULL,
@@ -54,7 +57,8 @@ CREATE TABLE products (
   PRIMARY KEY (id),
   CHECK (price > 0),
   CHECK (stock >= 0),
-  CHECK (data_group IN ('A', 'B'))
+  CHECK (data_group IN ('A', 'B')),
+  CHECK (jsonb_typeof(images) = 'array')
 );
 CREATE INDEX products_ix0 ON products (brand_id, price);
 CREATE INDEX products_ix1 ON products USING gin (specs);
@@ -213,11 +217,15 @@ CREATE TABLE payments (
   mock_ref varchar(40) UNIQUE,
   created_at timestamptz DEFAULT now() NOT NULL,
   completed_at timestamptz,
+  refunded_at timestamptz,
+  refunded_by bigint REFERENCES users (id),
+  refund_note text,
   PRIMARY KEY (id),
   CHECK (amount > 0),
-  CHECK (status = 'pending' OR completed_at IS NOT NULL)
+  CHECK (status = 'pending' OR completed_at IS NOT NULL),
+  CHECK ((status = 'refunded') = (refunded_at IS NOT NULL AND refunded_by IS NOT NULL))
 );
-CREATE UNIQUE INDEX payments_uq0 ON payments (order_id) WHERE status IN ('succeeded', 'refund_pending');
+CREATE UNIQUE INDEX payments_uq0 ON payments (order_id) WHERE status IN ('succeeded', 'refund_pending', 'refunded');
 CREATE TABLE order_status_history (
   id bigint GENERATED ALWAYS AS IDENTITY,
   order_id bigint NOT NULL REFERENCES orders (id),
@@ -240,16 +248,20 @@ CREATE TABLE model_versions (
   others_threshold real NOT NULL,
   f1_aspect real,
   f1_sentiment real,
+  metrics jsonb DEFAULT '{}' NOT NULL,
   status model_status DEFAULT 'candidate' NOT NULL,
+  created_at timestamptz DEFAULT now() NOT NULL,
   approved_by bigint REFERENCES users (id),
   approved_at timestamptz,
   PRIMARY KEY (id),
   CHECK (temperature > 0),
   CHECK (tau BETWEEN 0 AND 1),
   CHECK (others_threshold BETWEEN 0 AND 1),
-  CHECK (status = 'candidate' OR approved_at IS NOT NULL)
+  CHECK (status = 'candidate' OR approved_at IS NOT NULL),
+  CHECK (jsonb_typeof(metrics) = 'object')
 );
 CREATE UNIQUE INDEX model_versions_uq0 ON model_versions (status) WHERE status = 'active';
+CREATE UNIQUE INDEX model_versions_uq1 ON model_versions (status) WHERE status = 'candidate';
 CREATE TABLE analysis_runs (
   id bigint GENERATED ALWAYS AS IDENTITY,
   model_version_id int NOT NULL REFERENCES model_versions (id),

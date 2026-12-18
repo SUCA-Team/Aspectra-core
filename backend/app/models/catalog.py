@@ -46,9 +46,13 @@ class Product(Base):
 
     id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
     brand_id: Mapped[int] = mapped_column(Integer, ForeignKey("brands.id"))
+    sku: Mapped[str] = mapped_column(String(40), unique=True)
     name: Mapped[str] = mapped_column(String(160))
     price: Mapped[int] = mapped_column(Money)  # CHECK > 0
-    image_url: Mapped[str | None] = mapped_column(Text)
+    description: Mapped[str | None] = mapped_column(Text)
+    image_url: Mapped[str | None] = mapped_column(Text)  # cover image
+    # Detail-page gallery: JSON array of URLs. CHECK jsonb_typeof = array.
+    images: Mapped[list[str]] = mapped_column(JSONB, server_default=text("'[]'"))
     specs: Mapped[dict[str, Any]] = mapped_column(JSONB, server_default=text("'{}'"))
     data_group: Mapped[str] = mapped_column(CHAR(1))  # CHECK IN ('A', 'B')
     # Only InventoryService changes stock (report 5.3.4). CHECK >= 0.

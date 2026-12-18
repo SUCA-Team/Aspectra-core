@@ -1,10 +1,11 @@
 import re
 from datetime import datetime
-from typing import Annotated
+from typing import Annotated, Literal
 
-from pydantic import AfterValidator, BaseModel, Field, StringConstraints
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints
 
 from app.models.enums import OrderStatus, PaymentMethod, PaymentStatus
+from app.schemas.common import Page
 
 _PHONE = re.compile(r"^(0|\+84)\d{9,10}$")
 
@@ -12,7 +13,7 @@ _PHONE = re.compile(r"^(0|\+84)\d{9,10}$")
 def _phone(value: str) -> str:
     compact = re.sub(r"[\s.\-]", "", value)
     if not _PHONE.match(compact):
-        raise ValueError("số điện thoại không hợp lệ")
+        raise ValueError("Số điện thoại không hợp lệ.")
     return compact
 
 
@@ -31,6 +32,7 @@ class CartQuantityIn(BaseModel):
 class CartLine(BaseModel):
     product_id: int
     name: str
+    brand: str
     image_url: str | None
     unit_price: int  # current price
     quantity: int
@@ -45,7 +47,16 @@ class CartOut(BaseModel):
     subtotal: int  # available lines only
 
 
+def _distinct_products(items: list[CartItemIn] | None) -> list[CartItemIn] | None:
+    if items is not None and len({i.product_id for i in items}) != len(items):
+        raise ValueError("Mỗi sản phẩm chỉ được xuất hiện một lần.")
+    return items
+
+
 class CheckoutIn(BaseModel):
+    # An unknown field must fail instead of silently ordering the whole cart (BE-01).
+    model_config = ConfigDict(extra="forbid")
+
     recipient_name: Annotated[
         str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)
     ]
@@ -53,6 +64,12 @@ class CheckoutIn(BaseModel):
     address: Annotated[str, StringConstraints(strip_whitespace=True, min_length=5, max_length=500)]
     note: Annotated[str | None, StringConstraints(strip_whitespace=True, max_length=500)] = None
     payment_method: PaymentMethod
+    # "Mua ngay" (UC25 1a): order exactly these lines; the cart is neither read nor cleared.
+    items: Annotated[
+        list[CartItemIn] | None,
+        Field(min_length=1, max_length=50),
+        AfterValidator(_distinct_products),
+    ] = None
 
 
 class CheckoutOut(BaseModel):
@@ -100,7 +117,9 @@ class OrderSummary(BaseModel):
     status: OrderStatus
     payment_method: PaymentMethod
     payment_status: PaymentStatus | None
-    item_count: int
+    item_count: int  # total quantity
+    line_count: int
+    first_item_name: str
 
 
 class OrderItemOut(BaseModel):
@@ -110,7 +129,9 @@ class OrderItemOut(BaseModel):
     unit_price: int  # snapshot at purchase
     quantity: int
     line_total: int
+    image_url: str | None  # current cover image of the product
     reviewed: bool
+    review_id: int | None
     can_review: bool  # delivered and not reviewed yet (UC10)
 
 
@@ -118,7 +139,14 @@ class StatusChange(BaseModel):
     from_status: OrderStatus | None
     to_status: OrderStatus
     note: str | None
+    actor_name: str  # buyers see "Bạn" or "Cửa hàng"; staff see the person's name
     created_at: datetime
+
+
+class RefundOut(BaseModel):
+    actor_name: str
+    note: str | None
+    refunded_at: datetime
 
 
 class OrderDetail(OrderSummary):
@@ -130,5 +158,45 @@ class OrderDetail(OrderSummary):
     note: str | None
     cancel_reason: str | None
     payment_id: int | None
+    refund: RefundOut | None  # set once staff marked the payment refunded (UC28 3b)
     items: list[OrderItemOut]
     history: list[StatusChange]
+
+
+# ---- UC28: staff -----------------------------------------------------------------------------
+
+StaffOrderSort = Literal["waiting_longest", "newest"]
+StaffOrderColumn = Literal["code", "created_at", "customer_name", "total", "status", "payment"]
+
+
+class StaffOrderSummary(OrderSummary):
+    customer_name: str  # recipient of the order
+    refund_pending: bool
+
+
+class StaffOrderCounts(BaseModel):
+    """Whole shop, whatever the current filters are (cards of MH-12)."""
+
+    pending_confirmation: int = 0
+    confirmed: int = 0
+    shipping: int = 0
+    delivered: int = 0
+    cancelled: int = 0
+    refund_pending: int = 0
+
+
+class StaffOrderPage(Page[StaffOrderSummary]):
+    counts: StaffOrderCounts
+
+
+Note = Annotated[str | None, StringConstraints(strip_whitespace=True, max_length=500)]
+
+
+class OrderStatusIn(BaseModel):
+    to_status: OrderStatus
+    note: Note = None  # required when cancelling (3a)
+
+
+class OrderPaymentIn(BaseModel):
+    status: Literal[PaymentStatus.REFUNDED]
+    note: Note = None

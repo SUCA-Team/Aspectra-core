@@ -19,7 +19,7 @@ from app.schemas.catalog import (
     Recommendation,
     ReviewOut,
 )
-from app.schemas.common import Page, PageParams
+from app.schemas.common import Page, PageParams, ReviewPageParams
 from app.services.catalog import CatalogService
 from app.services.recommendation import RecommendationService
 
@@ -78,7 +78,7 @@ async def product_aspects(product_id: int, db: DbSession) -> ProductAspects:
 async def product_reviews(
     product_id: int,
     db: DbSession,
-    paging: Annotated[PageParams, Depends()],
+    paging: Annotated[ReviewPageParams, Depends()],
     aspect: str | None = None,
     polarity: Polarity | None = None,
 ) -> Page[ReviewOut]:

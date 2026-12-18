@@ -18,6 +18,7 @@ from app.core.errors import AppError
 from app.models import (
     AnalysisRun,
     AspectSentiment,
+    AuditLog,
     BatchSchedule,
     ModelVersion,
     Product,
@@ -112,7 +113,11 @@ class RunService:
         )
         self.db.add(run)
         await self.db.flush()
-        if triggered_by is not None and not scheduled:
+        if scheduled:  # nobody acted now: triggered_by only says who set the schedule
+            await self.audit.add(
+                None, "run.start", "analysis_run", run.id, {"scope": scope, "scheduled": True}
+            )
+        elif triggered_by is not None:
             await self.audit.add(
                 triggered_by, "run.start", "analysis_run", run.id, {"scope": scope}
             )
@@ -132,6 +137,31 @@ class RunService:
             select(AnalysisRun).order_by(AnalysisRun.id.desc()).offset(offset).limit(limit)
         )
         return list(rows), total or 0
+
+    async def describe(self, runs: list[AnalysisRun]) -> dict[int, tuple[str, bool]]:
+        """run id -> (model name, created by the schedule). The schedule flag is read from the
+        run.start audit row: a scheduled run and a manual one may have the same triggered_by."""
+        ids = [r.id for r in runs]
+        names = dict(
+            (
+                await self.db.execute(
+                    select(ModelVersion.id, ModelVersion.name).where(
+                        ModelVersion.id.in_([r.model_version_id for r in runs])
+                    )
+                )
+            ).all()
+        )
+        scheduled = set(
+            await self.db.scalars(
+                select(AuditLog.target_id).where(
+                    AuditLog.target_type == "analysis_run",
+                    AuditLog.target_id.in_(ids),
+                    AuditLog.action == "run.start",
+                    AuditLog.detail["scheduled"].as_boolean(),
+                )
+            )
+        )
+        return {r.id: (names[r.model_version_id], r.id in scheduled) for r in runs}
 
     async def get_run(self, run_id: int) -> AnalysisRun:
         run = await self.db.get(AnalysisRun, run_id, populate_existing=True)

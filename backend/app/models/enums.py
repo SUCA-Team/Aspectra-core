@@ -42,6 +42,7 @@ class PaymentStatus(StrEnum):
     SUCCEEDED = "succeeded"
     FAILED = "failed"
     REFUND_PENDING = "refund_pending"
+    REFUNDED = "refunded"
 
 
 class Polarity(StrEnum):

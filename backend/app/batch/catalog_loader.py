@@ -148,11 +148,11 @@ class CatalogLoader:
     ) -> dict[str, tuple[int, str]]:
         """Upsert brands and products. Returns product_key -> (product id, data_group).
 
-        Products are matched by name. On a re-run, descriptive fields are updated but stock is
-        not: after setup, stock only changes through orders and manual adjustments (B8).
+        Products are matched by sku (= product_key). On a re-run, descriptive fields are updated
+        but stock is not: after setup, it only changes through orders and adjustments (B8).
         """
         brands = {b.name: b for b in (await self.db.scalars(select(Brand))).all()}
-        existing = {p.name: p for p in (await self.db.scalars(select(Product))).all()}
+        existing = {p.sku: p for p in (await self.db.scalars(select(Product))).all()}
         result: dict[str, tuple[int, str]] = {}
         for path in paths:
             for row in _read_csv(path, PRODUCT_COLUMNS):
@@ -160,6 +160,9 @@ class CatalogLoader:
                 parsed = _parse_product(row)
                 if isinstance(parsed, str):
                     report.reject(path.name, key, parsed)
+                    continue
+                if not key or len(key) > 40:
+                    report.reject(path.name, key, "product_key must have 1..40 characters")
                     continue
                 if key in result:
                     report.reject(path.name, key, "duplicate product_key")
@@ -171,10 +174,11 @@ class CatalogLoader:
                     await self.db.flush()
                     brands[brand.name] = brand
                     report.brands_created += 1
-                product = existing.get(parsed["name"])
+                product = existing.get(key)
                 if product is None:
                     product = Product(
                         brand_id=brand.id,
+                        sku=key,
                         name=parsed["name"],
                         price=parsed["price"],
                         stock=parsed["stock"],
@@ -186,13 +190,14 @@ class CatalogLoader:
                     report.products_created += 1
                 else:
                     product.brand_id = brand.id
+                    product.name = parsed["name"]
                     product.price = parsed["price"]
                     product.data_group = parsed["data_group"]
                     product.image_url = parsed["image_url"]
                     product.specs = parsed["specs"]
                     report.products_updated += 1
                 await self.db.flush()
-                existing[product.name] = product
+                existing[product.sku] = product
                 result[key] = (product.id, product.data_group)
         return result
 

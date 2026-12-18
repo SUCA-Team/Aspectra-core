@@ -1,7 +1,7 @@
 # Aspectra — Docker Compose (NF-05: whole system starts with one command).
 # Run from repo root:  docker compose -f infra/docker-compose.yml up -d
 # Variables are read from infra/.env (copy from infra/env.example).
-# Step 1 only has the database; backend and frontend are added in later steps.
+# Services: db, backend. The frontend (repo Aspectra-ui) is not part of this file yet.
 
 name: aspectra
 
@@ -35,6 +35,10 @@ services:
       JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in infra/.env}
       ACCESS_TOKEN_TTL_MINUTES: ${ACCESS_TOKEN_TTL_MINUTES:-720}
       CATALOG_DIR: /data/catalog
+      # Read the visitor's address from X-Forwarded-For only when the request comes from this
+      # compose network (the frontend's nginx); anyone else could fake the header. Without it all
+      # visitors behind nginx share one /analyze quota (BE-09). uvicorn reads this variable.
+      FORWARDED_ALLOW_IPS: ${DOCKER_SUBNET:-172.30.61.0/24}
       ANALYZE_RATE_LIMIT_PER_MINUTE: ${ANALYZE_RATE_LIMIT_PER_MINUTE:-10}
       VISFD_DIR: /data/visfd
     depends_on:
@@ -59,6 +63,12 @@ services:
       interval: 10s
       timeout: 3s
       retries: 6
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${DOCKER_SUBNET:-172.30.61.0/24}
 
 volumes:
   db_data:

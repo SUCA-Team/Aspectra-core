@@ -1,11 +1,15 @@
 """UC01-UC03: product list, detail, aspect statistics, reviews by aspect."""
 
+from typing import Literal
+
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.batch.reference_data import SMOOTHING_C
 from app.core.errors import AppError
 from app.models.enums import AnomalyFlag, Polarity
-from app.repositories.catalog import CatalogRepository, ProductRow
+from app.repositories.catalog import CatalogRepository, Cell, ProductRow
 from app.schemas.catalog import (
+    AspectHighlight,
     AspectStat,
     ProductAspects,
     ProductCard,
@@ -15,17 +19,41 @@ from app.schemas.catalog import (
 )
 from app.services.scoring import enough_data, smoothed
 
+GENERAL = "GENERAL"  # "Đánh giá chung": never a highlight
 
-def card(row: ProductRow) -> ProductCard:
+
+def _highlight(cells: dict[str, Cell], count: Literal["n_pos", "n_neg"]) -> AspectHighlight | None:
+    """Highest share; on a tie, more mentions. None when nothing was praised (or criticised)."""
+    best = max(
+        (
+            (getattr(c, count) / c.n_total, c.n_total, code)
+            for code, c in cells.items()
+            if code != GENERAL and enough_data(c.n_total, SMOOTHING_C) and getattr(c, count) > 0
+        ),
+        default=None,
+    )
+    if best is None:
+        return None
+    return AspectHighlight(aspect_code=best[2], ratio=best[0], n_total=best[1])
+
+
+def card(row: ProductRow, cells: dict[tuple[int, str], Cell]) -> ProductCard:
+    """`cells`: published statistics, at least every aspect of this product."""
     p = row.product
+    own = {code: c for (pid, code), c in cells.items() if pid == p.id}
     return ProductCard(
         id=p.id,
         name=p.name,
         brand=row.brand,
+        brand_id=p.brand_id,
         price=p.price,
         image_url=p.image_url,
         avg_star=row.avg_star,
         review_count=row.review_count,
+        stock=p.stock,
+        is_new=not any(enough_data(c.n_total, SMOOTHING_C) for c in own.values()),
+        top_praise=_highlight(own, "n_pos"),
+        top_complaint=_highlight(own, "n_neg"),
     )
 
 
@@ -47,10 +75,15 @@ class CatalogService:
                 422,
                 "VALIDATION_ERROR",
                 "Khoảng giá không hợp lệ.",
-                fields={"price_min": "price_min phải nhỏ hơn hoặc bằng price_max"},
+                fields={"price_min": "Giá từ phải nhỏ hơn hoặc bằng giá đến."},
             )
         rows, total = await self.repo.search(**filters)
-        return [card(r) for r in rows], total
+        cells = await self._published_cells([r.product.id for r in rows])
+        return [card(r, cells) for r in rows], total
+
+    async def _published_cells(self, product_ids: list[int]) -> dict[tuple[int, str], Cell]:
+        run = await self.repo.published_run()
+        return await self.repo.cells(run.id, product_ids) if run else {}
 
     async def detail(self, product_id: int) -> ProductDetail:
         row = await self.repo.get(product_id)
@@ -58,11 +91,12 @@ class CatalogService:
             raise not_found()
         p = row.product
         return ProductDetail(
-            **card(row).model_dump(),
-            brand_id=p.brand_id,
+            **card(row, await self._published_cells([p.id])).model_dump(),
+            sku=p.sku,
+            description=p.description,
+            images=p.images,
             specs=p.specs,
             data_group=p.data_group,
-            stock=p.stock,
             status=p.status.value,
         )
 
@@ -113,14 +147,17 @@ class CatalogService:
         codes = {a.code for a in await self.repo.aspects()}
         if aspect is not None and aspect not in codes:
             raise AppError(
-                422, "VALIDATION_ERROR", "Khía cạnh không hợp lệ.", fields={"aspect": "unknown"}
+                422,
+                "VALIDATION_ERROR",
+                "Khía cạnh không hợp lệ.",
+                fields={"aspect": "Mã khía cạnh không có trong hệ thống."},
             )
         if polarity is not None and aspect is None:
             raise AppError(
                 422,
                 "VALIDATION_ERROR",
                 "Chọn khía cạnh trước khi lọc theo cực cảm xúc.",
-                fields={"polarity": "requires aspect"},
+                fields={"polarity": "Cần chọn khía cạnh trước."},
             )
         run = await self.repo.published_run()
         rows, total = await self.repo.reviews(run, product_id, aspect, polarity, offset, limit)
@@ -131,6 +168,7 @@ class CatalogService:
                 content=r.content,
                 star=r.star,
                 posted_at=r.posted_at,
+                source=r.source,
                 labels=[
                     ReviewLabel(aspect_code=code, polarity=pol)
                     for code, pol in sorted(labels.items(), key=lambda kv: order[kv[0]])

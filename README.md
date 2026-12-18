@@ -9,8 +9,9 @@ Sàn thương mại điện tử bán điện thoại, gợi ý sản phẩm the
 | `ml/` | Gói `aspectra_ml` dùng chung cho huấn luyện và Backend: tiền xử lý (chuẩn hóa, teencode, VnCoreNLP), `AcsaPredictor`, mô hình giả. Định dạng thư mục mô hình: `ml/MODEL_FORMAT.md` |
 | `infra/` | `docker-compose.yml`, `env.example` |
 | `.github/workflows/` | CI: lược đồ, `ml`, `backend` |
-| `docs/context/` | Bối cảnh, quyết định, toàn văn báo cáo (Markdown); cách cập nhật: `docs/context/README.md` |
-| `docs/db/` | `schema_spec.py` → `gen_sql.py` → `schema.sql` (25 bảng); `kiem_tra_rang_buoc.sql` (33 thao tác vi phạm phải bị chặn) |
+| `docs/phoi_hop/` | Yêu cầu qua lại giữa Frontend và Backend |
+| `docs/context/` | Không nằm trong repo này: bối cảnh, quyết định, toàn văn báo cáo, tiến độ ở repo `SUCA-Team/Aspectra-context`. Lấy về: `git clone git@github.com:SUCA-Team/Aspectra-context.git docs/context` |
+| `docs/db/` | `schema_spec.py` → `gen_sql.py` → `schema.sql` (25 bảng); `kiem_tra_rang_buoc.sql` (38 thao tác vi phạm phải bị chặn) |
 | `docs/research/` | `do_tham_so/` (đo C, IQR, teencode), `nhom_a/`, `nhom_b/` (danh mục sản phẩm, gán bình luận) |
 | `data/raw/` | UIT-ViSFD tải về, không commit |
 
@@ -44,6 +45,7 @@ c seed-users          # tuỳ chọn: banhang@, nganhhang@, cskh@, nguoimua@aspe
 Sau khi nạp, đăng nhập quản trị và gọi `POST /api/v1/admin/runs` (`scope = new`) để chạy lượt batch đầu tiên; trang sản phẩm và gợi ý chỉ đọc số liệu của lượt đã công bố.
 
 - API và tài liệu OpenAPI: <http://localhost:8000/api/v1/docs>.
+- Mạng Docker của dự án dùng dải cố định `172.30.61.0/24` (đổi bằng `DOCKER_SUBNET`). Máy đã chạy bản cũ (trước 02/12/2026) phải `docker compose -f infra/docker-compose.yml down` (không thêm `-v`, dữ liệu giữ nguyên) trước khi `up`, nếu không Backend báo không tìm thấy host `db`.
 - CSDL từ máy: `localhost:5433` (đổi bằng `DB_PORT`); psql: `docker compose -f infra/docker-compose.yml exec db psql -U aspectra -d aspectra`.
 - Các lệnh nạp chạy lại được: không nạp trùng đánh giá, không ghi đè tồn kho đã thay đổi.
 
@@ -73,13 +75,13 @@ Quy trình đổi lược đồ (không sửa tay `schema.sql`):
 3. Chạy `kiem_tra_rang_buoc.sql` (lệnh dưới), thêm thao tác vi phạm cho ràng buộc mới.
 4. Viết migration mới trong `backend/alembic/versions/` (viết tay, không autogenerate; không sửa migration cũ). Test `tests/test_migrations.py` so lược đồ sau `upgrade head` với `schema.sql` qua `pg_dump`.
 
-Hiện có `0001` (lược đồ ban đầu), `0002` (`run_metrics`), `0003` (`batch_schedule`, `aspect_priors.p_global_neg`; sau khi nâng phải chạy lại `seed-reference`).
+Hiện có `0001` (lược đồ ban đầu), `0002` (`run_metrics`), `0003` (`batch_schedule`, `aspect_priors.p_global_neg`; sau khi nâng phải chạy lại `seed-reference`), `0004` (`products.sku`, `description`, `images`; hoàn tiền trong `payments`; `model_versions.metrics`, `created_at`).
 
 ```bash
 c() { docker compose -f infra/docker-compose.yml exec -T db psql -U aspectra "$@"; }
 c -d aspectra -qc "CREATE DATABASE schema_check"
 c -d schema_check -v ON_ERROR_STOP=1 -q < docs/db/schema.sql
-c -d schema_check < docs/db/kiem_tra_rang_buoc.sql 2>&1 | grep -c "OK  bị từ chối"   # kỳ vọng 33
+c -d schema_check < docs/db/kiem_tra_rang_buoc.sql 2>&1 | grep -c "OK  bị từ chối"   # kỳ vọng 38
 c -d aspectra -qc "DROP DATABASE schema_check"
 ```
 

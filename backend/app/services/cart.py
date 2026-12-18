@@ -4,9 +4,10 @@ from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import AppError
-from app.models import CartItem, Product
+from app.models import Brand, CartItem, Product
 from app.models.enums import ProductStatus
 from app.schemas.orders import CartLine, CartOut
+from app.services.inventory import stock_message
 
 
 def not_in_cart() -> AppError:
@@ -18,7 +19,7 @@ def exceeds_stock(product: Product) -> AppError:
         409,
         "OUT_OF_STOCK",
         f"Không đủ hàng: {product.name} chỉ còn {product.stock} chiếc.",
-        fields={"quantity": f"available {product.stock}"},
+        fields={"quantity": stock_message(product.stock)},
     )
 
 
@@ -29,19 +30,21 @@ class CartService:
     async def view(self, user_id: int) -> CartOut:
         rows = (
             await self.db.execute(
-                select(CartItem, Product)
+                select(CartItem, Product, Brand.name)
                 .join(Product, Product.id == CartItem.product_id)
+                .join(Brand, Brand.id == Product.brand_id)
                 .where(CartItem.user_id == user_id)
                 .order_by(CartItem.added_at, CartItem.product_id)
             )
         ).all()
         lines = []
-        for item, p in rows:
+        for item, p, brand in rows:
             available = p.status == ProductStatus.ACTIVE and p.stock >= item.quantity
             lines.append(
                 CartLine(
                     product_id=p.id,
                     name=p.name,
+                    brand=brand,
                     image_url=p.image_url,
                     unit_price=p.price,
                     quantity=item.quantity,

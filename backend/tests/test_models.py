@@ -57,7 +57,13 @@ def test_roundtrip_money_and_enums(migrated_url):
                 s.add_all([brand, user])
                 await s.flush()
                 s.add(
-                    Product(brand_id=brand.id, name="Galaxy A51", price=6_990_000, data_group="A")
+                    Product(
+                        brand_id=brand.id,
+                        sku="A03",
+                        name="Galaxy A51",
+                        price=6_990_000,
+                        data_group="A",
+                    )
                 )
                 s.add(
                     Order(

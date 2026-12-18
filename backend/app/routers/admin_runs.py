@@ -4,6 +4,7 @@ from datetime import date
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, Request, status
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings
 from app.core.db import DbSession
@@ -34,12 +35,23 @@ def _worker(request: Request):
     return getattr(request.app.state, "batch_worker", None)
 
 
-def _run_out(run: AnalysisRun, request: Request) -> RunOut:
+async def _runs_out(runs: list[AnalysisRun], db: AsyncSession, request: Request) -> list[RunOut]:
+    info = await RunService(db, get_settings()).describe(runs)
+    return [_run_out(r, *info[r.id], request) for r in runs]
+
+
+async def _one(run: AnalysisRun, db: AsyncSession, request: Request) -> RunOut:
+    return (await _runs_out([run], db, request))[0]
+
+
+def _run_out(run: AnalysisRun, model_name: str, scheduled: bool, request: Request) -> RunOut:
     worker = _worker(request)
     progress = worker.progress(run.id) if worker else None
     return RunOut(
         id=run.id,
         model_version_id=run.model_version_id,
+        model_name=model_name,
+        scheduled=scheduled,
         scope="all" if run.full_rerun else "new",
         status=run.status,
         triggered_by=run.triggered_by,
@@ -70,7 +82,7 @@ async def start_run(
     worker = _worker(request)
     if worker is not None and worker.active:
         worker.submit(run.id)  # otherwise the lock-holding process picks it up on its next tick
-    return _run_out(run, request)
+    return await _one(run, db, request)
 
 
 @router.get("/runs", responses=_e)
@@ -79,7 +91,7 @@ async def list_runs(
 ) -> Page[RunOut]:
     runs, total = await RunService(db, get_settings()).list_runs(paging.offset, paging.size)
     return Page(
-        items=[_run_out(r, request) for r in runs],
+        items=await _runs_out(runs, db, request),
         page=paging.page,
         size=paging.size,
         total=total,
@@ -101,7 +113,7 @@ async def set_schedule(data: ScheduleIn, principal: AdminPrincipal, db: DbSessio
 
 @router.get("/runs/{run_id}", responses=_e404)
 async def get_run(run_id: int, _: AdminPrincipal, db: DbSession, request: Request) -> RunOut:
-    return _run_out(await RunService(db, get_settings()).get_run(run_id), request)
+    return await _one(await RunService(db, get_settings()).get_run(run_id), db, request)
 
 
 @router.get("/runs/{run_id}/diff", responses=_e404)
@@ -116,7 +128,7 @@ async def publish_run(
     run = await RunService(db, get_settings()).publish(
         principal.user, run_id, data.sample_checked, data.note
     )
-    return _run_out(run, request)
+    return await _one(run, db, request)
 
 
 @router.post("/runs/{run_id}/reject", responses=_e409)
@@ -124,7 +136,7 @@ async def reject_run(
     run_id: int, data: RejectIn, principal: AdminPrincipal, db: DbSession, request: Request
 ) -> RunOut:
     run = await RunService(db, get_settings()).reject(principal.user, run_id, data.note)
-    return _run_out(run, request)
+    return await _one(run, db, request)
 
 
 @router.get("/models/{model_id}/monitoring", responses=_e404)

@@ -99,6 +99,6 @@ render("CSDL02_tai_khoan_danh_muc", ["users", "auth_sessions", "user_preference_
        "Lược đồ luận lý - tài khoản, danh mục và đánh giá")
 render("CSDL03_mua_ban", ["cart_items", "orders", "order_items", "payments", "order_status_history"],
        "Lược đồ luận lý - giỏ hàng, đơn hàng và thanh toán")
-render("CSDL04_phan_tich", ["model_versions", "analysis_runs", "aspect_priors", "analysis_results", "aspect_sentiments", "product_aspect_summary", "label_reviews", "review_aspect_feedback"],
+render("CSDL04_phan_tich", ["model_versions", "analysis_runs", "batch_schedule", "aspect_priors", "analysis_results", "aspect_sentiments", "product_aspect_summary", "label_reviews", "review_aspect_feedback", "run_metrics"],
        "Lược đồ luận lý - phân tích và thống kê", rankdir="TB")
 print("ok")

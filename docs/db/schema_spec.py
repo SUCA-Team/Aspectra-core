@@ -7,7 +7,7 @@ ENUMS = {
     "review_source": ["visfd", "user"],
     "order_status": ["pending_payment", "pending_confirmation", "confirmed", "shipping", "delivered", "cancelled"],
     "payment_method": ["cod", "mock_online"],
-    "payment_status": ["pending", "succeeded", "failed", "refund_pending"],
+    "payment_status": ["pending", "succeeded", "failed", "refund_pending", "refunded"],
     "polarity": ["positive", "negative", "neutral"],
     "model_status": ["candidate", "active", "retired"],
     "run_status": ["running", "pending_publish", "published", "superseded", "rejected", "failed"],
@@ -84,15 +84,18 @@ table("brands", "catalog", [
 table("products", "catalog", [
     ID,
     ("brand_id", "int", "N", "brands.id"),
+    ("sku", "varchar(40)", "NU", None),
     ("name", "varchar(160)", "N", None),
     ("price", "numeric(12,0)", "N", None),
+    ("description", "text", "", None),
     ("image_url", "text", "", None),
+    ("images", "jsonb DEFAULT '[]'", "N", None),
     ("specs", "jsonb DEFAULT '{}'", "N", None),
     ("data_group", "char(1)", "N", None),
     ("stock", "int DEFAULT 0", "N", None),
     ("status", "product_status DEFAULT 'active'", "N", None),
     ("created_at", "timestamptz DEFAULT now()", "N", None)],
-    checks=["price > 0", "stock >= 0", "data_group IN ('A', 'B')"],
+    checks=["price > 0", "stock >= 0", "data_group IN ('A', 'B')", "jsonb_typeof(images) = 'array'"],
     indexes=["(brand_id, price)", "USING gin (specs)"])
 table("inventory_movements", "catalog", [
     ID,
@@ -203,10 +206,14 @@ table("payments", "sales", [
     ("status", "payment_status DEFAULT 'pending'", "N", None),
     ("mock_ref", "varchar(40)", "U", None),
     ("created_at", "timestamptz DEFAULT now()", "N", None),
-    ("completed_at", "timestamptz", "", None)],
-    checks=["amount > 0", "status = 'pending' OR completed_at IS NOT NULL"],
-    indexes=["UNIQUE (order_id) WHERE status IN ('succeeded', 'refund_pending')"],
-    note="Chỉ mục duy nhất một phần: mỗi đơn có tối đa một lần thanh toán thành công.")
+    ("completed_at", "timestamptz", "", None),
+    ("refunded_at", "timestamptz", "", None),
+    ("refunded_by", "bigint", "", "users.id"),
+    ("refund_note", "text", "", None)],
+    checks=["amount > 0", "status = 'pending' OR completed_at IS NOT NULL",
+            "(status = 'refunded') = (refunded_at IS NOT NULL AND refunded_by IS NOT NULL)"],
+    indexes=["UNIQUE (order_id) WHERE status IN ('succeeded', 'refund_pending', 'refunded')"],
+    note="Chỉ mục duy nhất một phần: mỗi đơn có tối đa một lần thanh toán thành công, kể cả khi đã chuyển sang cần hoàn tiền hoặc đã hoàn tiền.")
 table("order_status_history", "sales", [
     ID,
     ("order_id", "bigint", "N", "orders.id"),
@@ -228,13 +235,15 @@ table("model_versions", "analysis", [
     ("others_threshold", "real", "N", None),
     ("f1_aspect", "real", "", None),
     ("f1_sentiment", "real", "", None),
+    ("metrics", "jsonb DEFAULT '{}'", "N", None),
     ("status", "model_status DEFAULT 'candidate'", "N", None),
+    ("created_at", "timestamptz DEFAULT now()", "N", None),
     ("approved_by", "bigint", "", "users.id"),
     ("approved_at", "timestamptz", "", None)],
     checks=["temperature > 0", "tau BETWEEN 0 AND 1", "others_threshold BETWEEN 0 AND 1",
-            "status = 'candidate' OR approved_at IS NOT NULL"],
-    indexes=["UNIQUE (status) WHERE status = 'active'"],
-    note="Chỉ mục duy nhất một phần: tại mỗi thời điểm có đúng một mô hình đang hoạt động.")
+            "status = 'candidate' OR approved_at IS NOT NULL", "jsonb_typeof(metrics) = 'object'"],
+    indexes=["UNIQUE (status) WHERE status = 'active'", "UNIQUE (status) WHERE status = 'candidate'"],
+    note="Hai chỉ mục duy nhất một phần: tại mỗi thời điểm có đúng một mô hình đang hoạt động và tối đa một ứng viên.")
 table("analysis_runs", "analysis", [
     ID,
     ("model_version_id", "int", "N", "model_versions.id"),

@@ -12,7 +12,16 @@ from app.core.db import get_engine, get_sessionmaker
 from app.core.errors import register_error_handlers, use_error_schema_in_openapi
 from app.core.latency import latency_recorder
 from app.core.predictor import get_predictor
-from app.routers import admin_runs, admin_users, analyze, auth, catalog, health, shopping
+from app.routers import (
+    admin_orders,
+    admin_runs,
+    admin_users,
+    analyze,
+    auth,
+    catalog,
+    health,
+    shopping,
+)
 
 
 @asynccontextmanager
@@ -54,6 +63,7 @@ def create_app() -> FastAPI:
     app.include_router(admin_users.router, prefix=prefix)
     app.include_router(catalog.router, prefix=prefix)
     app.include_router(shopping.router, prefix=prefix)
+    app.include_router(admin_orders.router, prefix=prefix)
     app.include_router(analyze.router, prefix=prefix)
     app.include_router(admin_runs.router, prefix=prefix)
     use_error_schema_in_openapi(app)

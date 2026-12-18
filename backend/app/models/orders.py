@@ -97,7 +97,7 @@ class Payment(Base):
             "payments_uq0",
             "order_id",
             unique=True,
-            postgresql_where=text("status IN ('succeeded', 'refund_pending')"),
+            postgresql_where=text("status IN ('succeeded', 'refund_pending', 'refunded')"),
         ),
     )
 
@@ -110,6 +110,10 @@ class Payment(Base):
     mock_ref: Mapped[str | None] = mapped_column(String(40), unique=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Set together when status becomes refunded (CHECK).
+    refunded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    refunded_by: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("users.id"))
+    refund_note: Mapped[str | None] = mapped_column(Text)
 
 
 class OrderStatusHistory(Base):

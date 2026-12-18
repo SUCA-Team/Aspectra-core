@@ -8,6 +8,7 @@ E = {  # id: (tên, cụm, GĐ2)
  "mv": ("Phiên bản mô hình", "n", 0), "run": ("Lượt chạy batch", "n", 0), "res": ("Kết quả phân tích", "n", 0), "lab": ("Nhãn khía cạnh", "n", 0),
  "prior": ("Tham số làm mịn", "n", 0), "sum": ("Thống kê khía cạnh\ncủa sản phẩm", "n", 0),
  "inv": ("Biến động tồn kho", "c", 0), "fb": ("Phản hồi khía cạnh\ncủa người viết", "n", 0),
+ "met": ("Chỉ số theo dõi\nmô hình", "n", 0), "sched": ("Lịch chạy batch", "n", 0),
  "tick": ("Yêu cầu hỗ trợ", "c", 1), "lrev": ("Rà soát nhãn", "n", 1),
 }
 ONE, ZONE, MANY0, MANY1 = "teetee", "teeodot", "crowodot", "crowtee"
@@ -21,6 +22,7 @@ R = [  # (cha, con, nhãn, đầu cha, đầu con)
  ("run", "sum", "tổng hợp", ONE, MANY0), ("prod", "sum", "có", ONE, MANY0), ("asp", "sum", "theo", ONE, MANY0),
  ("user", "tick", "gửi", ONE, MANY0), ("ord", "tick", "liên quan", ZONE, MANY0), ("res", "lrev", "được rà soát", ONE, MANY0),
  ("prod", "inv", "ghi nhận", ONE, MANY0), ("ord", "inv", "gây ra", ZONE, MANY0),
+ ("run", "met", "đo bằng", ONE, MANY0), ("user", "sched", "đặt", ZONE, MANY0),
  ("rev", "fb", "được người viết sửa", ONE, MANY0), ("asp", "fb", "theo", ONE, MANY0),
 ]
 CL = {"a": "Tài khoản", "c": "Danh mục và đánh giá", "s": "Mua bán", "n": "Phân tích"}

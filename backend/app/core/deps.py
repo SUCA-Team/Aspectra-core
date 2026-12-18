@@ -46,3 +46,4 @@ def require_roles(*roles: UserRole):
 
 AdminPrincipal = Annotated[Principal, Depends(require_roles(UserRole.ADMIN))]
 BuyerPrincipal = Annotated[Principal, Depends(require_roles(UserRole.BUYER))]
+SalesPrincipal = Annotated[Principal, Depends(require_roles(UserRole.SALES_STAFF))]

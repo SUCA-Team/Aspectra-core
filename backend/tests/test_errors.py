@@ -64,3 +64,13 @@ def test_openapi_422_uses_error_response():
         "$ref": "#/components/schemas/ErrorResponse"
     }
     assert "HTTPValidationError" not in schema["components"]["schemas"]
+
+
+def test_validation_messages_are_vietnamese():
+    client = TestClient(create_app())
+    r = client.post("/api/v1/auth/register", json={"email": "sai", "password": "1"})
+    fields = r.json()["error"]["fields"]
+    assert r.status_code == 422
+    assert fields["email"] == "Email không hợp lệ."
+    assert fields["full_name"] == "Trường này là bắt buộc."
+    assert fields["password"] == "Cần ít nhất 8 ký tự."

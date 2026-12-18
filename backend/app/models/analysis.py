@@ -1,4 +1,5 @@
 from datetime import datetime, time
+from typing import Any
 
 from sqlalchemy import (
     REAL,
@@ -17,6 +18,7 @@ from sqlalchemy import (
     func,
     text,
 )
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.base import Base
@@ -48,6 +50,13 @@ class ModelVersion(Base):
             unique=True,
             postgresql_where=text("status = 'active'"),
         ),
+        # At most one candidate at a time.
+        Index(
+            "model_versions_uq1",
+            "status",
+            unique=True,
+            postgresql_where=text("status = 'candidate'"),
+        ),
     )
 
     id: Mapped[int] = mapped_column(Integer, Identity(always=True), primary_key=True)
@@ -59,9 +68,12 @@ class ModelVersion(Base):
     others_threshold: Mapped[float] = mapped_column(REAL)
     f1_aspect: Mapped[float | None] = mapped_column(REAL)
     f1_sentiment: Mapped[float | None] = mapped_column(REAL)
+    # per_aspect_f1, ece, bootstrap (UC20, UC22). CHECK jsonb_typeof = object.
+    metrics: Mapped[dict[str, Any]] = mapped_column(JSONB, server_default=text("'{}'"))
     status: Mapped[ModelStatus] = mapped_column(
         model_status_enum, server_default=text("'candidate'")
     )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     approved_by: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("users.id"))
     approved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 

@@ -2,7 +2,7 @@ from datetime import date
 
 from pydantic import BaseModel
 
-from app.models.enums import AnomalyFlag, Polarity
+from app.models.enums import AnomalyFlag, Polarity, ReviewSource
 
 
 class BrandOut(BaseModel):
@@ -16,21 +16,34 @@ class AspectOut(BaseModel):
     sort_order: int
 
 
+class AspectHighlight(BaseModel):
+    aspect_code: str
+    ratio: float  # raw share of positive (or negative) mentions
+    n_total: int
+
+
 class ProductCard(BaseModel):
     id: int
     name: str
     brand: str
+    brand_id: int
     price: int
     image_url: str | None
     avg_star: float | None  # None: no review yet
     review_count: int
+    stock: int
+    is_new: bool  # no aspect has enough data (>= C = 8 mentions) yet
+    # Highest praise / complaint share among aspects with enough data, GENERAL excluded (MH-01).
+    top_praise: AspectHighlight | None
+    top_complaint: AspectHighlight | None
 
 
 class ProductDetail(ProductCard):
-    brand_id: int
+    sku: str
+    description: str | None
+    images: list[str]  # gallery; image_url stays the cover image
     specs: dict
     data_group: str
-    stock: int
     status: str
 
 
@@ -62,6 +75,7 @@ class ReviewOut(BaseModel):
     content: str
     star: int
     posted_at: date | None
+    source: ReviewSource  # user: written after a delivered order ("Đã mua hàng")
     labels: list[ReviewLabel]  # every aspect label of the review (confidence >= tau)
 
 

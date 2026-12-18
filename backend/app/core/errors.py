@@ -82,6 +82,32 @@ def _field_path(loc: tuple[Any, ...]) -> str:
     return ".".join(parts) or "request"
 
 
+# Pydantic error type -> message shown under the input field.
+_VALIDATION_MESSAGES: dict[str, str] = {
+    "missing": "Trường này là bắt buộc.",
+    "extra_forbidden": "Trường này không được hỗ trợ.",
+    "string_too_short": "Cần ít nhất {min_length} ký tự.",
+    "string_too_long": "Không được quá {max_length} ký tự.",
+    "too_short": "Cần ít nhất {min_length} mục.",
+    "too_long": "Không được quá {max_length} mục.",
+    "greater_than": "Phải lớn hơn {gt}.",
+    "greater_than_equal": "Phải từ {ge} trở lên.",
+    "less_than": "Phải nhỏ hơn {lt}.",
+    "less_than_equal": "Không được lớn hơn {le}.",
+    "json_invalid": "Nội dung gửi lên không phải JSON hợp lệ.",
+}
+
+
+def _validation_message(err: dict[str, Any]) -> str:
+    kind, msg, ctx = err.get("type", ""), err.get("msg", ""), err.get("ctx") or {}
+    if kind == "value_error":
+        if "email address" in msg:
+            return "Email không hợp lệ."
+        return msg.removeprefix("Value error, ")  # raised by our own validators, in Vietnamese
+    template = _VALIDATION_MESSAGES.get(kind)
+    return template.format(**ctx) if template else "Giá trị không hợp lệ."
+
+
 async def _app_error_handler(_: Request, exc: Exception) -> JSONResponse:
     assert isinstance(exc, AppError)
     return _response(exc.status_code, exc.code, exc.message, exc.fields, exc.headers)
@@ -91,7 +117,7 @@ async def _validation_handler(_: Request, exc: Exception) -> JSONResponse:
     assert isinstance(exc, RequestValidationError)
     fields: dict[str, str] = {}
     for err in exc.errors():
-        fields.setdefault(_field_path(tuple(err.get("loc", ()))), err.get("msg", "invalid"))
+        fields.setdefault(_field_path(tuple(err.get("loc", ()))), _validation_message(err))
     return _response(422, "VALIDATION_ERROR", "Dữ liệu không hợp lệ.", fields)
 
 

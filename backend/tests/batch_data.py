@@ -32,7 +32,14 @@ async def seed_catalog(db: AsyncSession, n_products: int = 3) -> dict:
     db.add_all([model, brand])
     await db.flush()
     products = [
-        Product(brand_id=brand.id, name=f"Novaa P{i}", price=1_000_000, data_group="B", stock=5)
+        Product(
+            brand_id=brand.id,
+            sku=f"P{i}",
+            name=f"Novaa P{i}",
+            price=1_000_000,
+            data_group="B",
+            stock=5,
+        )
         for i in range(n_products)
     ]
     db.add_all(products)

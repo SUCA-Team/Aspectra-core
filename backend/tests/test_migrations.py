@@ -21,7 +21,7 @@ DOCS_SCHEMA = REPO / "docs" / "db" / "schema.sql"
 CONSTRAINT_CHECKS = REPO / "docs" / "db" / "kiem_tra_rang_buoc.sql"
 EXPECTED_TABLES = 25
 EXPECTED_ENUMS = 17
-EXPECTED_REJECTIONS = 33
+EXPECTED_REJECTIONS = 38
 
 pytestmark = pytest.mark.skipif(
     shutil.which("psql") is None or shutil.which("pg_dump") is None,
@@ -47,7 +47,18 @@ def _schema_dump(url: str) -> str:
         if line.strip()
         and not line.startswith(("--", "SET ", "SELECT pg_catalog", "\\restrict", "\\unrestrict"))
     ]
-    return "\n".join(keep)
+    return _sort_columns("\n".join(keep))
+
+
+def _sort_columns(dump: str) -> str:
+    """ADD COLUMN always appends while schema_spec.py keeps the report's order, so sort the lines
+    inside each CREATE TABLE. Everything else (types, defaults, names) is still compared."""
+
+    def sort_body(m: re.Match[str]) -> str:
+        body = sorted(line.strip().rstrip(",") for line in m[2].splitlines())
+        return m[1] + "\n".join(body) + "\n);"
+
+    return re.sub(r"(CREATE TABLE [^\n]+\(\n)(.*?)\n\);", sort_body, dump, flags=re.S)
 
 
 def _counts(url: str) -> tuple[int, int]:
@@ -98,3 +109,41 @@ def test_upgrade_constraints_downgrade(temp_db_url):
 
     command.downgrade(cfg, "base")
     assert _counts(url) == (0, 0)
+
+
+def test_0004_fills_sku_of_existing_products_and_downgrades_refunds(temp_db_url):
+    url, cfg = libpq(temp_db_url), alembic_config(temp_db_url)
+    command.upgrade(cfg, "0003")
+    with psycopg.connect(url) as conn:
+        conn.execute("INSERT INTO brands (name) VALUES ('X')")
+        conn.execute(
+            "INSERT INTO products (brand_id, name, price, data_group) VALUES "
+            "(1, 'iPhone 7 Plus', 1, 'A'), (1, 'Novaa Pulse 5', 1, 'B'), (1, 'Other', 1, 'B')"
+        )
+        conn.execute(
+            "INSERT INTO users (email, password_hash, full_name, role) "
+            "VALUES ('a@x.vn', 'h', 'A', 'sales_staff')"
+        )
+        conn.execute(
+            "INSERT INTO orders (code, user_id, idempotency_key, status, payment_method, subtotal, "
+            "shipping_fee, total, recipient_name, phone, address, cancel_reason) VALUES "
+            "('D1', 1, gen_random_uuid(), 'cancelled', 'mock_online', 1, 0, 1, 'A', '0', 'x', 'y')"
+        )
+        conn.execute(
+            "INSERT INTO payments (order_id, amount, status, completed_at) "
+            "VALUES (1, 1, 'refund_pending', now())"
+        )
+    command.upgrade(cfg, "0004")
+    with psycopg.connect(url) as conn:
+        assert [r[0] for r in conn.execute("SELECT sku FROM products ORDER BY id")] == [
+            "A08",
+            "B01",
+            "SP-3",
+        ]
+        conn.execute(
+            "UPDATE payments SET status = 'refunded', refunded_at = now(), refunded_by = 1"
+        )
+    command.downgrade(cfg, "0003")
+    with psycopg.connect(url) as conn:
+        assert conn.execute("SELECT status::text FROM payments").fetchone() == ("refund_pending",)
+    command.upgrade(cfg, "head")

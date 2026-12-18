@@ -5,7 +5,7 @@ SET client_min_messages = notice;
 INSERT INTO aspects VALUES ('BATTERY','Pin',3),('CAMERA','Camera',5);
 INSERT INTO users (email,password_hash,full_name,role) VALUES ('a@x.vn','h','Người mua A','buyer'),('b@x.vn','h','Người mua B','buyer'),('nv@x.vn','h','Nhân viên','sales_staff');
 INSERT INTO brands (name) VALUES ('Samsung');
-INSERT INTO products (brand_id,name,price,data_group,stock) VALUES (1,'Galaxy A51',6000000,'A',1),(1,'Galaxy A71',8000000,'A',5);
+INSERT INTO products (brand_id,sku,name,price,data_group,stock) VALUES (1,'SS-A51-128','Galaxy A51',6000000,'A',1),(1,'SS-A71-128','Galaxy A71',8000000,'A',5);
 INSERT INTO orders (code,user_id,idempotency_key,status,payment_method,subtotal,shipping_fee,total,recipient_name,phone,address)
   VALUES ('DH0001',1,'11111111-1111-1111-1111-111111111111','delivered','cod',6000000,30000,6030000,'A','090','HCM');
 INSERT INTO order_items (order_id,product_id,product_name,unit_price,quantity) VALUES (1,1,'Galaxy A51',6000000,1);
@@ -64,6 +64,15 @@ SELECT expect_fail('thêm dòng lịch thứ hai', $q$INSERT INTO batch_schedule
 SELECT expect_fail('chu kỳ lịch bằng 0 ngày', $q$UPDATE batch_schedule SET interval_days = 0$q$);
 SELECT expect_fail('bật lịch khi chưa có lần chạy kế tiếp', $q$UPDATE batch_schedule SET next_run_at = NULL$q$);
 SELECT expect_fail('tỉ lệ khen cộng tỉ lệ chê vượt 1', $q$INSERT INTO aspect_priors (aspect_code,p_global,c_value,p_global_neg) VALUES ('BATTERY',0.7,8,0.4)$q$);
+-- Mã sản phẩm, phiên bản mô hình và hoàn tiền (bổ sung)
+SELECT expect_fail('mã sản phẩm trùng', $q$INSERT INTO products (brand_id,sku,name,price,data_group) VALUES (1,'SS-A51-128','Galaxy A51 bản 2',6000000,'A')$q$);
+SELECT expect_fail('danh sách ảnh không phải mảng', $q$UPDATE products SET images = '{"a": 1}' WHERE id = 1$q$);
+INSERT INTO model_versions (name,encoder,artifact_path,temperature,tau,others_threshold,metrics) VALUES ('m3','phobert-base-v2','/models/m3',1.2,0.7,0.5,'{"ece": 0.04}');
+SELECT expect_fail('hai ứng viên cùng lúc', $q$INSERT INTO model_versions (name,encoder,artifact_path,temperature,tau,others_threshold) VALUES ('m4','x','/m4',1,0.5,0.5)$q$);
+UPDATE payments SET status = 'refund_pending' WHERE id = 1;
+SELECT expect_fail('đánh dấu đã hoàn tiền mà không ghi người thực hiện', $q$UPDATE payments SET status = 'refunded', refunded_at = now() WHERE id = 1$q$);
+UPDATE payments SET status = 'refunded', refunded_at = now(), refunded_by = 3, refund_note = 'Chuyển khoản lại' WHERE id = 1;
+SELECT expect_fail('thanh toán thành công mới cho đơn đã hoàn tiền', $q$INSERT INTO payments (order_id,amount,status,completed_at) VALUES (1,6030000,'succeeded',now())$q$);
 -- Truy vấn thống kê theo khía cạnh bằng mệnh đề FILTER (mục 5.2.3)
 INSERT INTO analysis_results (run_id,review_id,is_others,truncated) VALUES (1,1,false,false),(1,2,false,false);
 INSERT INTO aspect_sentiments VALUES (2,'BATTERY','positive',0.95,false),(3,'CAMERA','positive',0.62,true);

@@ -159,3 +159,25 @@ async def test_tc63_invalid_interval_keeps_schedule_and_writes_no_audit(api, db,
     assert r.status_code == 422 and "interval_days" in r.json()["error"]["fields"]
     assert (await api.get("/admin/runs/schedule", headers=admin)).json() == before
     assert await db.scalar(select(func.count()).select_from(AuditLog)) == audits_before
+
+
+async def test_run_shows_model_name_and_schedule_flag(api, db, admin, make_runner):
+    """BE-13: triggered_by is the same admin in both cases; only `scheduled` tells them apart."""
+    await seed_catalog(db)
+    manual = (await api.post("/admin/runs", json={"scope": "new"}, headers=admin)).json()
+    assert manual["scheduled"] is False and manual["model_name"] == "test-model"
+    await make_runner().run(manual["id"])
+    await api.put(
+        "/admin/runs/schedule",
+        json={"enabled": True, "interval_days": 1, "run_time": "02:00"},
+        headers=admin,
+    )
+    schedule = await db.get(BatchSchedule, 1, populate_existing=True)
+    schedule.next_run_at = datetime.now(UTC) - timedelta(minutes=5)
+    await db.commit()
+    await RunService(db, get_settings()).run_due_schedule()
+    items = (await api.get("/admin/runs", headers=admin)).json()["items"]
+    assert [r["scheduled"] for r in items] == [True, False]
+    assert items[0]["triggered_by"] == items[1]["triggered_by"]
+    one = (await api.get(f"/admin/runs/{items[0]['id']}", headers=admin)).json()
+    assert one["scheduled"] is True and one["model_name"] == "test-model"

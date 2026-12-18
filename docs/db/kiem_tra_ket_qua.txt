@@ -112,9 +112,27 @@ psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:65: NOTICE:  OK  bị từ chối: b
 psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:66: NOTICE:  OK  bị từ chối: tỉ lệ khen cộng tỉ lệ chê vượt 1 (new row for relation "aspect_priors" violates check constraint "aspect_priors_check")
  
 
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:68: NOTICE:  OK  bị từ chối: mã sản phẩm trùng (duplicate key value violates unique constraint "products_sku_key")
+ 
+
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:69: NOTICE:  OK  bị từ chối: danh sách ảnh không phải mảng (new row for relation "products" violates check constraint "products_images_check")
+ 
+
+INSERT 0 1
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:71: NOTICE:  OK  bị từ chối: hai ứng viên cùng lúc (duplicate key value violates unique constraint "model_versions_uq1")
+ 
+
+UPDATE 1
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:73: NOTICE:  OK  bị từ chối: đánh dấu đã hoàn tiền mà không ghi người thực hiện (new row for relation "payments" violates check constraint "payments_check1")
+ 
+
+UPDATE 1
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:75: NOTICE:  OK  bị từ chối: thanh toán thành công mới cho đơn đã hoàn tiền (duplicate key value violates unique constraint "payments_uq0")
+ 
+
 INSERT 0 2
 INSERT 0 2
-psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:70: NOTICE:  OK  bị từ chối: rà soát nhãn đã xác nhận mà không ghi thời điểm (new row for relation "label_reviews" violates check constraint "label_reviews_check1")
+psql:/var/tmp/pgtest/kiem_tra_rang_buoc.sql:79: NOTICE:  OK  bị từ chối: rà soát nhãn đã xác nhận mà không ghi thời điểm (new row for relation "label_reviews" violates check constraint "label_reviews_check1")
  
 
           1 | BATTERY     |     1 |     0 |       1

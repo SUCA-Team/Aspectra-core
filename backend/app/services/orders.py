@@ -1,5 +1,5 @@
 """OrderService (report 5.3.4, Hình 5.13, Hình 5.23): the only place that changes order status.
-UC25 (checkout), UC26 (payment result), UC27 (buyer's orders and cancellation).
+UC25 (checkout), UC26 (payment result), UC27 (buyer's orders and cancellation), UC28 (staff).
 
 NF-07: checkout runs in one transaction that locks the product rows (InventoryService), so the
 last unit is sold once; Idempotency-Key (UNIQUE user_id, idempotency_key) returns the existing
@@ -9,7 +9,8 @@ payment can succeed, so an order has at most one successful payment.
 
 import secrets
 import uuid
-from datetime import datetime
+from collections.abc import Callable
+from datetime import UTC, datetime
 from zoneinfo import ZoneInfo
 
 from sqlalchemy import delete, func, select, text
@@ -18,9 +19,19 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import Settings
 from app.core.errors import AppError
-from app.models import CartItem, Order, OrderItem, OrderStatusHistory, Payment, Review, User
+from app.models import (
+    CartItem,
+    Order,
+    OrderItem,
+    OrderStatusHistory,
+    Payment,
+    Product,
+    Review,
+    User,
+)
 from app.models.enums import OrderStatus, PaymentMethod, PaymentStatus
 from app.payments.providers import provider_for
+from app.schemas.common import SortOrder
 from app.schemas.orders import (
     CheckoutIn,
     CheckoutOut,
@@ -29,12 +40,23 @@ from app.schemas.orders import (
     OrderDetail,
     OrderItemOut,
     OrderSummary,
+    RefundOut,
+    StaffOrderColumn,
+    StaffOrderCounts,
+    StaffOrderSort,
+    StaffOrderSummary,
     StatusChange,
 )
 from app.services.inventory import InventoryService
 
 CHECKOUT_LOCK_NS = 0x4F52  # "OR": advisory-lock namespace for checkouts
 BUYER_CANCELLABLE = (OrderStatus.PENDING_PAYMENT, OrderStatus.PENDING_CONFIRMATION)
+# Hình 5.23, staff side. Orders waiting for payment belong to the buyer and the payment page.
+STAFF_TRANSITIONS: dict[OrderStatus, tuple[OrderStatus, ...]] = {
+    OrderStatus.PENDING_CONFIRMATION: (OrderStatus.CONFIRMED, OrderStatus.CANCELLED),
+    OrderStatus.CONFIRMED: (OrderStatus.SHIPPING, OrderStatus.CANCELLED),
+    OrderStatus.SHIPPING: (OrderStatus.DELIVERED, OrderStatus.CANCELLED),
+}
 
 
 def order_not_found() -> AppError:
@@ -112,21 +134,27 @@ class OrderService:
         existing = await self._by_key(user.id, key)
         if existing is not None:  # lock is released when the request's transaction ends
             return await self._checkout_out(existing)
-        cart = dict(
-            (
-                await self.db.execute(
-                    select(CartItem.product_id, CartItem.quantity).where(
-                        CartItem.user_id == user.id
-                    )
-                )
-            ).all()
-        )
-        if not cart:  # TC-32
-            raise AppError(409, "CART_EMPTY", "Giỏ hàng đang trống.")
+        if data.items is not None:  # "Mua ngay" (UC25 1a, TC-64)
+            lines = {i.product_id: i.quantity for i in data.items}
+        else:
+            rows = await self.db.execute(
+                select(CartItem.product_id, CartItem.quantity).where(CartItem.user_id == user.id)
+            )
+            lines = dict(rows.all())
+            if not lines:  # TC-32
+                raise AppError(409, "CART_EMPTY", "Giỏ hàng đang trống.")
 
-        products = await self.inventory.lock(sorted(cart))  # SELECT ... FOR UPDATE
-        self.inventory.check(products, cart)  # 409 OUT_OF_STOCK, nothing written (3b)
-        subtotal = sum(products[pid].price * qty for pid, qty in cart.items())
+        products = await self.inventory.lock(sorted(lines))  # SELECT ... FOR UPDATE
+        unknown = [pid for pid in lines if pid not in products]
+        if unknown:  # only possible with `items`: cart lines have a foreign key
+            raise AppError(
+                422,
+                "VALIDATION_ERROR",
+                "Dữ liệu không hợp lệ.",
+                fields={"items": f"Không tìm thấy sản phẩm có mã {unknown[0]}."},
+            )
+        self.inventory.check(products, lines)  # 409 OUT_OF_STOCK, nothing written (3b)
+        subtotal = sum(products[pid].price * qty for pid, qty in lines.items())
         provider = provider_for(data.payment_method, self.s.mock_pay_page_prefix)
 
         order = Order(
@@ -145,7 +173,7 @@ class OrderService:
         )
         self.db.add(order)
         await self.db.flush()  # UNIQUE (user_id, idempotency_key) checked here
-        for pid, qty in cart.items():  # name and unit price are snapshots
+        for pid, qty in lines.items():  # name and unit price are snapshots
             self.db.add(
                 OrderItem(
                     order_id=order.id,
@@ -155,7 +183,7 @@ class OrderService:
                     quantity=qty,
                 )
             )
-        await self.inventory.subtract(order.id, products, cart)
+        await self.inventory.subtract(order.id, products, lines)
         self.db.add(
             OrderStatusHistory(
                 order_id=order.id,
@@ -165,7 +193,8 @@ class OrderService:
                 note="Đặt hàng",
             )
         )
-        await self.db.execute(delete(CartItem).where(CartItem.user_id == user.id))
+        if data.items is None:
+            await self.db.execute(delete(CartItem).where(CartItem.user_id == user.id))
         started = await provider.start(self.db, order)
         await self.db.commit()
         return self._out(order, started.payment.id, started.redirect_url)
@@ -235,7 +264,7 @@ class OrderService:
             raise AppError(  # TC-37
                 409, "PAYMENT_ALREADY_PROCESSED", "Giao dịch này đã được xử lý trước đó."
             )
-        now = datetime.now(ZoneInfo("UTC"))
+        now = datetime.now(UTC)
         payment.completed_at = now
         if success:  # TC-35
             payment.status = PaymentStatus.SUCCEEDED
@@ -271,23 +300,37 @@ class OrderService:
                 query.order_by(Order.created_at.desc(), Order.id.desc()).offset(offset).limit(limit)
             )
         )
-        return [await self._summary(o) for o in orders], total or 0
+        return await self._summaries(orders), total or 0
 
-    async def _summary(self, o: Order) -> OrderSummary:
-        payment = await self._latest_payment(o.id)
-        count = await self.db.scalar(
-            select(func.coalesce(func.sum(OrderItem.quantity), 0)).where(OrderItem.order_id == o.id)
-        )
-        return OrderSummary(
-            id=o.id,
-            code=o.code,
-            created_at=o.created_at,
-            total=o.total,
-            status=o.status,
-            payment_method=o.payment_method,
-            payment_status=payment.status if payment else None,
-            item_count=count or 0,
-        )
+    async def _summaries(self, orders: list[Order]) -> list[OrderSummary]:
+        """Two queries for the whole page (lines and payments), not two per order."""
+        ids = [o.id for o in orders]
+        lines: dict[int, list[OrderItem]] = {i: [] for i in ids}
+        for item in await self.db.scalars(
+            select(OrderItem).where(OrderItem.order_id.in_(ids)).order_by(OrderItem.id)
+        ):
+            lines[item.order_id].append(item)
+        payments = {  # later rows win: the latest payment of each order
+            p.order_id: p
+            for p in await self.db.scalars(
+                select(Payment).where(Payment.order_id.in_(ids)).order_by(Payment.id)
+            )
+        }
+        return [
+            OrderSummary(
+                id=o.id,
+                code=o.code,
+                created_at=o.created_at,
+                total=o.total,
+                status=o.status,
+                payment_method=o.payment_method,
+                payment_status=payments[o.id].status if o.id in payments else None,
+                item_count=sum(i.quantity for i in lines[o.id]),
+                line_count=len(lines[o.id]),
+                first_item_name=lines[o.id][0].product_name if lines[o.id] else "",
+            )
+            for o in orders
+        ]
 
     async def _owned(self, user: User, order_id: int, lock: bool = False) -> Order:
         query = select(Order).where(Order.id == order_id, Order.user_id == user.id)
@@ -300,16 +343,22 @@ class OrderService:
 
     async def my_order(self, user: User, order_id: int) -> OrderDetail:
         o = await self._owned(user, order_id)
-        items = list(
-            await self.db.scalars(
-                select(OrderItem).where(OrderItem.order_id == o.id).order_by(OrderItem.id)
+
+        def actor_name(actor_id: int | None) -> str:
+            return "Bạn" if actor_id == user.id else "Cửa hàng"
+
+        return await self._detail(o, actor_name)
+
+    async def _detail(self, o: Order, actor_name: Callable[[int | None], str]) -> OrderDetail:
+        items = (
+            await self.db.execute(
+                select(OrderItem, Product.image_url, Review.id)
+                .join(Product, Product.id == OrderItem.product_id)
+                .outerjoin(Review, Review.order_item_id == OrderItem.id)
+                .where(OrderItem.order_id == o.id)
+                .order_by(OrderItem.id)
             )
-        )
-        reviewed = set(
-            await self.db.scalars(
-                select(Review.order_item_id).where(Review.order_item_id.in_([i.id for i in items]))
-            )
-        )
+        ).all()
         history = list(
             await self.db.scalars(
                 select(OrderStatusHistory)
@@ -320,7 +369,7 @@ class OrderService:
         payment = await self._latest_payment(o.id)
         delivered = o.status == OrderStatus.DELIVERED
         return OrderDetail(
-            **(await self._summary(o)).model_dump(),
+            **(await self._summaries([o]))[0].model_dump(),
             subtotal=o.subtotal,
             shipping_fee=o.shipping_fee,
             recipient_name=o.recipient_name,
@@ -329,6 +378,13 @@ class OrderService:
             note=o.note,
             cancel_reason=o.cancel_reason,
             payment_id=payment.id if payment else None,
+            refund=RefundOut(
+                actor_name=actor_name(payment.refunded_by),
+                note=payment.refund_note,
+                refunded_at=payment.refunded_at,
+            )
+            if payment is not None and payment.status == PaymentStatus.REFUNDED
+            else None,
             items=[
                 OrderItemOut(
                     id=i.id,
@@ -337,16 +393,19 @@ class OrderService:
                     unit_price=i.unit_price,
                     quantity=i.quantity,
                     line_total=i.unit_price * i.quantity,
-                    reviewed=i.id in reviewed,
-                    can_review=delivered and i.id not in reviewed,
+                    image_url=image_url,
+                    reviewed=review_id is not None,
+                    review_id=review_id,
+                    can_review=delivered and review_id is None,
                 )
-                for i in items
+                for i, image_url, review_id in items
             ],
             history=[
                 StatusChange(
                     from_status=h.from_status,
                     to_status=h.to_status,
                     note=h.note,
+                    actor_name=actor_name(h.actor_id),
                     created_at=h.created_at,
                 )
                 for h in history
@@ -357,16 +416,142 @@ class OrderService:
         order = await self._owned(user, order_id, lock=True)
         if order.status not in BUYER_CANCELLABLE:  # UC27 5a, TC-39
             raise invalid_transition("Đơn hàng đã được xác nhận, không thể hủy.")
-        await self.inventory.release(order.id, await self._quantities(order.id))  # TC-38
-        now = datetime.now(ZoneInfo("UTC"))
+        await self._cancel(order, user.id, reason)
+        await self.db.commit()
+        return await self.my_order(user, order_id)
+
+    async def _cancel(self, order: Order, actor_id: int, reason: str) -> None:
+        """Every way into `cancelled` gives the stock back (Hình 5.23, TC-38)."""
+        await self.inventory.release(order.id, await self._quantities(order.id))
+        now = datetime.now(UTC)
         for p in await self.db.scalars(
             select(Payment).where(Payment.order_id == order.id).with_for_update()
         ):
             if p.status == PaymentStatus.PENDING:
                 p.status, p.completed_at = PaymentStatus.FAILED, now
-            elif p.status == PaymentStatus.SUCCEEDED:  # UC27 step 6: needs a refund
+            elif p.status == PaymentStatus.SUCCEEDED:  # UC27 step 6, UC28 3a: needs a refund
                 p.status = PaymentStatus.REFUND_PENDING
         order.cancel_reason = reason
-        await self._transition(order, OrderStatus.CANCELLED, user.id, reason)
+        await self._transition(order, OrderStatus.CANCELLED, actor_id, reason)
+
+    # ---- UC28: staff ------------------------------------------------------------------------
+
+    async def staff_orders(
+        self,
+        *,
+        status: OrderStatus | None,
+        q: str | None,
+        sort: StaffOrderSort,
+        sort_by: StaffOrderColumn | None,
+        order: SortOrder,
+        offset: int,
+        limit: int,
+    ) -> tuple[list[StaffOrderSummary], int, StaffOrderCounts]:
+        visible = Order.status != OrderStatus.PENDING_PAYMENT
+        query = select(Order).where(visible)
+        if status is not None:
+            query = query.where(Order.status == status)
+        if q and q.strip():
+            query = query.where(Order.code.icontains(q.strip(), autoescape=True))
+        total = await self.db.scalar(select(func.count()).select_from(query.subquery()))
+
+        newest_first = sort == "newest" if sort_by is None else order == "desc"
+        column = {
+            None: Order.created_at,
+            "code": Order.code,
+            "created_at": Order.created_at,
+            "customer_name": Order.recipient_name,
+            "total": Order.total,
+            "status": Order.status,  # enum order = processing order, not alphabetical
+            "payment": select(Payment.status)
+            .where(Payment.order_id == Order.id)
+            .order_by(Payment.id.desc())
+            .limit(1)
+            .scalar_subquery(),
+        }[sort_by]
+        keys = [c.desc() if newest_first else c.asc() for c in (column, Order.id)]
+        keys[0] = keys[0].nulls_last()
+        orders = list(await self.db.scalars(query.order_by(*keys).offset(offset).limit(limit)))
+        items = [
+            StaffOrderSummary(
+                **summary.model_dump(),
+                customer_name=o.recipient_name,
+                refund_pending=summary.payment_status == PaymentStatus.REFUND_PENDING,
+            )
+            for o, summary in zip(orders, await self._summaries(orders), strict=True)
+        ]
+
+        by_status = await self.db.execute(
+            select(Order.status, func.count()).where(visible).group_by(Order.status)
+        )
+        refunds = await self.db.scalar(
+            select(func.count())
+            .select_from(Payment)
+            .where(Payment.status == PaymentStatus.REFUND_PENDING)
+        )
+        counts = StaffOrderCounts(
+            **{s.value: n for s, n in by_status.all()}, refund_pending=refunds or 0
+        )
+        return items, total or 0, counts
+
+    async def staff_order(self, order_id: int) -> OrderDetail:
+        order = await self.db.get(Order, order_id)
+        if order is None:
+            raise order_not_found()
+        actors = select(OrderStatusHistory.actor_id).where(OrderStatusHistory.order_id == order_id)
+        refunders = select(Payment.refunded_by).where(Payment.order_id == order_id)
+        rows = await self.db.execute(
+            select(User.id, User.full_name).where(User.id.in_(actors.union(refunders)))
+        )
+        names = dict(rows.all())
+        return await self._detail(order, lambda actor_id: names.get(actor_id, "Hệ thống"))
+
+    async def _locked(self, order_id: int) -> Order:
+        """UC28 4b: the second of two staff members is checked against the new status."""
+        order = await self.db.get(Order, order_id, with_for_update=True, populate_existing=True)
+        if order is None:
+            raise order_not_found()
+        return order
+
+    async def staff_change_status(
+        self, staff: User, order_id: int, to: OrderStatus, note: str | None
+    ) -> OrderDetail:
+        order = await self._locked(order_id)
+        if to not in STAFF_TRANSITIONS.get(order.status, ()):  # 4a, TC-41
+            raise invalid_transition(
+                "Không thể chuyển đơn sang trạng thái này. Đơn có thể vừa được người khác cập nhật."
+            )
+        if to == OrderStatus.CANCELLED:  # 3a
+            if not note:
+                message = "Vui lòng nhập lý do hủy."
+                raise AppError(422, "VALIDATION_ERROR", message, fields={"note": message})
+            await self._cancel(order, staff.id, note)
+        else:
+            if to == OrderStatus.DELIVERED and order.payment_method == PaymentMethod.COD:
+                payment = await self._latest_payment(order.id)  # cash collected (step 5, TC-42)
+                if payment is not None and payment.status == PaymentStatus.PENDING:
+                    payment.status, payment.completed_at = (
+                        PaymentStatus.SUCCEEDED,
+                        datetime.now(UTC),
+                    )
+            await self._transition(order, to, staff.id, note or None)
         await self.db.commit()
-        return await self.my_order(user, order_id)
+        return await self.staff_order(order_id)
+
+    async def mark_refunded(self, staff: User, order_id: int, note: str | None) -> OrderDetail:
+        """UC28 3b, TC-65. Staff pay the buyer back outside the system; this only records it.
+        The order status does not change, so nothing is added to order_status_history."""
+        order = await self._locked(order_id)
+        payment = await self.db.scalar(
+            select(Payment)
+            .where(Payment.order_id == order.id, Payment.status == PaymentStatus.REFUND_PENDING)
+            .with_for_update()
+        )
+        if payment is None:
+            raise invalid_transition("Đơn này không có khoản thanh toán cần hoàn tiền.")
+        payment.status = PaymentStatus.REFUNDED
+        payment.refunded_at = datetime.now(UTC)
+        payment.refunded_by = staff.id
+        payment.refund_note = note or None
+        await self.db.commit()
+        return await self.staff_order(order_id)

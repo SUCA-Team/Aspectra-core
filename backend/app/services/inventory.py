@@ -72,6 +72,10 @@ class InventoryService:
         await self.db.flush()
 
 
+def stock_message(available: int) -> str:
+    return f"Chỉ còn {available} chiếc." if available else "Đã hết hàng."
+
+
 def out_of_stock(shortages: list[Shortage]) -> AppError:
     return AppError(
         409,
@@ -79,8 +83,5 @@ def out_of_stock(shortages: list[Shortage]) -> AppError:
         "Một số sản phẩm không đủ hàng: "
         + "; ".join(f"{s.name} (còn {s.available})" for s in shortages)
         + ".",
-        fields={
-            str(s.product_id): f"requested {s.requested}, available {s.available}"
-            for s in shortages
-        },
+        fields={str(s.product_id): stock_message(s.available) for s in shortages},
     )

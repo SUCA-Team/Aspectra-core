@@ -91,7 +91,7 @@ class CatalogRepository:
         query, stats = self._product_query()
         query = query.where(Product.status == ProductStatus.ACTIVE)
         if q:
-            query = query.where(Product.name.ilike(f"%{q}%"))
+            query = query.where(Product.name.icontains(q, autoescape=True))
         if brand_id is not None:
             query = query.where(Product.brand_id == brand_id)
         if price_min is not None:

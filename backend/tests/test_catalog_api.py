@@ -5,7 +5,8 @@ from sqlalchemy import select
 
 from app.core.config import get_settings
 from app.models import Brand, Product
-from app.services.recommendation import interleave
+from app.schemas.catalog import ProductCard, Recommendation, RecommendedAspect
+from app.services.recommendation import _rank_key, interleave, percent
 from app.services.runs import RunService
 from app.services.scoring import composite
 from tests.batch_data import add_reviews, seed_catalog
@@ -19,7 +20,7 @@ async def add_product(db, brand: str, name: str, price: int) -> int:
         b = Brand(name=brand)
         db.add(b)
         await db.flush()
-    p = Product(brand_id=b.id, name=name, price=price, data_group="A", stock=5)
+    p = Product(brand_id=b.id, sku=name[:40], name=name, price=price, data_group="A", stock=5)
     db.add(p)
     await db.commit()
     return p.id
@@ -85,7 +86,48 @@ async def test_rating_sort_and_card_fields(api, db, shop):
     r = await api.get("/products", params={"sort": "rating"})
     top = r.json()["items"][0]
     assert top["name"] == "Novaa Pulse 5" and top["avg_star"] == 4.0 and top["review_count"] == 2
-    assert set(top) == {"id", "name", "brand", "price", "image_url", "avg_star", "review_count"}
+    assert set(top) == {
+        "id",
+        "name",
+        "brand",
+        "brand_id",
+        "price",
+        "image_url",
+        "avg_star",
+        "review_count",
+        "stock",
+        "is_new",
+        "top_praise",
+        "top_complaint",
+    }
+    assert top["stock"] == 5 and top["is_new"] is True and top["top_praise"] is None
+
+
+async def test_search_treats_like_wildcards_as_text(api, shop):
+    for q in ("%", "_"):
+        assert (await api.get("/products", params={"q": q})).json()["total"] == 0
+
+
+async def test_card_highlights(api, db, make_runner, shop):
+    """Only aspects with 8+ mentions count, and GENERAL is never a highlight (BE-04)."""
+    await add_reviews(
+        db,
+        shop["A51"],
+        ["GENERAL:positive:0.9 BATTERY:positive:0.9 CAMERA:negative:0.9"] * 9
+        + ["GENERAL:positive:0.9 BATTERY:negative:0.9 CAMERA:positive:0.9"]
+        + ["SCREEN:positive:0.9"] * 7,
+    )
+    await add_reviews(db, shop["A71"], ["BATTERY:positive:0.9"] * 7)
+    await publish(db, make_runner)
+    cards = {p["id"]: p for p in (await api.get("/products")).json()["items"]}
+    a51 = cards[shop["A51"]]
+    assert a51["is_new"] is False
+    assert a51["top_praise"] == {"aspect_code": "BATTERY", "ratio": 0.9, "n_total": 10}
+    assert a51["top_complaint"] == {"aspect_code": "CAMERA", "ratio": 0.9, "n_total": 10}
+    assert cards[shop["A71"]]["is_new"] is True and cards[shop["A71"]]["top_praise"] is None
+    detail = (await api.get(f"/products/{shop['A51']}")).json()
+    assert detail["top_praise"] == a51["top_praise"]
+    assert detail["sku"] and detail["images"] == [] and detail["description"] is None
 
 
 # ---- UC02 -----------------------------------------------------------------------------------
@@ -190,10 +232,63 @@ async def test_tc12_tc14_ranking_and_explanation(api, db, make_runner, shop):
     ids = [rec["product"]["id"] for rec in r.json()]
     assert ids.index(x) < ids.index(y)  # TC-12
     rec = {rec["product"]["id"]: rec for rec in r.json()}
-    assert rec[y]["enough_data"] is False and "chưa đủ dữ liệu" in rec[y]["explanation"]
+    assert rec[y]["enough_data"] is False and rec[y]["explanation"] == (
+        "Chưa đủ dữ liệu ở pin (1 lượt nhắc)."
+    )
     assert rec[x]["enough_data"] is True
     assert "95% đánh giá khen pin trên 100 lượt nhắc" in rec[x]["explanation"]  # TC-14
     assert rec[x]["aspects"][0]["positive_rate"] == pytest.approx(0.95)
+
+
+async def test_tc66_thin_aspect_is_named(api, db, make_runner, shop):
+    await add_reviews(
+        db,
+        shop["A51"],
+        ["BATTERY:positive:0.9 STORAGE:positive:0.9"] * 3 + ["BATTERY:positive:0.9"] * 7,
+    )
+    await publish(db, make_runner)
+    body = (await api.get("/recommendations", params={"aspects": "BATTERY,STORAGE"})).json()
+    rec = next(r for r in body if r["product"]["id"] == shop["A51"])
+    assert rec["enough_data"] is False
+    assert rec["explanation"].endswith("Chưa đủ dữ liệu ở lưu trữ (3 lượt nhắc).")
+    assert "100% đánh giá khen pin trên 10 lượt nhắc" in rec["explanation"]
+
+
+async def test_only_top_ranks_are_called_high(api, db, make_runner, shop):
+    """BE-10: at most three products and at most half of the list."""
+    for name, n_pos in (("A51", 9), ("A50s", 7), ("A71", 5), ("Pulse", 1)):
+        scripts = ["GENERAL:positive:0.9"] * n_pos + ["GENERAL:negative:0.9"] * (10 - n_pos)
+        await add_reviews(db, shop[name], scripts)
+    await publish(db, make_runner)
+    body = (await api.get("/recommendations", params={"aspects": "GENERAL"})).json()
+    assert [r["product"]["id"] for r in body] == [shop[k] for k in ("A51", "A50s", "A71", "Pulse")]
+    leads = [r["explanation"].split(" vì ")[0] for r in body]
+    assert leads == ["Được xếp cao"] * 2 + ["Xếp hạng như vậy"] * 2
+    assert body[0]["explanation"] == ("Được xếp cao vì 90% đánh giá khen chung trên 10 lượt nhắc.")
+
+
+async def test_equal_displayed_score_prefers_more_mentions(db):
+    """BE-11: 0.801 and 0.804 both read 80, so the product with more mentions goes first."""
+
+    def rec(pid: int, score: float, n: int) -> Recommendation:
+        aspect = RecommendedAspect.model_construct(n_total=n)
+        product = ProductCard.model_construct(id=pid)
+        return Recommendation.model_construct(product=product, score=score, aspects=[aspect])
+
+    items = [rec(1, 0.804, 10), rec(2, 0.801, 50), rec(3, 0.81, 8)]
+    assert [r.product.id for r in sorted(items, key=_rank_key)] == [3, 2, 1]
+
+
+async def test_reviews_default_page_and_source(api, db, shop):
+    ids = await add_reviews(db, shop["A51"], ["x"] * 12)
+    body = (await api.get(f"/products/{shop['A51']}/reviews")).json()
+    assert body["size"] == 10 and body["total"] == 12
+    assert [r["id"] for r in body["items"]] == sorted(ids, reverse=True)[:10]
+    assert {r["source"] for r in body["items"]} == {"visfd"}
+
+
+def test_percent_rounds_half_up():
+    assert [percent(x) for x in (0.125, 0.375, 0.95, 0.29)] == [13, 38, 95, 29]
 
 
 def test_tc13_composite_is_mean():

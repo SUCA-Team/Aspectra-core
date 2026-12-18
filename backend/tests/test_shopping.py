@@ -43,7 +43,9 @@ async def add_product(db, name="Galaxy A51", price=7_990_000, stock=5) -> Produc
         brand = Brand(name="Samsung")
         db.add(brand)
         await db.flush()
-    p = Product(brand_id=brand.id, name=name, price=price, data_group="A", stock=stock)
+    p = Product(
+        brand_id=brand.id, sku=name[:40], name=name, price=price, data_group="A", stock=stock
+    )
     db.add(p)
     await db.commit()
     return p
@@ -352,6 +354,79 @@ async def test_my_orders_list_and_review_flags(api, db, buyer):
     assert detail["items"][0]["can_review"] is True and detail["items"][0]["reviewed"] is False
 
 
+async def test_tc64_buy_now_leaves_cart(api, db, buyer):
+    a, b = await add_product(db, "A", stock=5), await add_product(db, "B", stock=5)
+    await api.post("/cart/items", json={"product_id": a.id, "quantity": 2}, headers=buyer)
+    body = {**ADDRESS, "payment_method": "cod", "items": [{"product_id": b.id, "quantity": 1}]}
+    r = await api.post("/orders", json=body, headers={**buyer, **key()})
+    assert r.status_code == 201, r.text
+    detail = (await api.get(f"/me/orders/{r.json()['id']}", headers=buyer)).json()
+    assert [(i["product_name"], i["quantity"]) for i in detail["items"]] == [("B", 1)]
+    stocks = dict((await db.execute(select(Product.name, Product.stock))).all())
+    assert stocks == {"A": 5, "B": 4}
+    cart = (await api.get("/cart", headers=buyer)).json()
+    assert [(i["product_id"], i["quantity"], i["brand"]) for i in cart["lines"]] == [
+        (a.id, 2, "Samsung")
+    ]
+
+
+async def test_buy_now_invalid_items(api, db, buyer):
+    p = await add_product(db, stock=1)
+    base = {**ADDRESS, "payment_method": "cod"}
+    line = {"product_id": p.id, "quantity": 1}
+    for items in ([], [line, line], [{"product_id": 999999, "quantity": 1}]):
+        r = await api.post("/orders", json={**base, "items": items}, headers={**buyer, **key()})
+        assert r.status_code == 422 and "items" in r.json()["error"]["fields"], items
+    r = await api.post("/orders", json={**base, "item": [line]}, headers={**buyer, **key()})
+    assert r.status_code == 422 and "item" in r.json()["error"]["fields"]  # unknown field
+    r = await api.post(
+        "/orders",
+        json={**base, "items": [{**line, "quantity": 2}]},
+        headers={**buyer, **key()},
+    )
+    assert r.status_code == 409 and r.json()["error"]["code"] == "OUT_OF_STOCK"
+    assert list(r.json()["error"]["fields"].values()) == ["Chỉ còn 1 chiếc."]
+    assert await db.scalar(select(func.count()).select_from(Order)) == 0
+
+
+async def test_order_summary_and_detail_fields(api, db, buyer, make_user):
+    a, b = await add_product(db, "Vexo V20"), await add_product(db, "Tano Pro 8")
+    order = await order_with(api, buyer, [(a, 2), (b, 1)], method="mock_online")
+    [summary] = (await api.get("/me/orders", headers=buyer)).json()["items"]
+    assert (summary["item_count"], summary["line_count"]) == (3, 2)
+    assert summary["first_item_name"] in {"Vexo V20", "Tano Pro 8"}
+
+    await api.post(f"/mock-pay/{order['payment_id']}", json={"success": True}, headers=buyer)
+    await api.post(f"/me/orders/{order['id']}/cancel", json={"reason": "Đổi ý"}, headers=buyer)
+    staff = await make_user(UserRole.SALES_STAFF, "nv@example.com")
+    db.add(
+        OrderStatusHistory(
+            order_id=order["id"],
+            from_status=OrderStatus.CANCELLED,
+            to_status=OrderStatus.CONFIRMED,
+            actor_id=staff.id,
+        )
+    )
+    await db.execute(
+        update(Payment)
+        .where(Payment.id == order["payment_id"])
+        .values(
+            status=PaymentStatus.REFUNDED,
+            refunded_at=func.now(),
+            refunded_by=staff.id,
+            refund_note="CK 02/12",
+        )
+    )
+    await db.commit()
+    detail = (await api.get(f"/me/orders/{order['id']}", headers=buyer)).json()
+    by_status = {h["to_status"]: h["actor_name"] for h in detail["history"]}
+    assert by_status["cancelled"] == "Bạn"
+    assert by_status["confirmed"] == "Cửa hàng"  # buyers never see staff names
+    assert detail["refund"]["actor_name"] == "Cửa hàng"
+    assert detail["refund"]["note"] == "CK 02/12"
+    assert detail["items"][0]["review_id"] is None and "image_url" in detail["items"][0]
+
+
 # ---- NF-07 under real concurrency (separate database, real connections) ----------------------
 
 
@@ -381,7 +456,12 @@ async def _buyers_with_last_unit(sessions, emails: list[str]) -> int:
         db.add(brand)
         await db.flush()
         product = Product(
-            brand_id=brand.id, name="Máy cuối", price=5_000_000, data_group="A", stock=1
+            sku="LAST-1",
+            brand_id=brand.id,
+            name="Máy cuối",
+            price=5_000_000,
+            data_group="A",
+            stock=1,
         )
         db.add(product)
         await db.flush()

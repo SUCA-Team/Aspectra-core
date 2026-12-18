@@ -13,6 +13,8 @@ class RunCreate(BaseModel):
 class RunOut(BaseModel):
     id: int
     model_version_id: int
+    model_name: str
+    scheduled: bool  # created by the schedule, not by someone pressing "run now"
     scope: Literal["new", "all"]
     status: RunStatus
     triggered_by: int | None
