@@ -13,6 +13,7 @@ from app.core.errors import register_error_handlers, use_error_schema_in_openapi
 from app.core.latency import latency_recorder
 from app.core.predictor import get_predictor
 from app.routers import (
+    admin_audit,
     admin_orders,
     admin_products,
     admin_runs,
@@ -20,6 +21,7 @@ from app.routers import (
     analyze,
     auth,
     catalog,
+    dashboard,
     health,
     reviews,
     shopping,
@@ -63,6 +65,8 @@ def create_app() -> FastAPI:
     app.include_router(health.router, prefix=prefix)
     app.include_router(auth.router, prefix=prefix)
     app.include_router(admin_users.router, prefix=prefix)
+    app.include_router(admin_audit.router, prefix=prefix)
+    app.include_router(dashboard.router, prefix=prefix)
     app.include_router(catalog.router, prefix=prefix)
     app.include_router(shopping.router, prefix=prefix)
     app.include_router(admin_orders.router, prefix=prefix)

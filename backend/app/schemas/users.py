@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -32,3 +33,20 @@ class UserCreate(BaseModel):
     email: Email
     role: UserRole
     password: str = Field(min_length=8, max_length=128)
+
+
+# ---- GET /admin/audit-logs (UC19, MH-21) ------------------------------------------------------
+
+AuditLogColumn = Literal["created_at", "actor", "action", "target"]
+
+
+class AuditLogOut(BaseModel):
+    id: int
+    actor_id: int | None
+    actor: str  # full name; "Hệ thống" for scheduled batch runs
+    action: str  # e.g. user.create, user.update, run.start, run.publish, run.reject
+    target_type: str
+    target_id: int
+    target: str  # display name: account name, "Lượt #12", "Lịch chạy batch"...
+    detail: dict[str, Any] | None
+    created_at: datetime
