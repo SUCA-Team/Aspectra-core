@@ -9,7 +9,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import AppError
-from app.core.security import hash_password
+from app.core.security import hash_password_async
 from app.models import User
 from app.models.enums import UserRole
 from app.repositories.audit import AuditLogRepository
@@ -51,7 +51,7 @@ class UserAdminService:
             user = await self.users.add(
                 User(
                     email=data.email,
-                    password_hash=hash_password(data.password),
+                    password_hash=await hash_password_async(data.password),
                     full_name=data.full_name,
                     role=data.role,
                 )

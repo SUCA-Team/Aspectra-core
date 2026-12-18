@@ -121,3 +121,31 @@ async def test_concurrent_duplicate_register_returns_409(api, monkeypatch):
     monkeypatch.setattr(UserRepository, "get_by_email", not_found)
     r = await api.post("/auth/register", json=NEW)
     assert r.status_code == 409 and r.json()["error"]["code"] == "EMAIL_EXISTS"
+
+
+async def test_password_hashing_runs_off_the_event_loop(api, monkeypatch):
+    """argon2 must not block the event loop (NF-02 at 200 users: logins of 9 s, P99 2 s)."""
+    import threading
+
+    from app.core import security
+
+    loop_thread = threading.current_thread()
+    seen = []
+    real_hash, real_verify = security._hasher.hash, security._hasher.verify
+
+    def spy(real):
+        def wrapped(*args):
+            seen.append(threading.current_thread() is not loop_thread)
+            return real(*args)
+
+        return wrapped
+
+    monkeypatch.setattr(security._hasher, "hash", spy(real_hash))
+    monkeypatch.setattr(security._hasher, "verify", spy(real_verify))
+    assert (await api.post("/auth/register", json=NEW)).status_code == 201
+    assert (
+        await api.post("/auth/login", json={"email": NEW["email"], "password": NEW["password"]})
+    ).status_code == 200
+    wrong = {"email": "khongco@example.com", "password": "sai12345"}
+    assert (await api.post("/auth/login", json=wrong)).status_code == 401
+    assert seen == [True, True, True]  # register hash, login verify, dummy verify

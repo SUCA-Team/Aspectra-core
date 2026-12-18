@@ -11,9 +11,9 @@ from app.core.errors import AppError
 from app.core.security import (
     create_access_token,
     decode_access_token,
-    hash_password,
+    hash_password_async,
     session_expiry,
-    verify_password,
+    verify_password_async,
 )
 from app.models import AuthSession, User
 from app.models.enums import UserRole
@@ -54,7 +54,7 @@ class AuthService:
             user = await self.users.add(
                 User(
                     email=data.email,
-                    password_hash=hash_password(data.password),
+                    password_hash=await hash_password_async(data.password),
                     full_name=data.full_name,
                     role=UserRole.BUYER,
                 )
@@ -68,7 +68,7 @@ class AuthService:
     async def login(self, email: str, password: str) -> LoginResponse:
         user = await self.users.get_by_email(email)
         # Always run the hash check, even for an unknown email, so timing does not leak it.
-        password_ok = verify_password(password, user.password_hash if user else None)
+        password_ok = await verify_password_async(password, user.password_hash if user else None)
         if user is None or not password_ok:
             raise _invalid_credentials()
         if not user.is_active:  # only revealed after the password is correct
