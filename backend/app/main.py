@@ -14,6 +14,7 @@ from app.core.latency import latency_recorder
 from app.core.predictor import get_predictor
 from app.routers import (
     admin_orders,
+    admin_products,
     admin_runs,
     admin_users,
     analyze,
@@ -65,6 +66,7 @@ def create_app() -> FastAPI:
     app.include_router(catalog.router, prefix=prefix)
     app.include_router(shopping.router, prefix=prefix)
     app.include_router(admin_orders.router, prefix=prefix)
+    app.include_router(admin_products.router, prefix=prefix)
     app.include_router(reviews.router, prefix=prefix)
     app.include_router(analyze.router, prefix=prefix)
     app.include_router(admin_runs.router, prefix=prefix)

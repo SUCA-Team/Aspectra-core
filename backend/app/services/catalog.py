@@ -61,6 +61,19 @@ def not_found() -> AppError:
     return AppError(404, "NOT_FOUND", "Không tìm thấy sản phẩm.")
 
 
+def detail(row: ProductRow, cells: dict[tuple[int, str], Cell]) -> ProductDetail:
+    p = row.product
+    return ProductDetail(
+        **card(row, cells).model_dump(),
+        sku=p.sku,
+        description=p.description,
+        images=p.images,
+        specs=p.specs,
+        data_group=p.data_group,
+        status=p.status.value,
+    )
+
+
 class CatalogService:
     def __init__(self, db: AsyncSession) -> None:
         self.repo = CatalogRepository(db)
@@ -89,16 +102,11 @@ class CatalogService:
         row = await self.repo.get(product_id)
         if row is None:
             raise not_found()
-        p = row.product
-        return ProductDetail(
-            **card(row, await self._published_cells([p.id])).model_dump(),
-            sku=p.sku,
-            description=p.description,
-            images=p.images,
-            specs=p.specs,
-            data_group=p.data_group,
-            status=p.status.value,
-        )
+        return detail(row, await self._published_cells([row.product.id]))
+
+    async def details(self, rows: list[ProductRow]) -> list[ProductDetail]:
+        cells = await self._published_cells([r.product.id for r in rows])
+        return [detail(r, cells) for r in rows]
 
     async def aspects(self, product_id: int) -> ProductAspects:
         if await self.repo.get(product_id) is None:

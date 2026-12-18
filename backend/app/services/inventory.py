@@ -59,6 +59,35 @@ class InventoryService:
             )
         await self.db.flush()
 
+    async def adjust(
+        self, product: Product, reason: StockReason, quantity: int, actor_id: int, note: str | None
+    ) -> InventoryMovement:
+        """Manual adjustment of a locked product (UC15 step 4). `quantity` is the units received
+        (restock), lost (damage) or counted (stocktake)."""
+        delta = {
+            StockReason.RESTOCK: quantity,
+            StockReason.DAMAGE: -quantity,
+            StockReason.STOCKTAKE: quantity - product.stock,
+        }[reason]
+        if delta == 0:
+            message = (
+                "Số đếm bằng tồn kho hiện tại, không có gì thay đổi."
+                if reason == StockReason.STOCKTAKE
+                else "Số lượng phải lớn hơn 0."
+            )
+            raise AppError(422, "VALIDATION_ERROR", message, fields={"quantity": message})
+        if product.stock + delta < 0:  # 4a, TC-52: nothing is written
+            message = f"Tồn kho hiện tại chỉ còn {product.stock} chiếc."
+            raise AppError(409, "NEGATIVE_STOCK", message, fields={"quantity": message})
+        product.stock += delta
+        movement = InventoryMovement(
+            product_id=product.id, quantity=delta, reason=reason, actor_id=actor_id, note=note
+        )
+        self.db.add(movement)
+        await self.db.flush()
+        await self.db.refresh(movement, ["created_at"])
+        return movement
+
     async def release(self, order_id: int, quantities: dict[int, int]) -> None:
         """Give stock back when an order is cancelled (UC26 7a, UC27)."""
         products = await self.lock(sorted(quantities))
