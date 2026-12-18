@@ -1,0 +1,621 @@
+{
+ "C": 8.0,
+ "P_global": {
+  "GENERAL": 0.7453760789149199,
+  "PERFORMANCE": 0.5442028985507247,
+  "BATTERY": 0.5624306326304107,
+  "FEATURES": 0.29712339137017413
+ },
+ "products": [
+  {
+   "model": "iPhone 7 Plus",
+   "n": 59,
+   "avg_star": 4.356,
+   "GENERAL": [
+    25,
+    28
+   ],
+   "PERFORMANCE": [
+    32,
+    34
+   ],
+   "BATTERY": [
+    15,
+    27
+   ],
+   "FEATURES": [
+    8,
+    11
+   ]
+  },
+  {
+   "model": "Note 9S",
+   "n": 24,
+   "avg_star": 3.667,
+   "GENERAL": [
+    10,
+    16
+   ],
+   "PERFORMANCE": [
+    9,
+    13
+   ],
+   "BATTERY": [
+    9,
+    9
+   ],
+   "FEATURES": [
+    2,
+    8
+   ]
+  },
+  {
+   "model": "Joy 3",
+   "n": 34,
+   "avg_star": 3.5,
+   "GENERAL": [
+    16,
+    21
+   ],
+   "PERFORMANCE": [
+    6,
+    17
+   ],
+   "BATTERY": [
+    7,
+    14
+   ],
+   "FEATURES": [
+    2,
+    15
+   ]
+  },
+  {
+   "model": "A71",
+   "n": 36,
+   "avg_star": 3.444,
+   "GENERAL": [
+    11,
+    17
+   ],
+   "PERFORMANCE": [
+    5,
+    10
+   ],
+   "BATTERY": [
+    5,
+    13
+   ],
+   "FEATURES": [
+    1,
+    15
+   ]
+  },
+  {
+   "model": "A51",
+   "n": 51,
+   "avg_star": 3.118,
+   "GENERAL": [
+    14,
+    29
+   ],
+   "PERFORMANCE": [
+    13,
+    29
+   ],
+   "BATTERY": [
+    3,
+    12
+   ],
+   "FEATURES": [
+    4,
+    19
+   ]
+  },
+  {
+   "model": "A70",
+   "n": 63,
+   "avg_star": 3.048,
+   "GENERAL": [
+    25,
+    42
+   ],
+   "PERFORMANCE": [
+    11,
+    32
+   ],
+   "BATTERY": [
+    9,
+    24
+   ],
+   "FEATURES": [
+    9,
+    36
+   ]
+  },
+  {
+   "model": "A50",
+   "n": 2,
+   "avg_star": 3.0,
+   "GENERAL": [
+    1,
+    2
+   ],
+   "PERFORMANCE": [
+    0,
+    0
+   ],
+   "BATTERY": [
+    0,
+    1
+   ],
+   "FEATURES": [
+    0,
+    0
+   ]
+  },
+  {
+   "model": "A50s",
+   "n": 29,
+   "avg_star": 2.931,
+   "GENERAL": [
+    10,
+    19
+   ],
+   "PERFORMANCE": [
+    7,
+    16
+   ],
+   "BATTERY": [
+    7,
+    13
+   ],
+   "FEATURES": [
+    4,
+    16
+   ]
+  }
+ ],
+ "star_order": [
+  "iPhone 7 Plus",
+  "Note 9S",
+  "Joy 3",
+  "A71",
+  "A51",
+  "A70",
+  "A50",
+  "A50s"
+ ],
+ "rankings": [
+  {
+   "criteria": [
+    "Đánh giá chung"
+   ],
+   "codes": [
+    "GENERAL"
+   ],
+   "system_order": [
+    "iPhone 7 Plus",
+    "Joy 3",
+    "A71",
+    "Note 9S",
+    "A50",
+    "A70",
+    "A50s",
+    "A51"
+   ],
+   "pure_order": [
+    "iPhone 7 Plus",
+    "Joy 3",
+    "A50",
+    "A71",
+    "Note 9S",
+    "A70",
+    "A50s",
+    "A51"
+   ],
+   "scores": {
+    "A50": 0.6963,
+    "A50s": 0.5912,
+    "A51": 0.5395,
+    "A70": 0.6193,
+    "A71": 0.6785,
+    "Joy 3": 0.7573,
+    "Note 9S": 0.6651,
+    "iPhone 7 Plus": 0.8601
+   },
+   "not_enough": [
+    "A50"
+   ],
+   "tau_all": 0.429,
+   "tau_enough": 0.619,
+   "n_enough": 7,
+   "top1_same": true,
+   "top3_overlap": 2
+  },
+  {
+   "criteria": [
+    "Hiệu năng"
+   ],
+   "codes": [
+    "PERFORMANCE"
+   ],
+   "system_order": [
+    "iPhone 7 Plus",
+    "Note 9S",
+    "A71",
+    "A50s",
+    "A50",
+    "A51",
+    "Joy 3",
+    "A70"
+   ],
+   "pure_order": [
+    "iPhone 7 Plus",
+    "Note 9S",
+    "A50",
+    "A71",
+    "A50s",
+    "A51",
+    "Joy 3",
+    "A70"
+   ],
+   "scores": {
+    "A50": 0.5442,
+    "A50s": 0.4731,
+    "A51": 0.469,
+    "A70": 0.3838,
+    "A71": 0.5196,
+    "Joy 3": 0.4141,
+    "Note 9S": 0.6359,
+    "iPhone 7 Plus": 0.8656
+   },
+   "not_enough": [
+    "A50"
+   ],
+   "tau_all": 0.357,
+   "tau_enough": 0.524,
+   "n_enough": 7,
+   "top1_same": true,
+   "top3_overlap": 2
+  },
+  {
+   "criteria": [
+    "Pin"
+   ],
+   "codes": [
+    "BATTERY"
+   ],
+   "system_order": [
+    "Note 9S",
+    "iPhone 7 Plus",
+    "A50s",
+    "Joy 3",
+    "A50",
+    "A71",
+    "A70",
+    "A51"
+   ],
+   "pure_order": [
+    "Note 9S",
+    "iPhone 7 Plus",
+    "A50s",
+    "Joy 3",
+    "A50",
+    "A71",
+    "A70",
+    "A51"
+   ],
+   "scores": {
+    "A50": 0.4999,
+    "A50s": 0.5476,
+    "A51": 0.375,
+    "A70": 0.4219,
+    "A71": 0.4524,
+    "Joy 3": 0.5227,
+    "Note 9S": 0.7941,
+    "iPhone 7 Plus": 0.5571
+   },
+   "not_enough": [
+    "A50"
+   ],
+   "tau_all": 0.286,
+   "tau_enough": 0.429,
+   "n_enough": 7,
+   "top1_same": false,
+   "top3_overlap": 2
+  },
+  {
+   "criteria": [
+    "Tính năng"
+   ],
+   "codes": [
+    "FEATURES"
+   ],
+   "system_order": [
+    "iPhone 7 Plus",
+    "Note 9S",
+    "A50s",
+    "A70",
+    "A50",
+    "A51",
+    "Joy 3",
+    "A71"
+   ],
+   "pure_order": [
+    "iPhone 7 Plus",
+    "A50",
+    "Note 9S",
+    "A50s",
+    "A70",
+    "A51",
+    "Joy 3",
+    "A71"
+   ],
+   "scores": {
+    "A50": 0.2971,
+    "A50s": 0.2657,
+    "A51": 0.2362,
+    "A70": 0.2586,
+    "A71": 0.1468,
+    "Joy 3": 0.1903,
+    "Note 9S": 0.2736,
+    "iPhone 7 Plus": 0.5462
+   },
+   "not_enough": [
+    "A50"
+   ],
+   "tau_all": 0.0,
+   "tau_enough": 0.143,
+   "n_enough": 7,
+   "top1_same": true,
+   "top3_overlap": 2
+  },
+  {
+   "criteria": [
+    "Hiệu năng",
+    "Pin"
+   ],
+   "codes": [
+    "PERFORMANCE",
+    "BATTERY"
+   ],
+   "system_order": [
+    "Note 9S",
+    "iPhone 7 Plus",
+    "A50s",
+    "A71",
+    "A50",
+    "Joy 3",
+    "A51",
+    "A70"
+   ],
+   "pure_order": [
+    "Note 9S",
+    "iPhone 7 Plus",
+    "A50",
+    "A50s",
+    "A71",
+    "Joy 3",
+    "A51",
+    "A70"
+   ],
+   "scores": {
+    "A50": 0.5221,
+    "A50s": 0.5103,
+    "A51": 0.422,
+    "A70": 0.4028,
+    "A71": 0.486,
+    "Joy 3": 0.4684,
+    "Note 9S": 0.715,
+    "iPhone 7 Plus": 0.7113
+   },
+   "not_enough": [
+    "A50"
+   ],
+   "tau_all": 0.286,
+   "tau_enough": 0.429,
+   "n_enough": 7,
+   "top1_same": false,
+   "top3_overlap": 2
+  },
+  {
+   "criteria": [
+    "Hiệu năng",
+    "Tính năng"
+   ],
+   "codes": [
+    "PERFORMANCE",
+    "FEATURES"
+   ],
+   "system_order": [
+    "iPhone 7 Plus",
+    "Note 9S",
+    "A50s",
+    "A51",
+    "A50",
+    "A71",
+    "A70",
+    "Joy 3"
+   ],
+   "pure_order": [
+    "iPhone 7 Plus",
+    "Note 9S",
+    "A50",
+    "A50s",
+    "A51",
+    "A71",
+    "A70",
+    "Joy 3"
+   ],
+   "scores": {
+    "A50": 0.4207,
+    "A50s": 0.3694,
+    "A51": 0.3526,
+    "A70": 0.3212,
+    "A71": 0.3332,
+    "Joy 3": 0.3022,
+    "Note 9S": 0.4547,
+    "iPhone 7 Plus": 0.7059
+   },
+   "not_enough": [
+    "A50"
+   ],
+   "tau_all": 0.143,
+   "tau_enough": 0.238,
+   "n_enough": 7,
+   "top1_same": true,
+   "top3_overlap": 2
+  },
+  {
+   "criteria": [
+    "Pin",
+    "Tính năng"
+   ],
+   "codes": [
+    "BATTERY",
+    "FEATURES"
+   ],
+   "system_order": [
+    "iPhone 7 Plus",
+    "Note 9S",
+    "A50s",
+    "Joy 3",
+    "A50",
+    "A70",
+    "A51",
+    "A71"
+   ],
+   "pure_order": [
+    "iPhone 7 Plus",
+    "Note 9S",
+    "A50s",
+    "A50",
+    "Joy 3",
+    "A70",
+    "A51",
+    "A71"
+   ],
+   "scores": {
+    "A50": 0.3985,
+    "A50s": 0.4067,
+    "A51": 0.3056,
+    "A70": 0.3402,
+    "A71": 0.2996,
+    "Joy 3": 0.3565,
+    "Note 9S": 0.5338,
+    "iPhone 7 Plus": 0.5516
+   },
+   "not_enough": [
+    "A50"
+   ],
+   "tau_all": 0.143,
+   "tau_enough": 0.333,
+   "n_enough": 7,
+   "top1_same": true,
+   "top3_overlap": 2
+  },
+  {
+   "criteria": [
+    "Hiệu năng",
+    "Pin",
+    "Tính năng"
+   ],
+   "codes": [
+    "PERFORMANCE",
+    "BATTERY",
+    "FEATURES"
+   ],
+   "system_order": [
+    "iPhone 7 Plus",
+    "Note 9S",
+    "A50s",
+    "Joy 3",
+    "A50",
+    "A71",
+    "A51",
+    "A70"
+   ],
+   "pure_order": [
+    "iPhone 7 Plus",
+    "Note 9S",
+    "A50",
+    "A50s",
+    "Joy 3",
+    "A71",
+    "A51",
+    "A70"
+   ],
+   "scores": {
+    "A50": 0.4471,
+    "A50s": 0.4288,
+    "A51": 0.3601,
+    "A70": 0.3548,
+    "A71": 0.3729,
+    "Joy 3": 0.3757,
+    "Note 9S": 0.5678,
+    "iPhone 7 Plus": 0.6563
+   },
+   "not_enough": [
+    "A50"
+   ],
+   "tau_all": 0.429,
+   "tau_enough": 0.619,
+   "n_enough": 7,
+   "top1_same": true,
+   "top3_overlap": 2
+  },
+  {
+   "criteria": [
+    "Đánh giá chung",
+    "Hiệu năng",
+    "Pin",
+    "Tính năng"
+   ],
+   "codes": [
+    "GENERAL",
+    "PERFORMANCE",
+    "BATTERY",
+    "FEATURES"
+   ],
+   "system_order": [
+    "iPhone 7 Plus",
+    "Note 9S",
+    "Joy 3",
+    "A50s",
+    "A50",
+    "A71",
+    "A70",
+    "A51"
+   ],
+   "pure_order": [
+    "iPhone 7 Plus",
+    "Note 9S",
+    "A50",
+    "Joy 3",
+    "A50s",
+    "A71",
+    "A70",
+    "A51"
+   ],
+   "scores": {
+    "A50": 0.5094,
+    "A50s": 0.4694,
+    "A51": 0.4049,
+    "A70": 0.4209,
+    "A71": 0.4493,
+    "Joy 3": 0.4711,
+    "Note 9S": 0.5922,
+    "iPhone 7 Plus": 0.7072
+   },
+   "not_enough": [
+    "A50"
+   ],
+   "tau_all": 0.429,
+   "tau_enough": 0.619,
+   "n_enough": 7,
+   "top1_same": true,
+   "top3_overlap": 3
+  }
+ ]
+}
