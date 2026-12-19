@@ -10,13 +10,14 @@ the reference file, which are not in git (large); the test is skipped when they 
 import os
 from pathlib import Path
 
-import numpy as np
 import pytest
 
 from aspectra_ml import ASPECT_ORDER, load_predictor
 from aspectra_ml.preprocess.segmenter import default_vncorenlp_dir
 
+# The `phobert` extra (torch, numpy) is not installed in CI: skip there.
 pytest.importorskip("torch")
+np = pytest.importorskip("numpy")
 REPO = Path(__file__).resolve().parents[2]
 MODEL_DIR = Path(os.environ.get("ASPECTRA_MODEL_DIR", REPO / "models/phobert-base-v2-s42"))
 REFERENCE = Path(
