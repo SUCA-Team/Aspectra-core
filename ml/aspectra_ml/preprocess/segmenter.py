@@ -24,19 +24,26 @@ def default_vncorenlp_dir() -> Path:
 
 
 def _start_jvm(jar: Path, max_heap: str) -> None:
+    """Start the JVM once per process. It is destroyed at interpreter exit (JPype's default):
+    skipping that step made the process abort at exit with Java 21.0.13 ("FATAL: exception not
+    rethrown", SIGABRT), in CI and in the Backend container alike.
+
+    The JVM may be started from a worker thread (the API lifespan loading the model off the event
+    loop, the first /analyze call). That thread is attached to the JVM as a non-daemon thread,
+    and destroying the JVM waits for every non-daemon thread, so the process would hang at exit
+    while the thread pool is alive. Detach it right away; it is re-attached as a daemon below."""
     with _jvm_lock:
         if jpype.isJVMStarted():
             return
-        # The JVM may be started from a worker thread (first /analyze call, or the API lifespan
-        # loading the model off the event loop). Destroying it at interpreter exit would wait
-        # for that thread forever, so the process could not exit: skip the destroy step.
-        jpype.config.destroy_jvm = False
+        jpype.config.destroy_jvm = True
         jpype.startJVM(
             f"-Xmx{max_heap}",
             "--enable-native-access=ALL-UNNAMED",
             classpath=[str(jar)],
             convertStrings=True,
         )
+        if threading.current_thread() is not threading.main_thread():
+            jpype.java.lang.Thread.detach()
 
 
 def _attach_as_daemon() -> None:
@@ -60,6 +67,7 @@ class WordSegmenter:
                 f"{jar} not found. Run: python -m aspectra_ml.preprocess.fetch_vncorenlp"
             )
         _start_jvm(jar, max_heap)
+        _attach_as_daemon()  # before any Java call, or JPype attaches this thread as non-daemon
         from vn.pipeline import Annotation, VnCoreNLP  # type: ignore[import-not-found]
 
         self._annotation = Annotation

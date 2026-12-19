@@ -42,3 +42,33 @@ def test_jvm_started_from_worker_thread_lets_process_exit():
     )
     r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60)
     assert r.returncode == 0 and "màn_hình" in r.stdout
+
+
+def test_main_thread_only_exits_cleanly():
+    """Java 21.0.13 aborted the process at exit when the JVM was not destroyed (SIGABRT, CI)."""
+    import subprocess
+    import sys
+
+    code = (
+        "from aspectra_ml.preprocess.segmenter import WordSegmenter\n"
+        "print(WordSegmenter().segment('màn hình đẹp'))\n"
+    )
+    r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0 and "màn_hình" in r.stdout, r.stderr[-300:]
+
+
+def test_jvm_started_in_worker_then_used_from_main_exits_cleanly():
+    """The Backend: the lifespan loads the model in a worker thread that stays in the pool."""
+    import subprocess
+    import sys
+
+    code = (
+        "from concurrent.futures import ThreadPoolExecutor\n"
+        "from aspectra_ml.preprocess.segmenter import WordSegmenter\n"
+        "pool = ThreadPoolExecutor(1)\n"
+        "s = pool.submit(WordSegmenter).result()\n"
+        "print(s.segment('màn hình đẹp'))\n"
+        "print(pool.submit(s.segment, 'pin trâu').result())\n"
+    )
+    r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0 and "màn_hình" in r.stdout and "trâu" in r.stdout, r.stderr[-300:]
