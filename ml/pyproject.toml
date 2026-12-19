@@ -6,8 +6,8 @@ requires-python = ">=3.12,<3.13"
 dependencies = ["jpype1>=1.5"]
 
 [project.optional-dependencies]
-# Real model (step 5b). Not installed in the Backend image until a model folder is delivered.
-phobert = ["torch>=2.4", "transformers>=4.46"]
+# Real model: PhoBertPredictor (torch on CPU, transformers for the PhoBERT encoder and tokenizer).
+phobert = ["torch>=2.4", "transformers>=4.46,<5", "safetensors>=0.4"]
 
 [build-system]
 requires = ["hatchling>=1.25"]
@@ -22,6 +22,15 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+# PyTorch CPU build (no CUDA): the deployment has no GPU, and the CUDA wheels add several GB.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

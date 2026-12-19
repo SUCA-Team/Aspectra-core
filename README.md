@@ -98,7 +98,7 @@ c -d aspectra -qc "DROP DATABASE schema_check"
 ## Batch và mô hình
 
 - Lượt batch chạy trong tác vụ nền của tiến trình API (uvicorn 1 worker, khóa advisory). Quản trị viên chạy ngay bằng `POST /api/v1/admin/runs` hoặc đặt lịch bằng `PUT /api/v1/admin/runs/schedule`; lượt chạy lại toàn bộ chờ duyệt công bố (`/publish`, `/reject`).
-- Mô hình chọn bằng `ACSA_PREDICTOR` (`stub` cho tới khi có thư mục mô hình PhoBERT của Khoa).
+- Mô hình: thư mục mô hình (theo `ml/MODEL_FORMAT.md`) đặt trong `models/` ở gốc repo (không commit; container đọc ở `/models`). Đăng ký thành ứng viên bằng `c register-model phobert-base-v2-s42`, rồi duyệt ở trang **Mô hình phân tích** và công bố lượt chạy lại ở **Phân tích lại và phê duyệt** (UC22, UC23; lượt chạy lại toàn bộ 8.813 đánh giá mất khoảng 12 phút trên CPU). `ACSA_PREDICTOR=phobert` phục vụ mỗi phiên bản bằng thư mục của nó; `stub` dùng mô hình giả cho mọi phiên bản (máy không có thư mục mô hình, CI).
 - Đo P95 của `/analyze` trong lúc batch chạy (NF-03 < 150 ms):
 
   ```bash

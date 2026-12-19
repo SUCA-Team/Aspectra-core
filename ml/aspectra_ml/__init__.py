@@ -31,7 +31,7 @@ STUB_MAX_SEQ_LENGTH = 160
 def load_predictor(
     kind: str, model_dir: Path | None = None, vncorenlp_dir: Path | None = None
 ) -> AcsaPredictor:
-    """kind = "stub" | "phobert". The PhoBERT predictor is added in step 5b."""
+    """kind = "stub" | "phobert" (model_dir: a model folder, ml/MODEL_FORMAT.md)."""
     segmenter = WordSegmenter(vncorenlp_dir)
     if kind == "stub":
         preprocessor = Preprocessor(segmenter, TeencodeDictionary.packaged("v1"))
@@ -39,6 +39,8 @@ def load_predictor(
     if kind == "phobert":
         if model_dir is None:
             raise ModelFormatError("model_dir is required for the phobert predictor")
-        ModelParams.from_folder(model_dir)  # validate the contract before anything heavy
-        raise NotImplementedError("PhoBertPredictor arrives in step 5b (needs the model folder)")
+        ModelParams.from_folder(model_dir)  # validate the contract before importing torch
+        from aspectra_ml.phobert import PhoBertPredictor  # needs the `phobert` extra
+
+        return PhoBertPredictor(model_dir, segmenter)
     raise ValueError(f"unknown predictor kind {kind!r} (expected 'stub' or 'phobert')")

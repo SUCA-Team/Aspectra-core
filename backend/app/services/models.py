@@ -22,6 +22,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import Settings
 from app.core.errors import AppError
+from app.core.predictor import activate_model
 from app.models import AnalysisRun, AspectPrior, ModelVersion, ReviewAspectFeedback, User
 from app.models.enums import ModelStatus, RunStatus
 from app.repositories.audit import AuditLogRepository
@@ -158,6 +159,7 @@ class ModelAdminService:
         )
         # Commits everything, or raises 409 RUN_IN_PROGRESS and nothing is kept (step 4).
         run = await runs.create_run("all", actor.id, model_version_id=candidate.id)
+        activate_model(candidate.artifact_path)  # new analyses use the approved model (step 4)
         changed = [candidate] if old is None else [candidate, old]
         return await self._out(changed), run
 

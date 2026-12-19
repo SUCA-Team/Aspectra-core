@@ -59,6 +59,10 @@ services:
       # Setup data for `python -m app.cli seed-reference / load-catalog` (read-only).
       - ../docs/research/nhom_b:/data/catalog:ro
       - ../data/raw/visfd:/data/visfd:ro
+      # Model volume: one folder per model version (ml/MODEL_FORMAT.md), named by
+      # model_versions.artifact_path. Not in git; register a folder with
+      # `python -m app.cli register-model <folder>`.
+      - ../models:/models:ro
     command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]

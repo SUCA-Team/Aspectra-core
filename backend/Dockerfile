@@ -21,9 +21,10 @@ COPY ml/aspectra_ml /app/ml/aspectra_ml
 
 WORKDIR /app/backend
 
-# Install dependencies first (cached unless pyproject/uv.lock or ml/ change).
+# Install dependencies first (cached unless pyproject/uv.lock or ml/ change). --no-cache: uv's
+# download cache would otherwise stay in the image (1.1 GB with PyTorch).
 COPY backend/pyproject.toml backend/uv.lock backend/.python-version ./
-RUN uv sync --frozen --no-dev --no-install-project
+RUN uv sync --frozen --no-dev --no-install-project --no-cache
 
 # VnCoreNLP 1.2, pinned commit + SHA-256 (aspectra_ml/preprocess/fetch_vncorenlp.py).
 RUN python -m aspectra_ml.preprocess.fetch_vncorenlp /opt/vncorenlp

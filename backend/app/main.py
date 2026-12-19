@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 
 import anyio
 from fastapi import FastAPI
+from sqlalchemy import select
 
 from app.batch.monitor import ModelMonitor, load_baseline
 from app.batch.runner import BatchRunner
@@ -11,7 +12,9 @@ from app.core.config import get_settings
 from app.core.db import get_engine, get_sessionmaker
 from app.core.errors import register_error_handlers, use_error_schema_in_openapi
 from app.core.latency import latency_recorder
-from app.core.predictor import get_predictor
+from app.core.predictor import STUB, get_registry
+from app.models import ModelVersion
+from app.models.enums import ModelStatus
 from app.routers import (
     admin_audit,
     admin_orders,
@@ -33,11 +36,18 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     settings = get_settings()
     worker = None
     if settings.batch_worker_enabled:
-        # Load the model (and the VnCoreNLP JVM) once, before serving (report 5.3.6).
-        predictor = await anyio.to_thread.run_sync(get_predictor)
+        # Serve the active model version; load it (and the VnCoreNLP JVM) before serving
+        # (report 5.3.6). No active version yet (fresh database): the stand-in.
+        registry = get_registry()
+        async with get_sessionmaker()() as db:
+            active = await db.scalar(
+                select(ModelVersion.artifact_path).where(ModelVersion.status == ModelStatus.ACTIVE)
+            )
+        registry.activate(active or STUB)
+        await anyio.to_thread.run_sync(registry.active)
         runner = BatchRunner(
             get_sessionmaker(),
-            predictor,
+            registry,
             settings,
             ModelMonitor(settings, load_baseline(settings.monitoring_baseline_file)),
             latency_recorder,

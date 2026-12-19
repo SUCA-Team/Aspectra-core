@@ -24,3 +24,6 @@ ml/vendor/
 
 # Load-test output (backend/loadtest/README.md)
 loadtest-out/
+
+# Model folders and packages from the AI side (large; never committed, see ml/MODEL_FORMAT.md)
+models/

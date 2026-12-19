@@ -5,6 +5,7 @@ an import cycle."""
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.predictor import activate_model
 from app.models import AnalysisRun, ModelVersion
 from app.models.enums import ModelStatus, RunStatus
 from app.repositories.audit import AuditLogRepository
@@ -30,6 +31,7 @@ async def roll_back_model(
     await db.flush()  # one active model at a time (unique index)
     old.status = ModelStatus.ACTIVE
     await db.flush()
+    activate_model(old.artifact_path)  # /analyze goes back to the previous model
     await AuditLogRepository(db).add(
         actor_id,
         "model.rollback",

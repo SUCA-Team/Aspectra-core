@@ -27,15 +27,17 @@ from aspectra_ml.preprocess.normalize import normalize
 from sqlalchemy import exists, func, insert, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.batch.monitor import ModelMonitor, RunTextStats
+from app.batch.monitor import ModelMonitor, RunTextStats, load_baseline
 from app.core.config import Settings
 from app.core.latency import LatencyRecorder
+from app.core.predictor import PredictorRegistry, models_root
 from app.models import (
     AnalysisResult,
     AnalysisRun,
     Aspect,
     AspectPrior,
     AspectSentiment,
+    ModelVersion,
     Product,
     ProductAspectSummary,
     Review,
@@ -110,13 +112,18 @@ class BatchRunner:
     def __init__(
         self,
         sessionmaker: Callable[[], AsyncSession],
-        predictor: AcsaPredictor,
+        predictor: "AcsaPredictor | PredictorRegistry",
         settings: Settings,
         monitor: ModelMonitor,
         latency: LatencyRecorder,
     ) -> None:
         self.sessionmaker = sessionmaker
         self.predictor = predictor
+        # A PredictorRegistry gives each model version its own model; a single predictor (tests)
+        # serves every run.
+        self._predictor_for = (
+            predictor.get if isinstance(predictor, PredictorRegistry) else lambda _path: predictor
+        )
         self.s = settings
         self.monitor = monitor
         self.latency = latency
@@ -144,6 +151,15 @@ class BatchRunner:
                 await roll_back_model(db, failed, None, "run_failed")
             await db.commit()
 
+    def _monitor_for(self, artifact: str | None) -> ModelMonitor:
+        """Prediction-distribution baseline (PSI) of the run's own model: monitoring_baseline.json
+        in its model folder, delivered with the model. Otherwise the process-wide baseline."""
+        if artifact and isinstance(self.predictor, PredictorRegistry):
+            path = models_root(self.s) / artifact / "monitoring_baseline.json"
+            if not artifact.startswith("builtin:") and path.exists():
+                return ModelMonitor(self.s, load_baseline(path))
+        return self.monitor
+
     async def _run(self, run_id: int) -> RunOutcome:
         async with self.sessionmaker() as db:
             run = await db.get(AnalysisRun, run_id)
@@ -156,17 +172,23 @@ class BatchRunner:
             )
             # /analyze latencies since the previous run started (first run: everything recorded).
             latency_since = previous.timestamp() if previous else 0.0
+            artifact = await db.scalar(
+                select(ModelVersion.artifact_path).where(ModelVersion.id == run.model_version_id)
+            )
+        # The model of this run: a full rerun after UC22 runs on the newly approved version.
+        predictor = await anyio.to_thread.run_sync(self._predictor_for, artifact)
+        monitor = self._monitor_for(artifact)
 
         progress = self.progress.setdefault(run_id, Progress(0, len(reviews)))
         progress.total = len(reviews)
         stats = RunTextStats()
         below_tau = 0
-        vocab = self.monitor.baseline.train_vocab
+        vocab = monitor.baseline.train_vocab
         group = max(1, self.s.batch_group_size)
         for start in range(0, len(reviews), group):
             chunk = reviews[start : start + group]
             texts = [r.content for r in chunk]
-            predictions = await anyio.to_thread.run_sync(self.predictor.predict, texts)
+            predictions = await anyio.to_thread.run_sync(predictor.predict, texts)
             async with self.sessionmaker() as db:
                 below_tau += await self._save(db, run_id, chunk, predictions)
                 await db.commit()
@@ -182,7 +204,7 @@ class BatchRunner:
         async with self.sessionmaker() as db:
             run = await db.get(AnalysisRun, run_id)
             flags = await self._summarise(db, run, priors)
-            metrics = await self.monitor.compute(
+            metrics = await monitor.compute(
                 db, run, sorted(priors), stats, self.latency.since(latency_since)
             )
             status = await self._finish(db, run)

@@ -19,10 +19,13 @@ class Settings(BaseSettings):
     jwt_secret: str
     access_token_ttl_minutes: int = 720
 
-    # ACSA model (aspectra_ml). "stub" until the real model folder is delivered (step 5b).
+    # ACSA model (aspectra_ml). "stub": the keyword stand-in for every model version (tests, CI,
+    # machines without the model). "phobert": each model version is served from its folder,
+    # models_root / model_versions.artifact_path (ml/MODEL_FORMAT.md); artifact paths starting
+    # with "builtin:" (the stub version from seed-reference) still use the stand-in.
     acsa_predictor: Literal["stub", "phobert"] = "stub"
-    # Folder of the active model version (model volume); only used by "phobert".
-    model_dir: Path | None = None
+    # Model volume: /models in Docker, <repo>/models on the host.
+    models_root: Path | None = None
     # VnCoreNLP jar + models; default: ml/vendor/vncorenlp on the host, /opt/vncorenlp in Docker.
     vncorenlp_dir: Path | None = None
 

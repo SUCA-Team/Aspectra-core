@@ -5,7 +5,7 @@ description = "Aspectra Backend (FastAPI)"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "alembic>=1.14",
-    "aspectra-ml",
+    "aspectra-ml[phobert]",
     "email-validator>=2.2",
     "fastapi>=0.115",
     "psycopg[binary]>=3.2",
@@ -21,6 +21,14 @@ package = false
 
 [tool.uv.sources]
 aspectra-ml = { path = "../ml", editable = true }
+torch = { index = "pytorch-cpu" }
+
+# PyTorch CPU build (no CUDA): the deployment has no GPU, and the CUDA wheels add several GB.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
 
 [tool.ruff]
 line-length = 100

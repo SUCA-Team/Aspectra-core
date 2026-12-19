@@ -10,10 +10,31 @@ Mỗi phiên bản mô hình là **một thư mục** trong volume mô hình (b�
 ├── teencode.json             # bắt buộc: đúng từ điển đã dùng khi huấn luyện
 ├── config.json               # cấu hình encoder (save_pretrained của Transformers)
 ├── model.safetensors         # trọng số encoder + đầu phân loại
-└── tokenizer files           # bpe.codes, vocab.txt, tokenizer_config.json ... (save_pretrained)
+├── tokenizer files           # bpe.codes, vocab.txt, tokenizer_config.json ... (save_pretrained)
+├── metrics.json              # tùy chọn: chỉ số trên tập Test, `register-model` ghi vào model_versions
+└── monitoring_baseline.json  # tùy chọn: phân phối dự đoán trên Test, nền của PSI (Bảng 5.55)
 ```
 
-Cách lưu trọng số và đầu phân loại (10 × 4 lớp + 1 OTHERS) sẽ chốt cùng bạn ML ở bước 5b. Ba tệp `params.json`, `teencode.json` và thứ tự khía cạnh thì cố định ngay từ bây giờ.
+Thư mục nằm trong `models/` ở gốc repo (không commit; trong Docker là `/models`), tên thư mục chính là `model_versions.artifact_path`. Đăng ký thành mô hình ứng viên: `python -m app.cli register-model <tên-thư-mục>`, sau đó duyệt qua UC22 và UC23.
+
+## Trọng số và đầu phân loại (chốt 20/12/2026)
+
+`model.safetensors` là `state_dict` của mạng dưới đây, nạp với `strict=True` (`aspectra_ml/phobert.py`, cùng cấu trúc với `train.py` của bạn ML):
+
+- `encoder.*`: encoder PhoBERT (`AutoModel`, kể cả pooler dù không dùng).
+- `head.weight` [41, 768], `head.bias` [41]: lớp tuyến tính trên trạng thái ẩn của **token đầu** (`last_hidden_state[:, 0]`).
+- 40 logit đầu xếp thành 10 × 4 theo `aspect_order`; xác suất = softmax(logit / T). Logit cuối là OTHERS: sigmoid > `others_threshold`.
+- Đầu vào: chuỗi sau `Preprocessor.process`, **không** viết thường; tokenizer chậm (`use_fast=False`), tối đa `max_seq_length` token.
+- Một khía cạnh có mặt khi lớp argmax khác 0; độ tin cậy là xác suất của lớp đó, dưới τ thì gắn `below_tau`.
+
+## metrics.json (tùy chọn)
+
+```json
+{"f1_aspect": 0.8826, "f1_sentiment": 0.6815,
+ "metrics": {"ece": 0.0096, "per_aspect_f1": {"BATTERY": 0.9682}, "bootstrap": []}}
+```
+
+Giá trị dạng phân số (0..1). `f1_aspect`, `f1_sentiment` vào cột riêng của `model_versions`; `metrics` vào cột JSON cùng tên, trang mô hình (MH-22) và điểm duyệt UC22 đọc từ đây.
 
 ## params.json
 

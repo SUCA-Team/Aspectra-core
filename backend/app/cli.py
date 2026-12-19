@@ -5,6 +5,10 @@
     python -m app.cli create-admin --email admin@aspectra.vn --full-name "Quản trị hệ thống"
     python -m app.cli seed-users                  # optional: one sample account per role
 
+A model version delivered by the ML team (a folder in the model volume, ml/MODEL_FORMAT.md):
+
+    python -m app.cli register-model phobert-base-v2-s42   # becomes the candidate (UC22)
+
 Passwords: env ASPECTRA_ADMIN_PASSWORD / ASPECTRA_SEED_PASSWORD, otherwise asked interactively.
 Data folders: --catalog-dir / --visfd-dir, or env CATALOG_DIR / VISFD_DIR
 (in Docker: /data/catalog and /data/visfd, mounted read-only by infra/docker-compose.yml).
@@ -13,6 +17,7 @@ Data folders: --catalog-dir / --visfd-dir, or env CATALOG_DIR / VISFD_DIR
 import argparse
 import asyncio
 import getpass
+import json
 import os
 import sys
 from pathlib import Path
@@ -98,6 +103,57 @@ def _password(env: str) -> str:
     return password
 
 
+async def register_model(folder: str) -> tuple[int, dict]:
+    """Candidate model version from a model folder; approval goes through UC22 and UC23.
+    Values come from params.json (T, tau, OTHERS threshold) and metrics.json (test scores)."""
+    from aspectra_ml import ModelParams
+
+    from app.core.config import get_settings
+    from app.core.predictor import models_root
+    from app.models import ModelVersion
+    from app.models.enums import ModelStatus
+
+    path = models_root(get_settings()) / folder
+    params = ModelParams.from_folder(path)  # same contract check as serving
+    if not (path / "model.safetensors").exists():
+        sys.exit(f"{path / 'model.safetensors'} not found")
+    metrics_file = path / "metrics.json"
+    scores = json.loads(metrics_file.read_text(encoding="utf-8")) if metrics_file.exists() else {}
+    async with get_sessionmaker()() as db:
+        if await db.scalar(select(ModelVersion.id).where(ModelVersion.name == folder)):
+            sys.exit(f"Model version {folder} already exists.")
+        if await db.scalar(
+            select(ModelVersion.id).where(ModelVersion.status == ModelStatus.CANDIDATE)
+        ):
+            sys.exit("A candidate already exists; approve or reject it first (UC22).")
+        model = ModelVersion(
+            name=folder,
+            encoder=params.encoder,
+            artifact_path=folder,
+            temperature=params.temperature,
+            tau=params.tau,
+            others_threshold=params.others_threshold,
+            f1_aspect=scores.get("f1_aspect"),
+            f1_sentiment=scores.get("f1_sentiment"),
+            metrics=scores.get("metrics", {}),
+            status=ModelStatus.CANDIDATE,
+        )
+        db.add(model)
+        await db.flush()
+        await AuditLogRepository(db).add(
+            None, "model.register", "model_version", model.id, {"artifact_path": folder}
+        )
+        await db.commit()
+        model_id = model.id
+    await get_engine().dispose()
+    return model_id, {
+        "temperature": params.temperature,
+        "tau": params.tau,
+        "others_threshold": params.others_threshold,
+        **{k: scores.get(k) for k in ("f1_aspect", "f1_sentiment")},
+    }
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python -m app.cli")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -114,6 +170,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("seed-users", help="one sample account per staff role and a buyer")
     p = sub.add_parser("build-monitor-baseline", help="Train vocabulary, OOV and length baselines")
     p.add_argument("--visfd-dir", type=Path, default=visfd_default)
+    p = sub.add_parser("register-model", help="a model folder becomes the candidate version")
+    p.add_argument("folder", help="folder name in the model volume, e.g. phobert-base-v2-s42")
     return parser
 
 
@@ -136,6 +194,9 @@ def main(argv: list[str] | None = None) -> None:
         from app.core.predictor import get_predictor
 
         print(build(get_predictor().preprocessor, args.visfd_dir))
+    elif args.command == "register-model":
+        model_id, summary = asyncio.run(register_model(args.folder))
+        print(f"Candidate model version {args.folder} registered (id={model_id}): {summary}")
     elif args.command == "seed-users":
         created = asyncio.run(seed_users(_password("ASPECTRA_SEED_PASSWORD")))
         print(f"created: {', '.join(created) or 'none (all exist)'}")
