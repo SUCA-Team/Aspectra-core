@@ -1,0 +1,59 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/cynmeiciel/workspace/datn/aspectra/ml
+configfile: pyproject.toml
+testpaths: tests
+collected 39 items
+
+tests/test_model_format.py ........                                      [ 20%]
+tests/test_normalize.py ................                                 [ 61%]
+tests/test_preprocessor.py ....                                          [ 71%]
+tests/test_stub_predictor.py ........                                    [ 92%]
+tests/test_teencode.py ...                                               [100%]
+
+==================================== PASSES ====================================
+___________________ test_segment_joins_multi_syllable_words ____________________
+---------------------------- Captured stdout setup -----------------------------
+2026-12-18 12:20:34 INFO  WordSegmenter:24 - Loading Word Segmentation model
+- generated xml file: /tmp/claude-1000/s/985008163888/scratchpad/ml_junit.xml --
+=========================== short test summary info ============================
+PASSED tests/test_model_format.py::test_valid_params
+PASSED tests/test_model_format.py::test_different_aspect_order_is_refused
+PASSED tests/test_model_format.py::test_out_of_range_is_refused[temperature-0]
+PASSED tests/test_model_format.py::test_out_of_range_is_refused[tau-1.2]
+PASSED tests/test_model_format.py::test_out_of_range_is_refused[others_threshold--0.1]
+PASSED tests/test_model_format.py::test_out_of_range_is_refused[format_version-2]
+PASSED tests/test_model_format.py::test_missing_key_is_refused
+PASSED tests/test_model_format.py::test_folder_needs_teencode_file
+PASSED tests/test_normalize.py::test_tone_moves_to_second_vowel_in_open_syllables[kh\u1ecfe-kho\u1ebb]
+PASSED tests/test_normalize.py::test_tone_moves_to_second_vowel_in_open_syllables[h\xf2a-ho\xe0]
+PASSED tests/test_normalize.py::test_tone_moves_to_second_vowel_in_open_syllables[h\u1ecda-ho\u1ea1]
+PASSED tests/test_normalize.py::test_tone_moves_to_second_vowel_in_open_syllables[x\xf3a-xo\xe1]
+PASSED tests/test_normalize.py::test_tone_moves_to_second_vowel_in_open_syllables[t\xf9y-tu\u1ef3]
+PASSED tests/test_normalize.py::test_tone_moves_to_second_vowel_in_open_syllables[th\u1ee7y-thu\u1ef7]
+PASSED tests/test_normalize.py::test_tone_moves_to_second_vowel_in_open_syllables[H\xf2a-Ho\xe0]
+PASSED tests/test_normalize.py::test_tone_moves_to_second_vowel_in_open_syllables[m\xe1y kh\u1ecfe, pin t\u1ed1t-m\xe1y kho\u1ebb, pin t\u1ed1t]
+PASSED tests/test_normalize.py::test_tone_placement_leaves_other_syllables[ho\xe0n]
+PASSED tests/test_normalize.py::test_tone_placement_leaves_other_syllables[kho\u1ebb]
+PASSED tests/test_normalize.py::test_tone_placement_leaves_other_syllables[qu\xfd]
+PASSED tests/test_normalize.py::test_tone_placement_leaves_other_syllables[to\xe0n]
+PASSED tests/test_normalize.py::test_tone_placement_leaves_other_syllables[huy\u1ec1n]
+PASSED tests/test_normalize.py::test_tone_placement_leaves_other_syllables[tuy\u1ec7t]
+PASSED tests/test_normalize.py::test_glued_punctuation_split_but_decimals_kept
+PASSED tests/test_normalize.py::test_normalize_nfc_and_whitespace
+PASSED tests/test_preprocessor.py::test_segment_joins_multi_syllable_words
+PASSED tests/test_preprocessor.py::test_full_chain_order
+PASSED tests/test_preprocessor.py::test_segment_from_worker_thread_lets_process_exit
+PASSED tests/test_preprocessor.py::test_jvm_started_from_worker_thread_lets_process_exit
+PASSED tests/test_stub_predictor.py::test_shape_and_ranges
+PASSED tests/test_stub_predictor.py::test_negation_flips_polarity
+PASSED tests/test_stub_predictor.py::test_deterministic
+PASSED tests/test_stub_predictor.py::test_no_aspect_means_others
+PASSED tests/test_stub_predictor.py::test_truncated_flag
+PASSED tests/test_stub_predictor.py::test_unknown_kind
+PASSED tests/test_stub_predictor.py::test_tc17_tc20_examples
+PASSED tests/test_stub_predictor.py::test_prediction_carries_segmented_words
+PASSED tests/test_teencode.py::test_packaged_v1_has_43_entries
+PASSED tests/test_teencode.py::test_expand_matches_research_example
+PASSED tests/test_teencode.py::test_expand_whole_tokens_only_and_case_insensitive
+============================== 39 passed in 2.02s ==============================

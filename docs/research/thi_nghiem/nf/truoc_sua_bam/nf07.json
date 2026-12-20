@@ -1,0 +1,134 @@
+{
+  "product_id": 30,
+  "last_units": [
+    {
+      "ok": true,
+      "responses": {
+        "201": 10,
+        "409 OUT_OF_STOCK": 40
+      },
+      "stock_after": 0,
+      "movements": 10
+    },
+    {
+      "ok": true,
+      "responses": {
+        "201": 10,
+        "409 OUT_OF_STOCK": 40
+      },
+      "stock_after": 0,
+      "movements": 10
+    },
+    {
+      "ok": true,
+      "responses": {
+        "201": 10,
+        "409 OUT_OF_STOCK": 40
+      },
+      "stock_after": 0,
+      "movements": 10
+    },
+    {
+      "ok": true,
+      "responses": {
+        "201": 10,
+        "409 OUT_OF_STOCK": 40
+      },
+      "stock_after": 0,
+      "movements": 10
+    },
+    {
+      "ok": true,
+      "responses": {
+        "201": 10,
+        "409 OUT_OF_STOCK": 40
+      },
+      "stock_after": 0,
+      "movements": 10
+    }
+  ],
+  "same_key": [
+    {
+      "ok": true,
+      "responses": {
+        "201": 5
+      },
+      "orders": 1,
+      "stock_drop": 1
+    },
+    {
+      "ok": true,
+      "responses": {
+        "201": 5
+      },
+      "orders": 1,
+      "stock_drop": 1
+    },
+    {
+      "ok": true,
+      "responses": {
+        "201": 5
+      },
+      "orders": 1,
+      "stock_drop": 1
+    },
+    {
+      "ok": true,
+      "responses": {
+        "201": 5
+      },
+      "orders": 1,
+      "stock_drop": 1
+    },
+    {
+      "ok": true,
+      "responses": {
+        "201": 5
+      },
+      "orders": 1,
+      "stock_drop": 1
+    }
+  ],
+  "mock_pay": [
+    {
+      "ok": true,
+      "responses": {
+        "200": 1,
+        "409 PAYMENT_ALREADY_PROCESSED": 4
+      },
+      "payment_status": "succeeded"
+    },
+    {
+      "ok": true,
+      "responses": {
+        "200": 1,
+        "409 PAYMENT_ALREADY_PROCESSED": 4
+      },
+      "payment_status": "succeeded"
+    },
+    {
+      "ok": true,
+      "responses": {
+        "200": 1,
+        "409 PAYMENT_ALREADY_PROCESSED": 4
+      },
+      "payment_status": "succeeded"
+    },
+    {
+      "ok": true,
+      "responses": {
+        "200": 1,
+        "409 PAYMENT_ALREADY_PROCESSED": 4
+      },
+      "payment_status": "succeeded"
+    },
+    {
+      "ok": true,
+      "responses": {
+        "200": 1,
+        "409 PAYMENT_ALREADY_PROCESSED": 4
+      },
+      "payment_status": "succeeded"
+    }
+  ]
+}

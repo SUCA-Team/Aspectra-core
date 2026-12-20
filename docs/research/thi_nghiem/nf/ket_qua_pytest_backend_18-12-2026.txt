@@ -1,0 +1,373 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/cynmeiciel/workspace/datn/aspectra/backend
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 211 items
+
+tests/test_admin_models.py .........                                     [  4%]
+tests/test_admin_orders.py ...........                                   [  9%]
+tests/test_admin_products.py .........                                   [ 13%]
+tests/test_admin_runs.py .........                                       [ 18%]
+tests/test_admin_users.py ................                               [ 25%]
+tests/test_analyze.py ........                                           [ 29%]
+tests/test_auth.py .............                                         [ 35%]
+tests/test_batch.py .........                                            [ 39%]
+tests/test_catalog_api.py ...............................                [ 54%]
+tests/test_catalog_loader.py ..........                                  [ 59%]
+tests/test_cli.py ...                                                    [ 60%]
+tests/test_dashboard.py ........                                         [ 64%]
+tests/test_errors.py ......                                              [ 67%]
+tests/test_health.py ..                                                  [ 68%]
+tests/test_iqr_real_data.py .                                            [ 68%]
+tests/test_migrations.py ...                                             [ 70%]
+tests/test_models.py ...                                                 [ 71%]
+tests/test_monitor.py .........                                          [ 75%]
+tests/test_predictor.py .                                                [ 76%]
+tests/test_review_search.py .......                                      [ 79%]
+tests/test_reviews.py .............                                      [ 85%]
+tests/test_scoring.py ........                                           [ 89%]
+tests/test_shopping.py ......................                            [100%]
+
+==================================== PASSES ====================================
+_____________ test_tc57_approve_keeps_public_figures_until_publish _____________
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial schema: snapshot of docs/db/schema.sql (23 tables, 16 enum types).
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Model monitoring: monitor_metric enum and run_metrics table (report v4.10.4, Bảng 5.55).
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Batch schedule (UC21) and global negative rate per aspect (decisions 30/11/2026).
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Product sku/description/images, refunds, model metrics (report v4.10.12, DACN_03 mục 33).
+_______________________ test_two_staff_update_same_order _______________________
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial schema: snapshot of docs/db/schema.sql (23 tables, 16 enum types).
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Model monitoring: monitor_metric enum and run_metrics table (report v4.10.4, Bảng 5.55).
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Batch schedule (UC21) and global negative rate per aspect (decisions 30/11/2026).
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Product sku/description/images, refunds, model metrics (report v4.10.12, DACN_03 mục 33).
+__________________ test_damage_and_checkout_at_the_same_time ___________________
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial schema: snapshot of docs/db/schema.sql (23 tables, 16 enum types).
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Model monitoring: monitor_metric enum and run_metrics table (report v4.10.4, Bảng 5.55).
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Batch schedule (UC21) and global negative rate per aspect (decisions 30/11/2026).
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Product sku/description/images, refunds, model metrics (report v4.10.12, DACN_03 mục 33).
+_______________________ test_tc17_aspects_and_confidence _______________________
+----------------------------- Captured stdout call -----------------------------
+2026-12-18 12:19:56 INFO  WordSegmenter:24 - Loading Word Segmentation model
+_____________________ test_group_a_flags_match_table_5_48 ______________________
+----------------------------- Captured stdout call -----------------------------
+pooled GENERAL flags in Nhóm A: [('Samsung Galaxy A50s', 'high_negative'), ('Samsung Galaxy A51', 'high_negative'), ('Samsung Galaxy A70', 'high_negative'), ('Xiaomi Redmi Note 9S', 'high_negative')]
+________________________ test_head_matches_docs_schema _________________________
+----------------------------- Captured stderr call -----------------------------
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial schema: snapshot of docs/db/schema.sql (23 tables, 16 enum types).
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Model monitoring: monitor_metric enum and run_metrics table (report v4.10.4, Bảng 5.55).
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Batch schedule (UC21) and global negative rate per aspect (decisions 30/11/2026).
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Product sku/description/images, refunds, model metrics (report v4.10.12, DACN_03 mục 33).
+______________________ test_upgrade_constraints_downgrade ______________________
+----------------------------- Captured stderr call -----------------------------
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial schema: snapshot of docs/db/schema.sql (23 tables, 16 enum types).
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Model monitoring: monitor_metric enum and run_metrics table (report v4.10.4, Bảng 5.55).
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Batch schedule (UC21) and global negative rate per aspect (decisions 30/11/2026).
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Product sku/description/images, refunds, model metrics (report v4.10.12, DACN_03 mục 33).
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 0004 -> 0003, Product sku/description/images, refunds, model metrics (report v4.10.12, DACN_03 mục 33).
+INFO  [alembic.runtime.migration] Running downgrade 0003 -> 0002, Batch schedule (UC21) and global negative rate per aspect (decisions 30/11/2026).
+INFO  [alembic.runtime.migration] Running downgrade 0002 -> 0001, Model monitoring: monitor_metric enum and run_metrics table (report v4.10.4, Bảng 5.55).
+INFO  [alembic.runtime.migration] Running downgrade 0001 -> , Initial schema: snapshot of docs/db/schema.sql (23 tables, 16 enum types).
+_______ test_0004_fills_sku_of_existing_products_and_downgrades_refunds ________
+----------------------------- Captured stderr call -----------------------------
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial schema: snapshot of docs/db/schema.sql (23 tables, 16 enum types).
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Model monitoring: monitor_metric enum and run_metrics table (report v4.10.4, Bảng 5.55).
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Batch schedule (UC21) and global negative rate per aspect (decisions 30/11/2026).
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Product sku/description/images, refunds, model metrics (report v4.10.12, DACN_03 mục 33).
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 0004 -> 0003, Product sku/description/images, refunds, model metrics (report v4.10.12, DACN_03 mục 33).
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Product sku/description/images, refunds, model metrics (report v4.10.12, DACN_03 mục 33).
+______________________ test_models_match_migrated_schema _______________________
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial schema: snapshot of docs/db/schema.sql (23 tables, 16 enum types).
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Model monitoring: monitor_metric enum and run_metrics table (report v4.10.4, Bảng 5.55).
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Batch schedule (UC21) and global negative rate per aspect (decisions 30/11/2026).
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Product sku/description/images, refunds, model metrics (report v4.10.12, DACN_03 mục 33).
+----------------------------- Captured stderr call -----------------------------
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+------------------------------ Captured log call -------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.plugins:plugins.py:121 setting up autogenerate plugin alembic.autogenerate.schemas
+INFO     alembic.runtime.plugins:plugins.py:121 setting up autogenerate plugin alembic.autogenerate.tables
+INFO     alembic.runtime.plugins:plugins.py:121 setting up autogenerate plugin alembic.autogenerate.types
+INFO     alembic.runtime.plugins:plugins.py:121 setting up autogenerate plugin alembic.autogenerate.constraints
+INFO     alembic.runtime.plugins:plugins.py:121 setting up autogenerate plugin alembic.autogenerate.defaults
+INFO     alembic.runtime.plugins:plugins.py:121 setting up autogenerate plugin alembic.autogenerate.comments
+________________________ test_roundtrip_money_and_enums ________________________
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial schema: snapshot of docs/db/schema.sql (23 tables, 16 enum types).
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Model monitoring: monitor_metric enum and run_metrics table (report v4.10.4, Bảng 5.55).
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Batch schedule (UC21) and global negative rate per aspect (decisions 30/11/2026).
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Product sku/description/images, refunds, model metrics (report v4.10.12, DACN_03 mục 33).
+_____________________ test_concurrent_review_and_feedback ______________________
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial schema: snapshot of docs/db/schema.sql (23 tables, 16 enum types).
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Model monitoring: monitor_metric enum and run_metrics table (report v4.10.4, Bảng 5.55).
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Batch schedule (UC21) and global negative rate per aspect (decisions 30/11/2026).
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Product sku/description/images, refunds, model metrics (report v4.10.12, DACN_03 mục 33).
+______________________ test_tc33_two_buyers_one_last_unit ______________________
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial schema: snapshot of docs/db/schema.sql (23 tables, 16 enum types).
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Model monitoring: monitor_metric enum and run_metrics table (report v4.10.4, Bảng 5.55).
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Batch schedule (UC21) and global negative rate per aspect (decisions 30/11/2026).
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Product sku/description/images, refunds, model metrics (report v4.10.12, DACN_03 mục 33).
+_____________________ test_tc34_concurrent_resend_same_key _____________________
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial schema: snapshot of docs/db/schema.sql (23 tables, 16 enum types).
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Model monitoring: monitor_metric enum and run_metrics table (report v4.10.4, Bảng 5.55).
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Batch schedule (UC21) and global negative rate per aspect (decisions 30/11/2026).
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Product sku/description/images, refunds, model metrics (report v4.10.12, DACN_03 mục 33).
+- generated xml file: /tmp/claude-1000/s/985008163888/scratchpad/backend_junit.xml -
+=========================== short test summary info ============================
+PASSED tests/test_admin_models.py::test_tc57_approve_keeps_public_figures_until_publish
+PASSED tests/test_admin_models.py::test_approve_conflicts_change_nothing
+PASSED tests/test_admin_models.py::test_reject_candidate_then_restore
+PASSED tests/test_admin_models.py::test_uc23_reject_brings_old_model_back
+PASSED tests/test_admin_models.py::test_failed_rerun_brings_old_model_back
+PASSED tests/test_admin_models.py::test_interrupted_rerun_brings_old_model_back
+PASSED tests/test_admin_models.py::test_rerun_of_same_model_rejected_keeps_models
+PASSED tests/test_admin_models.py::test_overview
+PASSED tests/test_admin_models.py::test_models_admin_only
+PASSED tests/test_admin_orders.py::test_tc41_cannot_skip_steps
+PASSED tests/test_admin_orders.py::test_tc42_cod_delivered_collects_cash_and_opens_reviews
+PASSED tests/test_admin_orders.py::test_tc43_only_sales_staff
+PASSED tests/test_admin_orders.py::test_staff_cancel_needs_reason_and_restores_stock[steps0]
+PASSED tests/test_admin_orders.py::test_staff_cancel_needs_reason_and_restores_stock[steps1]
+PASSED tests/test_admin_orders.py::test_staff_cancel_needs_reason_and_restores_stock[steps2]
+PASSED tests/test_admin_orders.py::test_tc65_mark_refunded_once
+PASSED tests/test_admin_orders.py::test_refund_rejected_when_nothing_to_refund
+PASSED tests/test_admin_orders.py::test_list_filters_counts_and_sorting
+PASSED tests/test_admin_orders.py::test_unknown_order_404
+PASSED tests/test_admin_orders.py::test_two_staff_update_same_order
+PASSED tests/test_admin_products.py::test_create_edit_and_sku_unique
+PASSED tests/test_admin_products.py::test_product_validation
+PASSED tests/test_admin_products.py::test_only_category_manager
+PASSED tests/test_admin_products.py::test_list_filters_and_sorting
+PASSED tests/test_admin_products.py::test_tc51_discontinue
+PASSED tests/test_admin_products.py::test_tc52_damage_cannot_go_negative
+PASSED tests/test_admin_products.py::test_tc53_restock_with_actor
+PASSED tests/test_admin_products.py::test_stocktake_damage_and_order_history
+PASSED tests/test_admin_products.py::test_damage_and_checkout_at_the_same_time
+PASSED tests/test_admin_runs.py::test_start_run_202_then_409
+PASSED tests/test_admin_runs.py::test_runs_forbidden_for_staff
+PASSED tests/test_admin_runs.py::test_schedule_get_put
+PASSED tests/test_admin_runs.py::test_tc58_tc59_sample_check_required_then_publish
+PASSED tests/test_admin_runs.py::test_low_flip_rate_publishes_without_sample_check
+PASSED tests/test_admin_runs.py::test_reject_keeps_published_and_blocks_publish
+PASSED tests/test_admin_runs.py::test_tc62_scheduled_run_skipped_while_pending_publish
+PASSED tests/test_admin_runs.py::test_tc63_invalid_interval_keeps_schedule_and_writes_no_audit
+PASSED tests/test_admin_runs.py::test_run_shows_model_name_and_schedule_flag
+PASSED tests/test_admin_users.py::test_tc56_cs_agent_forbidden
+PASSED tests/test_admin_users.py::test_admin_lists_and_filters_by_role
+PASSED tests/test_admin_users.py::test_tc55_lock_revokes_sessions_and_blocks_login
+PASSED tests/test_admin_users.py::test_unlock_allows_login_again
+PASSED tests/test_admin_users.py::test_change_role_is_audited
+PASSED tests/test_admin_users.py::test_admin_cannot_lock_or_demote_self[change0]
+PASSED tests/test_admin_users.py::test_admin_cannot_lock_or_demote_self[change1]
+PASSED tests/test_admin_users.py::test_admin_can_rename_self
+PASSED tests/test_admin_users.py::test_email_change_to_existing_email
+PASSED tests/test_admin_users.py::test_unknown_user_404
+PASSED tests/test_admin_users.py::test_no_change_writes_no_audit
+PASSED tests/test_admin_users.py::test_admin_creates_staff_who_can_log_in
+PASSED tests/test_admin_users.py::test_create_existing_email_409
+PASSED tests/test_admin_users.py::test_admin_cannot_create_buyer
+PASSED tests/test_admin_users.py::test_non_admin_cannot_create
+PASSED tests/test_admin_users.py::test_be12_sorting_and_last_login
+PASSED tests/test_analyze.py::test_tc17_aspects_and_confidence
+PASSED tests/test_analyze.py::test_tc18_text_invalid[]
+PASSED tests/test_analyze.py::test_tc18_text_invalid[   ]
+PASSED tests/test_analyze.py::test_tc18_text_invalid[text2]
+PASSED tests/test_analyze.py::test_tc19_eleventh_request_429
+PASSED tests/test_analyze.py::test_tc20_no_supported_aspect
+PASSED tests/test_analyze.py::test_tc21_nothing_stored
+PASSED tests/test_analyze.py::test_tc22_truncated_flag
+PASSED tests/test_auth.py::test_tc24_register_creates_buyer_with_hashed_password
+PASSED tests/test_auth.py::test_register_rejects_short_password
+PASSED tests/test_auth.py::test_tc25_duplicate_email
+PASSED tests/test_auth.py::test_tc26_wrong_password_and_wrong_email_same_message
+PASSED tests/test_auth.py::test_login_then_me
+PASSED tests/test_auth.py::test_tc27_token_unusable_after_logout
+PASSED tests/test_auth.py::test_logout_only_ends_that_session
+PASSED tests/test_auth.py::test_tc28_missing_or_invalid_token[headers0]
+PASSED tests/test_auth.py::test_tc28_missing_or_invalid_token[headers1]
+PASSED tests/test_auth.py::test_tampered_token_rejected
+PASSED tests/test_auth.py::test_expired_session_rejected
+PASSED tests/test_auth.py::test_staff_cannot_self_register_as_staff
+PASSED tests/test_auth.py::test_concurrent_duplicate_register_returns_409
+PASSED tests/test_batch.py::test_tc23_200_reviews_below_tau_not_counted
+PASSED tests/test_batch.py::test_new_run_analyses_only_new_reviews_but_counts_all
+PASSED tests/test_batch.py::test_3a_3b_review_written_during_pending_publish
+PASSED tests/test_batch.py::test_one_run_at_a_time_including_uc22
+PASSED tests/test_batch.py::test_failure_marks_failed_and_keeps_published
+PASSED tests/test_batch.py::test_held_reviews_not_analysed_or_counted
+PASSED tests/test_batch.py::test_anomaly_flag_written
+PASSED tests/test_batch.py::test_worker_marks_interrupted_runs_failed
+PASSED tests/test_batch.py::test_schedule_due_creates_run_and_advances
+PASSED tests/test_catalog_api.py::test_tc01_search_by_name
+PASSED tests/test_catalog_api.py::test_tc02_brand_price_sort
+PASSED tests/test_catalog_api.py::test_tc03_no_match_is_empty_200
+PASSED tests/test_catalog_api.py::test_tc04_pagination
+PASSED tests/test_catalog_api.py::test_invalid_price_range_422
+PASSED tests/test_catalog_api.py::test_rating_sort_and_card_fields
+PASSED tests/test_catalog_api.py::test_search_treats_like_wildcards_as_text
+PASSED tests/test_catalog_api.py::test_card_highlights
+PASSED tests/test_catalog_api.py::test_tc05_tc06_aspects_from_published_run
+PASSED tests/test_catalog_api.py::test_tc07_new_product_without_reviews
+PASSED tests/test_catalog_api.py::test_aspects_before_any_run
+PASSED tests/test_catalog_api.py::test_tc08_unknown_product_404[/products/999999]
+PASSED tests/test_catalog_api.py::test_tc08_unknown_product_404[/products/999999/aspects]
+PASSED tests/test_catalog_api.py::test_tc09_reviews_by_aspect_and_polarity
+PASSED tests/test_catalog_api.py::test_tc10_no_matching_review
+PASSED tests/test_catalog_api.py::test_reviews_invalid_filters_422[params0]
+PASSED tests/test_catalog_api.py::test_reviews_invalid_filters_422[params1]
+PASSED tests/test_catalog_api.py::test_reviews_invalid_filters_422[params2]
+PASSED tests/test_catalog_api.py::test_tc12_tc14_ranking_and_explanation
+PASSED tests/test_catalog_api.py::test_tc66_thin_aspect_is_named
+PASSED tests/test_catalog_api.py::test_only_top_ranks_are_called_high
+PASSED tests/test_catalog_api.py::test_equal_displayed_score_prefers_more_mentions
+PASSED tests/test_catalog_api.py::test_reviews_default_page_and_source
+PASSED tests/test_catalog_api.py::test_percent_rounds_half_up
+PASSED tests/test_catalog_api.py::test_tc13_composite_is_mean
+PASSED tests/test_catalog_api.py::test_composite_over_two_aspects
+PASSED tests/test_catalog_api.py::test_tc15_aspects_required_and_valid[params0]
+PASSED tests/test_catalog_api.py::test_tc15_aspects_required_and_valid[params1]
+PASSED tests/test_catalog_api.py::test_tc16_empty_price_range
+PASSED tests/test_catalog_api.py::test_exploration_slots
+PASSED tests/test_catalog_api.py::test_aspect_list
+PASSED tests/test_catalog_loader.py::test_loads_valid_rows_and_reports_each_rejection
+PASSED tests/test_catalog_loader.py::test_rerun_is_safe_and_keeps_stock
+PASSED tests/test_catalog_loader.py::test_missing_required_column_fails_whole_load
+PASSED tests/test_catalog_loader.py::test_posted_at[9/7/2020-expected0]
+PASSED tests/test_catalog_loader.py::test_posted_at[31/12/2019-expected1]
+PASSED tests/test_catalog_loader.py::test_posted_at[2 tu\u1ea7n tr\u01b0\u1edbc-None]
+PASSED tests/test_catalog_loader.py::test_posted_at[31/2/2020-None]
+PASSED tests/test_catalog_loader.py::test_posted_at[-None]
+PASSED tests/test_catalog_loader.py::test_seed_reference_on_real_train
+PASSED tests/test_catalog_loader.py::test_real_catalog_counts_match_dacn03
+PASSED tests/test_cli.py::test_create_first_admin_once
+PASSED tests/test_cli.py::test_parser_exposes_every_setup_command
+PASSED tests/test_cli.py::test_seed_users_one_per_role_and_idempotent
+PASSED tests/test_dashboard.py::test_tc50_smoothed_negative_matches_hand_computation
+PASSED tests/test_dashboard.py::test_period_and_brand_filters
+PASSED tests/test_dashboard.py::test_discontinued_hidden_and_before_publish
+PASSED tests/test_dashboard.py::test_period_start
+PASSED tests/test_dashboard.py::test_period_counts_back_from_latest_posting_date
+PASSED tests/test_dashboard.py::test_dashboard_roles
+PASSED tests/test_dashboard.py::test_audit_logs
+PASSED tests/test_dashboard.py::test_audit_logs_roles
+PASSED tests/test_errors.py::test_app_error_shape
+PASSED tests/test_errors.py::test_validation_error_has_field_details
+PASSED tests/test_errors.py::test_unknown_route_uses_same_shape
+PASSED tests/test_errors.py::test_unhandled_error_does_not_leak_details
+PASSED tests/test_errors.py::test_openapi_422_uses_error_response
+PASSED tests/test_errors.py::test_validation_messages_are_vietnamese
+PASSED tests/test_health.py::test_health_reports_db_ok
+PASSED tests/test_health.py::test_health_hidden_from_openapi
+PASSED tests/test_iqr_real_data.py::test_group_a_flags_match_table_5_48
+PASSED tests/test_migrations.py::test_head_matches_docs_schema
+PASSED tests/test_migrations.py::test_upgrade_constraints_downgrade
+PASSED tests/test_migrations.py::test_0004_fills_sku_of_existing_products_and_downgrades_refunds
+PASSED tests/test_models.py::test_all_25_tables_are_mapped
+PASSED tests/test_models.py::test_models_match_migrated_schema
+PASSED tests/test_models.py::test_roundtrip_money_and_enums
+PASSED tests/test_monitor.py::test_tc61_psi_value
+PASSED tests/test_monitor.py::test_psi_zero_share_replaced
+PASSED tests/test_monitor.py::test_tc61_psi_through_batch
+PASSED tests/test_monitor.py::test_psi_without_baseline_is_recorded_unflagged
+PASSED tests/test_monitor.py::test_below_tau_band_and_minimum_sample
+PASSED tests/test_monitor.py::test_latency_p95_flag
+PASSED tests/test_monitor.py::test_oov_and_mean_length
+PASSED tests/test_monitor.py::test_tc60_author_correction_flag_and_monitoring_api
+PASSED tests/test_monitor.py::test_monitoring_unknown_model_404
+PASSED tests/test_predictor.py::test_stub_predictor_through_backend_settings
+PASSED tests/test_review_search.py::test_tc54_same_label_below_tau
+PASSED tests/test_review_search.py::test_all_labels_returned_and_filters
+PASSED tests/test_review_search.py::test_sorting_and_paging
+PASSED tests/test_review_search.py::test_before_any_published_run
+PASSED tests/test_review_search.py::test_roles
+PASSED tests/test_review_search.py::test_related_order_without_recipient
+PASSED tests/test_review_search.py::test_related_order_404
+PASSED tests/test_reviews.py::test_tc44_review_saved_with_analysis
+PASSED tests/test_reviews.py::test_tc45_not_delivered[pending_confirmation]
+PASSED tests/test_reviews.py::test_tc45_not_delivered[confirmed]
+PASSED tests/test_reviews.py::test_tc45_not_delivered[shipping]
+PASSED tests/test_reviews.py::test_tc45_not_delivered[cancelled]
+PASSED tests/test_reviews.py::test_tc46_second_review_rejected
+PASSED tests/test_reviews.py::test_write_access_and_validation
+PASSED tests/test_reviews.py::test_failing_model_saves_nothing
+PASSED tests/test_reviews.py::test_no_aspect_found_still_saved
+PASSED tests/test_reviews.py::test_tc47_new_review_in_next_batch
+PASSED tests/test_reviews.py::test_tc48_tc49_feedback_once_and_apart_from_model
+PASSED tests/test_reviews.py::test_feedback_access_and_validation
+PASSED tests/test_reviews.py::test_concurrent_review_and_feedback
+PASSED tests/test_scoring.py::test_tc11_smoothed_battery[0-0-56.2]
+PASSED tests/test_scoring.py::test_tc11_smoothed_battery[1-1-61.1]
+PASSED tests/test_scoring.py::test_tc11_smoothed_battery[19-20-83.9]
+PASSED tests/test_scoring.py::test_tc11_smoothed_battery[95-100-92.1]
+PASSED tests/test_scoring.py::test_tc11_smoothed_battery[282-500-56.4]
+PASSED tests/test_scoring.py::test_display_threshold_is_c
+PASSED tests/test_scoring.py::test_table_5_48_negative_scores_and_flags
+PASSED tests/test_scoring.py::test_high_negative_flag_and_too_few_products
+PASSED tests/test_shopping.py::test_tc29_cart_cannot_exceed_stock
+PASSED tests/test_shopping.py::test_tc30_cart_needs_login
+PASSED tests/test_shopping.py::test_staff_has_no_cart
+PASSED tests/test_shopping.py::test_cart_lines_update_remove_and_unavailable
+PASSED tests/test_shopping.py::test_tc31_cod_checkout
+PASSED tests/test_shopping.py::test_tc32_empty_cart
+PASSED tests/test_shopping.py::test_tc34_same_key_returns_same_order
+PASSED tests/test_shopping.py::test_checkout_validation
+PASSED tests/test_shopping.py::test_checkout_out_of_stock_creates_nothing
+PASSED tests/test_shopping.py::test_tc35_tc37_online_payment_succeeds_once
+PASSED tests/test_shopping.py::test_tc36_online_payment_cancelled_restores_stock
+PASSED tests/test_shopping.py::test_payment_of_other_buyer_or_cod_is_404
+PASSED tests/test_shopping.py::test_tc38_cancel_pending_confirmation
+PASSED tests/test_shopping.py::test_cancel_after_online_payment_needs_refund
+PASSED tests/test_shopping.py::test_tc39_confirmed_order_cannot_be_cancelled
+PASSED tests/test_shopping.py::test_tc40_other_buyers_order_is_404
+PASSED tests/test_shopping.py::test_my_orders_list_and_review_flags
+PASSED tests/test_shopping.py::test_tc64_buy_now_leaves_cart
+PASSED tests/test_shopping.py::test_buy_now_invalid_items
+PASSED tests/test_shopping.py::test_order_summary_and_detail_fields
+PASSED tests/test_shopping.py::test_tc33_two_buyers_one_last_unit
+PASSED tests/test_shopping.py::test_tc34_concurrent_resend_same_key
+============================= 211 passed in 54.85s =============================
